@@ -1,0 +1,11 @@
+{
+  "engine1_model": "EXP-F_Track_1_iforest.joblib (Isolation Forest, 45 features, RobustScaler)",
+  "engine2_model": "EXP-D_Track_1_pca.joblib (PCA Reconstruction, Category A features)",
+  "validation_slice": "reduced_train rows 40000:50000 (10000 normal records)",
+  "test_corpus": "reduced_test (575643 records: 44858 attacks, 530785 normal)",
+  "p99_engine1": 0.5477397320909224,
+  "p99_engine2": 54354.859375,
+  "p99_max": 0.994901,
+  "p99_weighted": 0.9374540000000001,
+  "inference_throughput_pkts_per_sec": 299446.2
+}

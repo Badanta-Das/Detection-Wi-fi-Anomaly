@@ -1,0 +1,55 @@
+{
+  "saturation_analysis": {
+    "total_elements": 27300000,
+    "clamped_low_elements": 15454517,
+    "clamped_high_elements": 1990271,
+    "total_saturation_percentage": 63.9003
+  },
+  "serialization_test": {
+    "max_score_diff": 0.0,
+    "bitwise_invariant": true
+  },
+  "operating_points": [
+    {
+      "quantile": 0.95,
+      "threshold": -0.099389,
+      "precision": 0.3828,
+      "recall": 0.5341,
+      "fpr": 0.3049
+    },
+    {
+      "quantile": 0.97,
+      "threshold": -0.081075,
+      "precision": 0.3384,
+      "recall": 0.3614,
+      "fpr": 0.2501
+    },
+    {
+      "quantile": 0.98,
+      "threshold": -0.052994,
+      "precision": 0.3057,
+      "recall": 0.2374,
+      "fpr": 0.1909
+    },
+    {
+      "quantile": 0.99,
+      "threshold": -0.034795,
+      "precision": 0.3971,
+      "recall": 0.207,
+      "fpr": 0.1113
+    },
+    {
+      "quantile": 0.995,
+      "threshold": -0.02311,
+      "precision": 0.4472,
+      "recall": 0.1765,
+      "fpr": 0.0773
+    }
+  ],
+  "file_size_bytes": {
+    "model_size": 1856249,
+    "scaler_size": 345511,
+    "control_scaler_size": 5784,
+    "size_ratio": 59.74
+  }
+}

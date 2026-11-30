@@ -1,0 +1,212 @@
+{
+  "features": {
+    "path": "D:\\Study\\Unsupervised Learning\\Datasets for projects\\New dataset\\processed\\pilot_stage_2_1\\features.parquet",
+    "size_bytes": 1985302,
+    "num_rows": 50000,
+    "num_columns": 52,
+    "num_row_groups": 10,
+    "format_version": "2.6",
+    "row_groups": [
+      {
+        "row_group_index": 0,
+        "num_rows": 5000,
+        "total_byte_size": 295408,
+        "compression": "ZSTD"
+      },
+      {
+        "row_group_index": 1,
+        "num_rows": 5000,
+        "total_byte_size": 285009,
+        "compression": "ZSTD"
+      },
+      {
+        "row_group_index": 2,
+        "num_rows": 5000,
+        "total_byte_size": 277692,
+        "compression": "ZSTD"
+      },
+      {
+        "row_group_index": 3,
+        "num_rows": 5000,
+        "total_byte_size": 273171,
+        "compression": "ZSTD"
+      },
+      {
+        "row_group_index": 4,
+        "num_rows": 5000,
+        "total_byte_size": 275752,
+        "compression": "ZSTD"
+      },
+      {
+        "row_group_index": 5,
+        "num_rows": 5000,
+        "total_byte_size": 282204,
+        "compression": "ZSTD"
+      },
+      {
+        "row_group_index": 6,
+        "num_rows": 5000,
+        "total_byte_size": 288982,
+        "compression": "ZSTD"
+      },
+      {
+        "row_group_index": 7,
+        "num_rows": 5000,
+        "total_byte_size": 289217,
+        "compression": "ZSTD"
+      },
+      {
+        "row_group_index": 8,
+        "num_rows": 5000,
+        "total_byte_size": 286104,
+        "compression": "ZSTD"
+      },
+      {
+        "row_group_index": 9,
+        "num_rows": 5000,
+        "total_byte_size": 306102,
+        "compression": "ZSTD"
+      }
+    ]
+  },
+  "labels_cls": {
+    "path": "D:\\Study\\Unsupervised Learning\\Datasets for projects\\New dataset\\processed\\pilot_stage_2_1\\labels_cls.parquet",
+    "size_bytes": 461484,
+    "num_rows": 50000,
+    "num_columns": 6,
+    "num_row_groups": 10,
+    "format_version": "2.6",
+    "row_groups": [
+      {
+        "row_group_index": 0,
+        "num_rows": 5000,
+        "total_byte_size": 144964,
+        "compression": "ZSTD"
+      },
+      {
+        "row_group_index": 1,
+        "num_rows": 5000,
+        "total_byte_size": 144964,
+        "compression": "ZSTD"
+      },
+      {
+        "row_group_index": 2,
+        "num_rows": 5000,
+        "total_byte_size": 144964,
+        "compression": "ZSTD"
+      },
+      {
+        "row_group_index": 3,
+        "num_rows": 5000,
+        "total_byte_size": 144964,
+        "compression": "ZSTD"
+      },
+      {
+        "row_group_index": 4,
+        "num_rows": 5000,
+        "total_byte_size": 144964,
+        "compression": "ZSTD"
+      },
+      {
+        "row_group_index": 5,
+        "num_rows": 5000,
+        "total_byte_size": 144964,
+        "compression": "ZSTD"
+      },
+      {
+        "row_group_index": 6,
+        "num_rows": 5000,
+        "total_byte_size": 144964,
+        "compression": "ZSTD"
+      },
+      {
+        "row_group_index": 7,
+        "num_rows": 5000,
+        "total_byte_size": 144964,
+        "compression": "ZSTD"
+      },
+      {
+        "row_group_index": 8,
+        "num_rows": 5000,
+        "total_byte_size": 144964,
+        "compression": "ZSTD"
+      },
+      {
+        "row_group_index": 9,
+        "num_rows": 5000,
+        "total_byte_size": 144964,
+        "compression": "ZSTD"
+      }
+    ]
+  },
+  "labels_atk": {
+    "path": "D:\\Study\\Unsupervised Learning\\Datasets for projects\\New dataset\\processed\\pilot_stage_2_1\\labels_atk.parquet",
+    "size_bytes": 461484,
+    "num_rows": 50000,
+    "num_columns": 6,
+    "num_row_groups": 10,
+    "format_version": "2.6",
+    "row_groups": [
+      {
+        "row_group_index": 0,
+        "num_rows": 5000,
+        "total_byte_size": 144964,
+        "compression": "ZSTD"
+      },
+      {
+        "row_group_index": 1,
+        "num_rows": 5000,
+        "total_byte_size": 144964,
+        "compression": "ZSTD"
+      },
+      {
+        "row_group_index": 2,
+        "num_rows": 5000,
+        "total_byte_size": 144964,
+        "compression": "ZSTD"
+      },
+      {
+        "row_group_index": 3,
+        "num_rows": 5000,
+        "total_byte_size": 144964,
+        "compression": "ZSTD"
+      },
+      {
+        "row_group_index": 4,
+        "num_rows": 5000,
+        "total_byte_size": 144964,
+        "compression": "ZSTD"
+      },
+      {
+        "row_group_index": 5,
+        "num_rows": 5000,
+        "total_byte_size": 144964,
+        "compression": "ZSTD"
+      },
+      {
+        "row_group_index": 6,
+        "num_rows": 5000,
+        "total_byte_size": 144964,
+        "compression": "ZSTD"
+      },
+      {
+        "row_group_index": 7,
+        "num_rows": 5000,
+        "total_byte_size": 144964,
+        "compression": "ZSTD"
+      },
+      {
+        "row_group_index": 8,
+        "num_rows": 5000,
+        "total_byte_size": 144964,
+        "compression": "ZSTD"
+      },
+      {
+        "row_group_index": 9,
+        "num_rows": 5000,
+        "total_byte_size": 144964,
+        "compression": "ZSTD"
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "comparison_table": {
+    "capture_source": {
+      "independent": "Wi-Fi (\\Device\\NPF_{5A93A1FB-5040-41B2-9E78-C9B5E1F917CC})",
+      "soc": "HOST_IP (Wi-Fi)"
+    },
+    "capture_layer": {
+      "independent": "Ethernet / Data Link (Layer 2 Promiscuous)",
+      "soc": "IP / Transport (Layer 3/4 BPF 'ip')"
+    },
+    "start_time": "2026-11-19T00:07:34.462194",
+    "end_time": "2026-11-19T00:14:04.471086",
+    "duration_seconds": 390.01,
+    "packets_observed": {
+      "independent": 7193,
+      "soc": 2150
+    },
+    "packets_processed": {
+      "independent": 7193,
+      "soc": 2150
+    },
+    "capture_drops": {
+      "independent": 0,
+      "soc": 0
+    },
+    "processing_drops": {
+      "independent": 0,
+      "soc": 0
+    },
+    "anomalies_observed": {
+      "independent": "N/A (Packet capture tool)",
+      "soc": 376
+    },
+    "alerts_generated": {
+      "independent": "N/A",
+      "soc": 358
+    }
+  },
+  "stage_breakdown_independent_frames": {
+    "Stage 1": 3189,
+    "Stage 2": 3028,
+    "Stage 3": 976
+  },
+  "protocol_comparison": {
+    "independent": {
+      "TCP": 5538,
+      "UDP": 931,
+      "ICMP": 0,
+      "ARP": 692,
+      "OTHER": 32
+    },
+    "soc": {
+      "ICMP": 0,
+      "OTHER": 30,
+      "TCP": 1433,
+      "UDP": 687
+    }
+  },
+  "dns_queries_observed_count": 30,
+  "anomaly_classification_summary": {
+    "Observed normal traffic": 0,
+    "Statistical anomaly": 376,
+    "Corroborated suspicious activity": 0,
+    "Insufficient evidence": 0,
+    "Capture or processing error": 0
+  }
+}

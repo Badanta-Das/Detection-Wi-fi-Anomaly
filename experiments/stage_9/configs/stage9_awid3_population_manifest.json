@@ -1,0 +1,114 @@
+{
+  "dataset": "AWID3 Zero-Shot Test Evaluation Partition",
+  "total_records": 37370,
+  "normal_records": 32878,
+  "attack_records": 4492,
+  "attack_prevalence_pct": 12.02,
+  "source_categories": [
+    {
+      "category": "1.Deauth",
+      "feature_file": "Deauth_32_features.csv.gz",
+      "label_file": "Deauth_32_labels.csv.gz",
+      "rows_evaluated": 3076,
+      "attack_count": 25,
+      "normal_count": 3051
+    },
+    {
+      "category": "10.SQL_Injection",
+      "feature_file": "SQL_Injection_51_features.csv.gz",
+      "label_file": "SQL_Injection_51_labels.csv.gz",
+      "rows_evaluated": 3076,
+      "attack_count": 6,
+      "normal_count": 3070
+    },
+    {
+      "category": "11.SSDP",
+      "feature_file": "SSDP_162_features.csv.gz",
+      "label_file": "SSDP_162_labels.csv.gz",
+      "rows_evaluated": 3076,
+      "attack_count": 2864,
+      "normal_count": 212
+    },
+    {
+      "category": "12.Evil_Twin",
+      "feature_file": "Evil_Twin_75_features.csv.gz",
+      "label_file": "Evil_Twin_75_labels.csv.gz",
+      "rows_evaluated": 3076,
+      "attack_count": 3,
+      "normal_count": 3073
+    },
+    {
+      "category": "13.Website_spoofing",
+      "feature_file": "Website_spoofing_53_features.csv.gz",
+      "label_file": "Website_spoofing_53_labels.csv.gz",
+      "rows_evaluated": 3076,
+      "attack_count": 253,
+      "normal_count": 2823
+    },
+    {
+      "category": "2.Disas",
+      "feature_file": "Disas_40_features.csv.gz",
+      "label_file": "Disas_40_labels.csv.gz",
+      "rows_evaluated": 3076,
+      "attack_count": 71,
+      "normal_count": 3005
+    },
+    {
+      "category": "3.(Re)Assoc",
+      "feature_file": "(Re)Assoc_36_features.csv.gz",
+      "label_file": "(Re)Assoc_36_labels.csv.gz",
+      "rows_evaluated": 3076,
+      "attack_count": 7,
+      "normal_count": 3069
+    },
+    {
+      "category": "4.Rogue_AP",
+      "feature_file": "RogueAP_39_features.csv.gz",
+      "label_file": "RogueAP_39_labels.csv.gz",
+      "rows_evaluated": 3076,
+      "attack_count": 3,
+      "normal_count": 3073
+    },
+    {
+      "category": "5.Krack",
+      "feature_file": "Krack_28_features.csv.gz",
+      "label_file": "Krack_28_labels.csv.gz",
+      "rows_evaluated": 3076,
+      "attack_count": 9,
+      "normal_count": 3067
+    },
+    {
+      "category": "6.Kr00k",
+      "feature_file": "Kr00k_58_features.csv.gz",
+      "label_file": "Kr00k_58_labels.csv.gz",
+      "rows_evaluated": 458,
+      "attack_count": 0,
+      "normal_count": 458
+    },
+    {
+      "category": "7.SSH",
+      "feature_file": "SSH_48_features.csv.gz",
+      "label_file": "SSH_48_labels.csv.gz",
+      "rows_evaluated": 3076,
+      "attack_count": 39,
+      "normal_count": 3037
+    },
+    {
+      "category": "8.Botnet",
+      "feature_file": "Botnet_64_features.csv.gz",
+      "label_file": "Botnet_64_labels.csv.gz",
+      "rows_evaluated": 3076,
+      "attack_count": 116,
+      "normal_count": 2960
+    },
+    {
+      "category": "9.Malware",
+      "feature_file": "Malware_46_features.csv.gz",
+      "label_file": "Malware_46_labels.csv.gz",
+      "rows_evaluated": 3076,
+      "attack_count": 1096,
+      "normal_count": 1980
+    }
+  ],
+  "frozen_calibration_origin": "AWID2 Validation Normal Partition (rows 40,000 to 50,000)"
+}

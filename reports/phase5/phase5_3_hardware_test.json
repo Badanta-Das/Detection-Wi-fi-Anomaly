@@ -1,0 +1,76 @@
+{
+  "timestamp": "2026-11-15T17:05:55.384054",
+  "os_version": "Windows 11 (Build 10.0.26300)",
+  "administrator_privileges": false,
+  "npcap_driver": {
+    "installed": true,
+    "version": "1.88",
+    "loopback_support": true,
+    "dot11_support_enabled": false
+  },
+  "candidate_interfaces": [
+    {
+      "name": "Wi-Fi",
+      "description": "Intel(R) Wi-Fi 6E AX211 160MHz",
+      "guid": "{5A93A1FB-5040-41B2-9E78-C9B5E1F917CC}",
+      "pcap_device": "\\Device\\NPF_{5A93A1FB-5040-41B2-9E78-C9B5E1F917CC}",
+      "mac": "c4:3d:1a:e9:b1:e1",
+      "valid_ips": [
+        "192.168.0.102"
+      ],
+      "type": 71,
+      "raw_dict": {
+        "name": "Wi-Fi",
+        "index": 7,
+        "description": "Intel(R) Wi-Fi 6E AX211 160MHz",
+        "guid": "{5A93A1FB-5040-41B2-9E78-C9B5E1F917CC}",
+        "mac": "c4:3d:1a:e9:b1:e1",
+        "type": 71,
+        "ipv4_metric": 50,
+        "ipv6_metric": 0,
+        "ips": [
+          "192.168.0.102"
+        ],
+        "nameservers": []
+      }
+    }
+  ],
+  "selected_adapter": {
+    "name": "Wi-Fi",
+    "description": "Intel(R) Wi-Fi 6E AX211 160MHz",
+    "guid": "{5A93A1FB-5040-41B2-9E78-C9B5E1F917CC}",
+    "pcap_device": "\\Device\\NPF_{5A93A1FB-5040-41B2-9E78-C9B5E1F917CC}",
+    "mac": "c4:3d:1a:e9:b1:e1",
+    "valid_ips": [
+      "192.168.0.102"
+    ],
+    "type": 71,
+    "raw_dict": {
+      "name": "Wi-Fi",
+      "index": 7,
+      "description": "Intel(R) Wi-Fi 6E AX211 160MHz",
+      "guid": "{5A93A1FB-5040-41B2-9E78-C9B5E1F917CC}",
+      "mac": "c4:3d:1a:e9:b1:e1",
+      "type": 71,
+      "ipv4_metric": 50,
+      "ipv6_metric": 0,
+      "ips": [
+        "192.168.0.102"
+      ],
+      "nameservers": []
+    }
+  },
+  "capture_duration_requested_sec": 10.0,
+  "actual_capture_duration_sec": 0.0,
+  "telemetry": {},
+  "verdict_per_criterion": {
+    "physical_adapter_selected": true,
+    "npcap_driver_present": true,
+    "admin_elevation_present": false,
+    "live_socket_opened": false,
+    "packets_captured_and_processed": false,
+    "feature_separation_verified": false,
+    "payload_privacy_preserved": false
+  },
+  "overall_status": "PERMISSION_REQUIRED"
+}

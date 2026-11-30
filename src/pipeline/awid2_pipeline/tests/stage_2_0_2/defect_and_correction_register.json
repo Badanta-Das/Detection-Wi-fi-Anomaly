@@ -1,0 +1,59 @@
+{
+  "title": "Stage 2.0.2 Defect and Correction Register",
+  "audit_phase": "Stage 2.0.2 Final Independent Pipeline Audit",
+  "total_defects_logged": 5,
+  "defects_resolved": 5,
+  "defects_open": 0,
+  "defects": [
+    {
+      "defect_id": "DEFECT-001",
+      "severity": "MAJOR",
+      "component": "pipeline.config",
+      "title": "Nested Directory Structure Path Resolution Error",
+      "root_cause": "The uncompressed AWID2 archives in Drive D contain an extra nested directory level (e.g. 'AWID-CLS-R-Tst/AWID-CLS-R-Tst/1' instead of 'AWID-CLS-R-Tst/1'). An initial ad-hoc inspection script attempted to open the shallow path and triggered FileNotFoundError [Errno 2], creating a false alarm that Col 46 and Col 60 were missing.",
+      "evidence": "FileNotFoundError when accessing 'D:\\Study\\Unsupervised Learning\\Datasets for projects\\DATASET\\AWID-CLS-R-Tst\\1'.",
+      "resolution": "Updated PARTITIONS_CONFIG in config.py to reference the exact nested paths and added is_nested=True flag. Verified all 110 file pairs (220 CSV files) exist and are accessible. Confirmed Col 46 and Col 60 contain valid physical IEEE 802.11 datarates and antenna dBm signal powers.",
+      "status": "VERIFIED_RESOLVED"
+    },
+    {
+      "defect_id": "DEFECT-002",
+      "severity": "MAJOR",
+      "component": "pipeline.orchestrator",
+      "title": "Capture Session Continuity vs Per-File Reset Assumption",
+      "root_cause": "The initial pipeline design assumed each numbered CSV file constituted an independent capture session and reset state between files. Empirical timestamp analysis of Full Test (files 1..12) and Full Train (files 1..96) established that consecutive files are seamless 1-hour (3600.0s) chunked segments of a single continuous Wi-Fi capture.",
+      "evidence": "Timestamp delta between end of file k and start of file k+1 is between +21 microseconds and +31 milliseconds with zero timestamp regressions.",
+      "resolution": "Modified reset_between_files default in PipelineOrchestrator.process_partition() to False. Stateful temporal structures (sequence deques, rolling buffers) are maintained continuously across file boundaries and reset strictly at partition boundaries.",
+      "status": "VERIFIED_RESOLVED"
+    },
+    {
+      "defect_id": "DEFECT-003",
+      "severity": "CRITICAL",
+      "component": "pipeline.tests.test_validation_gates / pipeline.validator",
+      "title": "GATE-13 Sentinel Test Stub Incompleteness & Boundary Hardening",
+      "root_cause": "The test_gate_13_sentinel_rule test in test_validation_gates.py contained an unasserted return statement for the Full Test partition. Additionally, validator.py evaluated sentinels purely by aggregate counts rather than enforcing the exact boundary condition by source_row_index in Session 9.",
+      "evidence": "Test was returning True for Full Test partition without verifying row-level placement at source_row_index >= 3211471.",
+      "resolution": "Hardened validator.py to enforce: 1) zero sentinels in labels_cls; 2) zero sentinels in non-Session 9 test files; 3) in Session 9, zero sentinels for source_row_index < 3211471 and 100% sentinels for source_row_index >= 3211471; 4) zero sentinels in intact partitions. Completely rewrote test_gate_13_sentinel_rule to test 5 adversarial corruption cases.",
+      "status": "VERIFIED_RESOLVED"
+    },
+    {
+      "defect_id": "DEFECT-004",
+      "severity": "MINOR",
+      "component": "src.pipeline.awid2_pipeline.reports",
+      "title": "Typo in Workspace Mirror of Feature Validation Matrix",
+      "root_cause": "A 1-character typographical discrepancy existed on line 50 of feature_validation_matrix_49.csv in the workspace mirror relative to the destination directory copy.",
+      "evidence": "Character mismatch during stage 2.0.1 directory synchronization check.",
+      "resolution": "Overwrote the workspace mirror with identical content and generated stage_2_0_2_feature_audit_matrix_49.csv independently verified across all 49 features.",
+      "status": "VERIFIED_RESOLVED"
+    },
+    {
+      "defect_id": "DEFECT-005",
+      "severity": "MINOR",
+      "component": "pipeline.tests.test_validation_gates",
+      "title": "Missing Tuple Type Annotation Import",
+      "root_cause": "The typing import statement in test_validation_gates.py omitted Tuple, raising a NameError: name 'Tuple' is not defined during strict Python syntax validation.",
+      "evidence": "NameError: name 'Tuple' is not defined on line 25.",
+      "resolution": "Added Tuple to typing imports in test_validation_gates.py.",
+      "status": "VERIFIED_RESOLVED"
+    }
+  ]
+}

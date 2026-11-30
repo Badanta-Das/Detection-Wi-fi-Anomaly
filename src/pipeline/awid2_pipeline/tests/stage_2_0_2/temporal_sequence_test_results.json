@@ -1,0 +1,169 @@
+{
+  "title": "Stage 2.0.2 Temporal and Sequence Analysis Audit",
+  "total_temporal_tests": 10,
+  "passed_tests": 10,
+  "failed_tests": 0,
+  "all_passed": true,
+  "test_results": [
+    {
+      "test_id": "TEMP-01",
+      "name": "Sequence Wraparound (4095->0 and 0->2)",
+      "passed": true,
+      "expected": [
+        1.0,
+        1.0,
+        2.0
+      ],
+      "actual": [
+        1.0,
+        1.0,
+        2.0
+      ],
+      "details": "Row 1 delta=1.0, Row 2 delta=1.0, Row 3 delta=2.0"
+    },
+    {
+      "test_id": "TEMP-02",
+      "name": "Duplicate Handling (Legitimate Retry vs Anomalous Duplicate)",
+      "passed": true,
+      "expected": {
+        "legit": [
+          1.0,
+          0.0
+        ],
+        "anomalous": [
+          1.0,
+          1.0
+        ]
+      },
+      "actual": {
+        "legit": [
+          1.0,
+          0.0
+        ],
+        "anomalous": [
+          1.0,
+          1.0
+        ]
+      },
+      "details": "Verified differentiation between retry=1 and retry=0 for duplicate seqs"
+    },
+    {
+      "test_id": "TEMP-03",
+      "name": "Out-of-Order Late Packet Detection",
+      "passed": true,
+      "expected": {
+        "delta": -3.0,
+        "is_out_of_order": 1.0
+      },
+      "actual": {
+        "delta": -3.0,
+        "is_out_of_order": 1.0
+      },
+      "details": "Late sequence 202 after 205 correctly yielded negative delta -3.0 and flag 1.0"
+    },
+    {
+      "test_id": "TEMP-04",
+      "name": "Forward Jump & Discontinuity",
+      "passed": true,
+      "expected": {
+        "delta": 10.0,
+        "is_discontinuity": 1.0
+      },
+      "actual": {
+        "delta": 10.0,
+        "is_discontinuity": 1.0
+      },
+      "details": "Forward jump of 10 flagged as discontinuity with delta +10.0"
+    },
+    {
+      "test_id": "TEMP-05",
+      "name": "Missing Sequence Token Handling",
+      "passed": true,
+      "expected": {
+        "has_valid": 0.0,
+        "delta": 0.0
+      },
+      "actual": {
+        "has_valid": 0.0,
+        "delta": 0.0
+      },
+      "details": "Missing sequence '?' yielded has_valid_seq=0.0 and delta=0.0"
+    },
+    {
+      "test_id": "TEMP-06",
+      "name": "Transmitter Stream Isolation (Per-MAC State Tracking)",
+      "passed": true,
+      "expected": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "actual": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "details": "Interleaved frames from two transmitters tracked in isolated state structures"
+    },
+    {
+      "test_id": "TEMP-07",
+      "name": "Rolling-Window Dynamic Warm-up and Expiration",
+      "passed": true,
+      "expected": {
+        "row_10": 1.8182,
+        "row_55": 2.0
+      },
+      "actual": {
+        "row_10": 1.8182,
+        "row_55": 2.0
+      },
+      "details": "Verified rolling window warm-up ramp and post-warmup plateau at size 50"
+    },
+    {
+      "test_id": "TEMP-08",
+      "name": "Genuine Time-Based Sliding Window Expiration (1s, 5s, 10s)",
+      "passed": true,
+      "expected": {
+        "1s_active": 10.0,
+        "1s_expired": 0.0,
+        "5s_active": 10.0,
+        "5s_expired": 0.0,
+        "10s_active": 10.0,
+        "10s_expired": 0.0
+      },
+      "actual": {
+        "1s_active": 10.0,
+        "1s_expired": 0.0,
+        "5s_active": 10.0,
+        "5s_expired": 0.0,
+        "10s_active": 10.0,
+        "10s_expired": 0.0
+      },
+      "details": "Observed exact time-based expiration across 1s, 5s, and 10s window thresholds"
+    },
+    {
+      "test_id": "TEMP-09",
+      "name": "Session Boundary State Reset",
+      "passed": true,
+      "expected": 0.0,
+      "actual": 0.0,
+      "details": "Confirmed zero state leakage across explicit session boundary reset"
+    },
+    {
+      "test_id": "TEMP-10",
+      "name": "Chunk-Size Invariance (100 vs 500 vs 1000 vs 3000 rows)",
+      "passed": true,
+      "expected": {
+        "max_diff_threshold": 0.0001
+      },
+      "actual": {
+        "max_diff_1000": 0.0,
+        "max_diff_500": 0.0,
+        "max_diff_100": 0.0
+      },
+      "details": "100% mathematical invariance proved across varying chunk partitions (max diff = 0.0)"
+    }
+  ]
+}

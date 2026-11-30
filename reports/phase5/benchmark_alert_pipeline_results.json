@@ -1,0 +1,150 @@
+{
+  "system": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count_logical": 12,
+    "cpu_count_physical": 8,
+    "total_ram_gb": 15.68,
+    "python_version": "3.13.13",
+    "sqlite_version": "3.50.4",
+    "timestamp": 1794829894.2115119
+  },
+  "scale_benchmarks": {
+    "100": {
+      "total_alerts": 100,
+      "db_size_mb": 0.46,
+      "ingestion_rate_eps": 12723.5,
+      "backfill_rate_aps": 10524.2,
+      "latencies_ms": {
+        "page_1_default": {
+          "p50": 2.81,
+          "p95": 3.496,
+          "p99": 3.642
+        },
+        "filter_status": {
+          "p50": 3.003,
+          "p95": 3.659,
+          "p99": 4.3
+        },
+        "filter_severity": {
+          "p50": 2.912,
+          "p95": 3.715,
+          "p99": 4.195
+        },
+        "search_mac": {
+          "p50": 2.99,
+          "p95": 3.898,
+          "p99": 4.153
+        },
+        "deep_pagination": {
+          "offset": 50,
+          "p50": 2.778,
+          "p95": 3.621,
+          "p99": 4.181
+        },
+        "single_alert_detail": {
+          "p50": 2.395,
+          "p95": 3.152,
+          "p99": 3.766
+        }
+      }
+    },
+    "1000": {
+      "total_alerts": 1000,
+      "db_size_mb": 1.52,
+      "ingestion_rate_eps": 58112.9,
+      "backfill_rate_aps": 20268.7,
+      "latencies_ms": {
+        "page_1_default": {
+          "p50": 2.903,
+          "p95": 3.868,
+          "p99": 4.365
+        },
+        "filter_status": {
+          "p50": 3.833,
+          "p95": 4.844,
+          "p99": 5.538
+        },
+        "filter_severity": {
+          "p50": 3.474,
+          "p95": 4.205,
+          "p99": 4.69
+        },
+        "search_mac": {
+          "p50": 3.821,
+          "p95": 4.728,
+          "p99": 4.871
+        },
+        "deep_pagination": {
+          "offset": 500,
+          "p50": 3.144,
+          "p95": 4.167,
+          "p99": 4.723
+        },
+        "single_alert_detail": {
+          "p50": 2.505,
+          "p95": 3.108,
+          "p99": 4.283
+        }
+      }
+    },
+    "10000": {
+      "total_alerts": 10000,
+      "db_size_mb": 11.9,
+      "ingestion_rate_eps": 77056.4,
+      "backfill_rate_aps": 14765.6,
+      "latencies_ms": {
+        "page_1_default": {
+          "p50": 5.244,
+          "p95": 5.999,
+          "p99": 6.679
+        },
+        "filter_status": {
+          "p50": 13.029,
+          "p95": 14.428,
+          "p99": 16.551
+        },
+        "filter_severity": {
+          "p50": 10.369,
+          "p95": 11.876,
+          "p99": 12.805
+        },
+        "search_mac": {
+          "p50": 12.843,
+          "p95": 13.97,
+          "p99": 14.264
+        },
+        "deep_pagination": {
+          "offset": 5000,
+          "p50": 8.328,
+          "p95": 12.778,
+          "p99": 14.462
+        },
+        "single_alert_detail": {
+          "p50": 2.466,
+          "p95": 3.238,
+          "p99": 4.236
+        }
+      }
+    }
+  },
+  "concurrency_benchmark": {
+    "duration_sec": 5.0,
+    "concurrent_readers": 4,
+    "concurrent_writers": 2,
+    "total_reads_completed": 847,
+    "total_writes_completed": 364,
+    "read_throughput_qps": 169.4,
+    "write_throughput_tps": 72.8,
+    "lock_contention_errors": 0,
+    "error_sample": []
+  },
+  "resource_footprint": {
+    "initial_rss_mb": 26.42,
+    "final_rss_mb": 45.3,
+    "rss_delta_mb": 18.89,
+    "final_db_size_mb": 12.04,
+    "persistence_verified": true,
+    "recovered_alert_count": 10000
+  }
+}

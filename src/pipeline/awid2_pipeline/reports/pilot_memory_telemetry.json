@@ -1,0 +1,110 @@
+{
+  "baseline_memory": {
+    "parent_rss_mb": 146.38,
+    "child_rss_mb": 0,
+    "total_tree_rss_mb": 146.38
+  },
+  "peak_rss_mb": 185.29,
+  "chunk_telemetry": [
+    {
+      "chunk_index": 1,
+      "rows_in_chunk": 5000,
+      "cumulative_rows": 5000,
+      "chunk_elapsed_sec": 0.084,
+      "chunk_rate_rows_per_sec": 59724.8,
+      "parent_rss_mb": 173.55,
+      "child_rss_mb": 0,
+      "total_tree_rss_mb": 173.55
+    },
+    {
+      "chunk_index": 2,
+      "rows_in_chunk": 5000,
+      "cumulative_rows": 10000,
+      "chunk_elapsed_sec": 0.076,
+      "chunk_rate_rows_per_sec": 65497.1,
+      "parent_rss_mb": 180.83,
+      "child_rss_mb": 0,
+      "total_tree_rss_mb": 180.83
+    },
+    {
+      "chunk_index": 3,
+      "rows_in_chunk": 5000,
+      "cumulative_rows": 15000,
+      "chunk_elapsed_sec": 0.082,
+      "chunk_rate_rows_per_sec": 61217.7,
+      "parent_rss_mb": 184.17,
+      "child_rss_mb": 0,
+      "total_tree_rss_mb": 184.17
+    },
+    {
+      "chunk_index": 4,
+      "rows_in_chunk": 5000,
+      "cumulative_rows": 20000,
+      "chunk_elapsed_sec": 0.08,
+      "chunk_rate_rows_per_sec": 62232.6,
+      "parent_rss_mb": 181.89,
+      "child_rss_mb": 0,
+      "total_tree_rss_mb": 181.89
+    },
+    {
+      "chunk_index": 5,
+      "rows_in_chunk": 5000,
+      "cumulative_rows": 25000,
+      "chunk_elapsed_sec": 0.082,
+      "chunk_rate_rows_per_sec": 61076.1,
+      "parent_rss_mb": 182.3,
+      "child_rss_mb": 0,
+      "total_tree_rss_mb": 182.3
+    },
+    {
+      "chunk_index": 6,
+      "rows_in_chunk": 5000,
+      "cumulative_rows": 30000,
+      "chunk_elapsed_sec": 0.083,
+      "chunk_rate_rows_per_sec": 60512.7,
+      "parent_rss_mb": 182.54,
+      "child_rss_mb": 0,
+      "total_tree_rss_mb": 182.54
+    },
+    {
+      "chunk_index": 7,
+      "rows_in_chunk": 5000,
+      "cumulative_rows": 35000,
+      "chunk_elapsed_sec": 0.084,
+      "chunk_rate_rows_per_sec": 59245.9,
+      "parent_rss_mb": 183.38,
+      "child_rss_mb": 0,
+      "total_tree_rss_mb": 183.38
+    },
+    {
+      "chunk_index": 8,
+      "rows_in_chunk": 5000,
+      "cumulative_rows": 40000,
+      "chunk_elapsed_sec": 0.083,
+      "chunk_rate_rows_per_sec": 60534.0,
+      "parent_rss_mb": 183.46,
+      "child_rss_mb": 0,
+      "total_tree_rss_mb": 183.46
+    },
+    {
+      "chunk_index": 9,
+      "rows_in_chunk": 5000,
+      "cumulative_rows": 45000,
+      "chunk_elapsed_sec": 0.083,
+      "chunk_rate_rows_per_sec": 60354.2,
+      "parent_rss_mb": 185.29,
+      "child_rss_mb": 0,
+      "total_tree_rss_mb": 185.29
+    },
+    {
+      "chunk_index": 10,
+      "rows_in_chunk": 5000,
+      "cumulative_rows": 50000,
+      "chunk_elapsed_sec": 0.081,
+      "chunk_rate_rows_per_sec": 61540.8,
+      "parent_rss_mb": 183.87,
+      "child_rss_mb": 0,
+      "total_tree_rss_mb": 183.87
+    }
+  ]
+}

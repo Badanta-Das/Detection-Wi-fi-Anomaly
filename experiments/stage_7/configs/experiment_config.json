@@ -1,0 +1,134 @@
+{
+  "stage": "Stage 7 — Cross-Dataset Unsupervised Wi-Fi Anomaly Detection",
+  "version": "1.0.0",
+  "governance": {
+    "pure_unsupervised": true,
+    "labels_in_fit": false,
+    "labels_in_feature_selection": false,
+    "threshold_determination": "calibrated_normal_percentile",
+    "target_normal_fpr": 0.01
+  },
+  "schemas": {
+    "common_features_count": 45,
+    "common_features_path": "experiments/stage_7/schemas/common_feature_schema.json",
+    "awid2_schema_path": "experiments/stage_7/schemas/awid2_schema.json",
+    "awid3_schema_path": "experiments/stage_7/schemas/awid3_schema.json"
+  },
+  "sampling_strategy": {
+    "random_seed": 42,
+    "train_sample_size_per_dataset": 50000,
+    "combined_train_sample_size": 100000,
+    "awid2_test_sample_size": 100000,
+    "awid3_test_sample_size": 100000
+  },
+  "datasets": {
+    "awid2": {
+      "processed_path": "D:/Study/Unsupervised Learning/Datasets for projects/New dataset/processed/awid2_filtered",
+      "train_partition": "reduced_train",
+      "test_partition": "reduced_test"
+    },
+    "awid3": {
+      "processed_path": "D:/Study/Unsupervised Learning/Project anti 2/data/processed",
+      "categories": [
+        "1.Deauth", "2.Disas", "3.(Re)Assoc", "4.Rogue_AP", "5.Krack",
+        "6.Kr00k", "7.SSH", "8.Botnet", "9.Malware", "10.SQL_Injection",
+        "11.SSDP", "12.Evil_Twin", "13.Website_spoofing"
+      ]
+    }
+  },
+  "experiments": [
+    {
+      "id": "EXP-A",
+      "name": "AWID2 Single-Domain Baseline",
+      "train_domain": "AWID2",
+      "eval_domains": ["AWID2", "AWID3"],
+      "transformation": "identity_standard",
+      "description": "Baseline model trained solely on AWID2 normal traffic. Tests in-domain performance and cross-domain generalization to AWID3."
+    },
+    {
+      "id": "EXP-B",
+      "name": "AWID3 Single-Domain Baseline",
+      "train_domain": "AWID3",
+      "eval_domains": ["AWID3", "AWID2"],
+      "transformation": "identity_standard",
+      "description": "Baseline model trained solely on AWID3 normal traffic. Tests in-domain performance and cross-domain generalization to AWID2."
+    },
+    {
+      "id": "EXP-C",
+      "name": "Naive Pooled Cross-Dataset Training",
+      "train_domain": "Combined_Naive",
+      "eval_domains": ["AWID2", "AWID3"],
+      "transformation": "naive_pooled",
+      "description": "Trains on merged unaligned AWID2 + AWID3 normal data to test whether naive pooling degrades boundary precision due to physical layer drift."
+    },
+    {
+      "id": "EXP-D",
+      "name": "Cross-Dataset Zero-Shot Transfer: AWID2 -> AWID3",
+      "train_domain": "AWID2",
+      "eval_domains": ["AWID3"],
+      "transformation": "invariant_subset",
+      "description": "Isolates the 19 invariant Category A features to evaluate zero-shot transfer from 802.11n to 802.11ac."
+    },
+    {
+      "id": "EXP-E",
+      "name": "Cross-Dataset Zero-Shot Transfer: AWID3 -> AWID2",
+      "train_domain": "AWID3",
+      "eval_domains": ["AWID2"],
+      "transformation": "invariant_subset",
+      "description": "Evaluates transfer from 802.11ac to 802.11n, specifically assessing the unsupervised injection attack detection capability."
+    },
+    {
+      "id": "EXP-F",
+      "name": "Domain-Adapted Harmonized Cross-Dataset Training",
+      "train_domain": "Combined_Harmonized",
+      "eval_domains": ["AWID2", "AWID3"],
+      "transformation": "robust_quantile_harmonized",
+      "description": "Applies RobustScaler and quantile normalization to physical Category B features while preserving Category A invariants. Goal: Outperform Experiments A, B, and C."
+    }
+  ],
+  "candidate_model_architectures": [
+    {
+      "name": "IsolationForest",
+      "params": {
+        "n_estimators": 100,
+        "max_samples": 256,
+        "contamination": 0.01,
+        "random_state": 42,
+        "n_jobs": -1
+      }
+    },
+    {
+      "name": "PCAReconstruction",
+      "params": {
+        "variance_threshold": 0.95,
+        "random_state": 42
+      }
+    },
+    {
+      "name": "DeepAutoencoder",
+      "params": {
+        "hidden_dims": [32, 16, 8, 16, 32],
+        "learning_rate": 0.001,
+        "epochs": 15,
+        "batch_size": 256
+      }
+    },
+    {
+      "name": "DualDetectorArbitrated",
+      "params": {
+        "level_a": "IsolationForest",
+        "level_b": "PCAReconstruction",
+        "arbitration_strategy": "max_scaled_score"
+      }
+    }
+  ],
+  "evaluation_metrics": [
+    "normal_fpr",
+    "attack_detection_rate_overall",
+    "attack_detection_rate_by_category",
+    "score_separation_ks",
+    "offline_roc_auc",
+    "offline_pr_auc",
+    "execution_time_seconds"
+  ]
+}

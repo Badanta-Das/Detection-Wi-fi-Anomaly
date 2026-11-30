@@ -1,0 +1,27 @@
+{
+  "title": "Stage 2.0.2 Reliability, Isolation, and Checkpoint Recovery Audit",
+  "total_reliability_tests": 3,
+  "passed_tests": 3,
+  "failed_tests": 0,
+  "all_passed": true,
+  "test_results": [
+    {
+      "test_id": "REL-01",
+      "name": "Serial vs Parallel Deterministic Equivalence",
+      "passed": true,
+      "details": "100% numerical match across isolated runs (max diff: A=0.0, B=0.0)"
+    },
+    {
+      "test_id": "REL-02",
+      "name": "Worker State Isolation",
+      "passed": true,
+      "details": "Fresh worker state unaffected by other concurrent instances (gap=0.9000)"
+    },
+    {
+      "test_id": "REL-03",
+      "name": "Checkpoint Resumption & Duplicate Prevention",
+      "passed": true,
+      "details": "Skipped 2 completed files, processed remaining 3 files; total rows written = 1000 == 1000"
+    }
+  ]
+}

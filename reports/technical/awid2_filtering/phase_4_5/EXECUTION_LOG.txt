@@ -1,0 +1,75 @@
+AWID2 PHASE 4.5 CORRECTION & VALIDATION EXECUTION LOG
+Generated: 2026-11-24 18:18:03 UTC
+Execution Environment: Windows 11 / PowerShell / Python 3.13.13 venv
+================================================================================
+
+[STEP 1: POWERSHELL EXECUTION REPAIR]
+- Script created: src/evaluation/phase_4_5/fix_environment.ps1
+- Executed command: powershell -ExecutionPolicy Bypass -File "d:\Study\Unsupervised Learning\Project anti 2\src\evaluation\phase_4_5\fix_environment.ps1"
+- Exit Code: 0 (PASS)
+- Output: All 4 directory variables validated non-empty; resolved paths verified; Python 3.13.13, NumPy 2.5.4, Pandas 3.1.1, PyArrow 26.0.1, SciPy 1.18.1, Scikit-Learn 1.9.1 verified; Parquet sample read verified (575,643 rows, 48 cols).
+- Report generated: POWERSHELL_ENVIRONMENT_VALIDATION.md
+
+[STEP 2: DELIVERABLE INTEGRITY AUDIT]
+- Script executed: src/evaluation/phase_4_5/corrections/validate_deliverables.py
+- Exit Code: 0 (PASS)
+- 10 deliverables audited across base and mirror directories.
+- SHA-256 hashes calculated and verified identical across all 10 pairs.
+- Inaccurate conclusions identified and scheduled for correction:
+  * Unproven zero packet overlap claim in PARTITION_OVERLAP_ANALYSIS.csv
+  * Inaccurate RobustScaler crash claim in SCALING_STRATEGY_COMPARISON.csv
+  * Premature production readiness claim in FINAL_MODEL_READINESS_CHECKLIST.csv
+- Report generated: DELIVERABLE_INTEGRITY_CHECK.csv
+
+[STEP 3: PARTITION OVERLAP & PROVENANCE AUDIT]
+- Script executed: src/evaluation/phase_4_5/corrections/audit_overlap_correction.py
+- Exit Code: 0 (PASS)
+- Temporal boundaries verified:
+  * reduced_train: 2014-03-01 08:08:22 -> 2014-03-01 09:08:22 UTC (1.00 hr)
+  * reduced_test:  2014-03-01 10:03:09 -> 2014-03-01 10:23:09 UTC (0.33 hr; gap = 3,286.8s)
+  * full_train:    2015-02-25 05:00:02 -> 2015-03-01 05:00:02 UTC (96.00 hrs)
+  * full_test:     2015-03-01 18:12:16 -> 2015-03-02 06:12:16 UTC (12.00 hrs; gap = 47,534.1s)
+- Gap between 2014 and 2015 campaigns: 31,171,013s (~360.8 days).
+- Scientific conclusion corrected:
+  * Temporal independence: VERIFIED_TEMPORALLY_DISJOINT.
+  * Physical packet overlap: NOT_PROVEN_WITH_AVAILABLE_PROVENANCE.
+- Report generated: PARTITION_OVERLAP_CORRECTION.csv
+
+[STEP 4: RAW-TO-PROCESSED RECONCILIATION & SENTINEL AUDIT]
+- Script executed: src/evaluation/phase_4_5/corrections/audit_raw_reconciliation_correction.py
+- Exit Code: 0 (PASS)
+- All 220 raw CSV files audited (110 CLS + 110 ATK).
+- Raw byte totals:
+  * CLS: 99.2977 GB decimal (92.4781 GiB binary)
+  * ATK: 98.6688 GB decimal (91.8925 GiB binary)
+  * Combined: 197.9665 GB decimal (184.3706 GiB binary)
+- Row counts: 213,271,331 total processed Parquet records across 4 partitions.
+- Full Test Session 9 sentinel placement verified:
+  * Exact sentinel count: 1,317,133 UNKNOWN_TRUNCATED labels in labels_atk.parquet.
+  * Confined exclusively to full_test_9 (source_file = '9').
+  * Source row index range: exactly [3,211,471, 4,528,603].
+  * Zero sentinels before index 3,211,471.
+  * Zero sentinels in labels_cls.parquet or other partitions.
+- Report generated: RAW_RECONCILIATION_CORRECTION.csv
+
+[STEP 5: SCALING, ROBUSTSCALER & CLIPPING AUDIT]
+- Script executed: src/evaluation/phase_4_5/corrections/audit_scaling_and_clipping.py
+- Exit Code: 0 (PASS)
+- Empirical scikit-learn RobustScaler test:
+  * Proved RobustScaler sets scale_=1.0 on zero-IQR features; does NOT throw ZeroDivisionError.
+  * Result: Sparse features remain centered but UNNORMALIZED in scale.
+- Real AWID2 500,000-record clipping comparison:
+  * +-3: 24.12% records affected (0.7358% values clipped); Max bound = 40.25.
+  * +-5: 8.35% records affected (0.1916% values clipped); Max bound = 67.08.
+  * +-8: 3.13% records affected (0.0699% values clipped); Max bound = 107.33.
+  * Verified mathematical formula: 2 * 5 * sqrt(45) = 10 * 6.708204 = 67.08204.
+  * Confirmed that bound is a geometric constraint, not proof of model accuracy or stability.
+- Report generated: SCALING_AND_CLIPPING_CORRECTION.csv
+
+[STEP 6: LEAKAGE PREVENTION & READINESS SYNTHESIS]
+- Reports generated:
+  * LEAKAGE_PREVENTION_CHECKLIST.csv (8 criteria verified)
+  * MODEL_READINESS_CORRECTION.csv (9 dimensions categorized)
+  * CORRECTION_AND_VALIDATION_REPORT.md (Master report)
+================================================================================
+STATUS: CORRECTION AND VALIDATION PHASE COMPLETE (ALL AUDITS VERIFIED)

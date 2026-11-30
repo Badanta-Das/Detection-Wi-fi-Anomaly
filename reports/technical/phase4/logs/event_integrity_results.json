@@ -1,0 +1,133 @@
+{
+  "phase": "4.1",
+  "timestamp": "2026-11-15T13:29:59.972717",
+  "log_files": {
+    "arbitrated": "reports/phase4/logs/arbitrated_events.jsonl",
+    "raw": "reports/phase4/logs/raw_anomalies.jsonl"
+  },
+  "checks": {
+    "required_fields_arbitrated": {
+      "passed": true,
+      "missing_fields": {}
+    },
+    "required_fields_raw": {
+      "passed": true,
+      "missing_fields": {}
+    },
+    "timestamp_monotonicity": {
+      "arbitrated": {
+        "violations": 1,
+        "first_violation": {
+          "index": 10000,
+          "prev_ts": 1608306268.325925,
+          "curr_ts": 1608306178.4826,
+          "delta": -89.84332513809204
+        }
+      },
+      "raw": {
+        "violations": 1,
+        "first_violation": {
+          "index": 1490,
+          "prev_ts": 1608306268.262431,
+          "curr_ts": 1608306178.4826,
+          "delta": -89.77983093261719
+        }
+      },
+      "passed": false
+    },
+    "unique_packet_ids_raw": {
+      "total_unique_ids": 1490,
+      "duplicate_count": 1490,
+      "duplicates": [
+        {
+          "packet_id": 1,
+          "first_at": 0,
+          "duplicate_at": 0
+        },
+        {
+          "packet_id": 2,
+          "first_at": 1,
+          "duplicate_at": 1
+        },
+        {
+          "packet_id": 3,
+          "first_at": 2,
+          "duplicate_at": 2
+        },
+        {
+          "packet_id": 4,
+          "first_at": 3,
+          "duplicate_at": 3
+        },
+        {
+          "packet_id": 5,
+          "first_at": 4,
+          "duplicate_at": 4
+        },
+        {
+          "packet_id": 6,
+          "first_at": 5,
+          "duplicate_at": 5
+        },
+        {
+          "packet_id": 7,
+          "first_at": 6,
+          "duplicate_at": 6
+        },
+        {
+          "packet_id": 8,
+          "first_at": 7,
+          "duplicate_at": 7
+        },
+        {
+          "packet_id": 9,
+          "first_at": 8,
+          "duplicate_at": 8
+        },
+        {
+          "packet_id": 10,
+          "first_at": 9,
+          "duplicate_at": 9
+        }
+      ],
+      "passed": false
+    },
+    "decision_reason_coverage": {
+      "action_distribution": {
+        "CONFIRMED_ALERT": 2566,
+        "SUPPRESSED_COLLATERAL": 414,
+        "CONFIRMED_VICTIM": 920,
+        "PASS": 16100
+      },
+      "empty_reason_by_action": {},
+      "total_empty_reasons": 0,
+      "passed": true
+    },
+    "raw_anomaly_count_xref": {
+      "level_a_true_in_arb": 2980,
+      "raw_log_count": 2980,
+      "passed": true,
+      "discrepancy": 0
+    },
+    "graceful_flush": {
+      "test": "graceful_flush",
+      "events_written_arb": 37,
+      "events_written_raw": 13,
+      "file_size_arb_before_close_bytes": 0,
+      "file_size_raw_before_close_bytes": 0,
+      "file_size_arb_after_close_bytes": 17165,
+      "file_size_raw_after_close_bytes": 6029,
+      "lines_in_arb_file": 37,
+      "lines_in_raw_file": 13,
+      "arb_flush_verified": true,
+      "raw_flush_verified": true,
+      "partial_buffer_was_unflushed_before_close": true,
+      "passed": true
+    }
+  },
+  "arbitrated_event_count": 20000,
+  "arbitrated_parse_errors": 0,
+  "raw_event_count": 2980,
+  "raw_parse_errors": 0,
+  "overall_passed": false
+}

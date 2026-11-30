@@ -1,0 +1,119 @@
+{
+  "phase": "PHASE_A_BASELINE_FREEZE",
+  "timestamp": 1795593905.9642484,
+  "baseline_models": {
+    "isolation_forest.joblib": {
+      "path": "D:\\Study\\Unsupervised Learning\\Datasets for projects\\New dataset\\experiments\\stage_5_baseline_50k\\models\\isolation_forest.joblib",
+      "size_bytes": 3740545,
+      "modified_timestamp": 1795551948.1582742,
+      "sha256": "ef6532f362ed68f52a7918d8bbd1eb25af5a65e2f11b0558a0d36839d45d8a3b",
+      "hash_matches_baseline": true
+    },
+    "pca_model.joblib": {
+      "path": "D:\\Study\\Unsupervised Learning\\Datasets for projects\\New dataset\\experiments\\stage_5_baseline_50k\\models\\pca_model.joblib",
+      "size_bytes": 11946,
+      "modified_timestamp": 1795551948.2611709,
+      "sha256": "e39a300de460ec91104bae6f9a6512b3453f86b757568abe3cd93675365237ee",
+      "hash_matches_baseline": true
+    },
+    "pca_scaler.joblib": {
+      "path": "D:\\Study\\Unsupervised Learning\\Datasets for projects\\New dataset\\experiments\\stage_5_baseline_50k\\models\\pca_scaler.joblib",
+      "size_bytes": 1647,
+      "modified_timestamp": 1795551948.2621696,
+      "sha256": "a84b0adec7fadb5cc4311373a08c176efa768aae76f82eec6f4d7a10855221b0",
+      "hash_matches_baseline": true
+    }
+  },
+  "feature_schema": {
+    "n_features": 45,
+    "features": [
+      "frame_len",
+      "time_delta",
+      "is_mgmt",
+      "is_ctrl",
+      "is_data",
+      "is_deauth",
+      "is_disas",
+      "is_beacon",
+      "is_assoc_req",
+      "is_auth",
+      "is_retry",
+      "is_protected",
+      "duration",
+      "signal_dbm",
+      "datarate",
+      "reason_code",
+      "seq_delta",
+      "is_seq_discontinuity",
+      "is_duplicate_seq",
+      "is_anomalous_dup",
+      "is_out_of_order",
+      "rolling_seq_gap_mean",
+      "rolling_seq_discontinuity_rate",
+      "rolling_anomalous_dup_rate",
+      "win_s_mgmt_ratio",
+      "win_s_deauth_rate",
+      "win_s_disas_rate",
+      "win_s_retry_ratio",
+      "win_m_mgmt_ratio",
+      "win_m_deauth_count",
+      "win_m_disas_count",
+      "win_m_beacon_rate",
+      "win_m_len_mean",
+      "win_m_len_std",
+      "win_m_delta_mean",
+      "win_m_delta_std",
+      "win_l_mgmt_ratio",
+      "win_l_retry_ratio",
+      "win_m_pkt_rate",
+      "time_1s_mgmt_cnt",
+      "time_1s_deauth_cnt",
+      "time_1s_disas_cnt",
+      "time_5s_mgmt_cnt",
+      "time_5s_deauth_cnt",
+      "time_5s_mgmt_ratio"
+    ],
+    "metadata_columns": [
+      "row_id",
+      "session_id",
+      "timestamp"
+    ]
+  },
+  "model_configurations": {
+    "isolation_forest": {
+      "class": "<class 'src.pipeline.awid2_pipeline.stage_5_models.AWID2IsolationForest'>",
+      "n_estimators": 200,
+      "max_samples": 1024,
+      "contamination": "auto",
+      "random_state": 42,
+      "thresholds": {
+        "default_zero": 0.0,
+        "train_p90": -0.036821501995396334,
+        "train_p95": 0.006590455465214223,
+        "train_p99": 0.13119406211401105,
+        "train_p99_5": 0.15331876706560219
+      }
+    },
+    "pca_detector": {
+      "class": "<class 'src.pipeline.awid2_pipeline.stage_5_models.AWID2PCAReconstructionDetector'>",
+      "variance_threshold": 0.9,
+      "selected_components": 20,
+      "cumulative_explained_variance": 0.904313862323761,
+      "thresholds": {
+        "train_p90": 0.18410462141036987,
+        "train_p95": 0.3163643479347229,
+        "train_p99": 0.8698706030845642,
+        "train_p99_5": 1.4566295146942139
+      }
+    },
+    "pca_scaler": {
+      "class": "<class 'sklearn.preprocessing._data.StandardScaler'>",
+      "n_features_in": 45
+    }
+  },
+  "parity_summary": {
+    "max_diff_if": 0.0,
+    "max_diff_pca": 1.3247347269151888e-07,
+    "status": "FROZEN_AND_VERIFIED"
+  }
+}

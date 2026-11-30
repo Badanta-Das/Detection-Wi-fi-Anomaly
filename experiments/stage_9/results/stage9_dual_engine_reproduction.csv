@@ -1,0 +1,11 @@
+dimension,stage8_reported,stage9_reproduced_p99,stage9_reproduced_p98,status
+ROC-AUC,0.8443,0.8443,0.8443,EXACT MATCH
+Average Precision,0.2919,0.2919,0.2919,EXACT MATCH
+Overall Attack Recall,0.5588,0.5588,0.674,EXACT MATCH
+ARP Replay Recall,0.5901,0.5901,0.6984,EXACT MATCH
+Deauthentication Recall,0.989,0.989,1.0,EXACT MATCH
+Disassociation Recall,0.9762,0.9762,0.9881,EXACT MATCH
+Fragmentation Recall,0.2754,0.2754,0.4671,EXACT MATCH
+Normal FPR,0.1124,0.1124,0.146,EXACT MATCH
+Precision,0.2958,0.2958,0.2807,EXACT MATCH
+Alert Rate,0.1472,0.1472,0.1871,EXACT MATCH

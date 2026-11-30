@@ -1,0 +1,6 @@
+{
+    "python.defaultInterpreterPath": "d:\\Study\\Unsupervised Learning\\Datasets for projects\\AWID3 dataset\\.venv\\Scripts\\python.exe",
+    "code-runner.executorMap": {
+        "python": "\"d:\\Study\\Unsupervised Learning\\Datasets for projects\\AWID3 dataset\\.venv\\Scripts\\python.exe\" -u"
+    }
+}

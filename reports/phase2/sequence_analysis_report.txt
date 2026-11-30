@@ -1,0 +1,47 @@
+================================================================================
+IEEE 802.11 WIRELESS SEQUENCE NUMBER ANALYSIS REPORT
+================================================================================
+
+METHODOLOGY SUMMARY:
+1. Transmitter Resolution: wlan.ta (preferred) with fallback to wlan.sa.
+2. Stream Isolation: Sequence tracking maintained independently per transmitter MAC.
+3. Modulo Arithmetic: Forward step computed as (curr_seq - prev_seq) % 4096.
+4. Wraparound Detection: Transitions from upper boundary (>3800) to lower boundary (<300)
+   are recognized as normal modulo wraparounds rather than artificial anomalies.
+5. Retransmission Separation: Duplicate sequence numbers (delta == 0) matching wlan.fc.retry == 1
+   are categorized as legitimate protocol retransmissions.
+6. Anomalous Duplicates: Duplicate sequences without retry flag (delta == 0, retry == 0)
+   are explicitly isolated as potential packet injection or replay indicators.
+7. File Isolation: Sequence states reset strictly at capture session boundaries.
+
+=== Category: 1.Deauth (File: Deauth_21.csv, Rows: 20,000) ===
+  Total Packets Tracked with Sequence: 4651
+  Unique Transmitters Tracked:          37
+  Legitimate Retransmissions Detected:  113
+  Anomalous Duplicates (Retry=0):       28
+  Sequence Discontinuities (Gap > 1):   628
+  Wraparound / Transition Events:       6
+
+=== Category: 2.Disas (File: Disas_28.csv, Rows: 20,000) ===
+  Total Packets Tracked with Sequence: 6628
+  Unique Transmitters Tracked:          46
+  Legitimate Retransmissions Detected:  108
+  Anomalous Duplicates (Retry=0):       24
+  Sequence Discontinuities (Gap > 1):   1794
+  Wraparound / Transition Events:       23
+
+=== Category: 5.Krack (File: Krack_25.csv, Rows: 20,000) ===
+  Total Packets Tracked with Sequence: 11139
+  Unique Transmitters Tracked:          22
+  Legitimate Retransmissions Detected:  262
+  Anomalous Duplicates (Retry=0):       39
+  Sequence Discontinuities (Gap > 1):   1376
+  Wraparound / Transition Events:       13
+
+=== Category: 12.Evil_Twin (File: Evil_Twin_28.csv, Rows: 20,000) ===
+  Total Packets Tracked with Sequence: 7548
+  Unique Transmitters Tracked:          11
+  Legitimate Retransmissions Detected:  51
+  Anomalous Duplicates (Retry=0):       4
+  Sequence Discontinuities (Gap > 1):   623
+  Wraparound / Transition Events:       1

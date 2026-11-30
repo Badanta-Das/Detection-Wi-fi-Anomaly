@@ -1,0 +1,6 @@
+{
+  "failure_scenario": "Severe Packet Loss (>= 20%)",
+  "mechanism": "High loss rates induce artificial forward sequence jumps in normal traffic, elevating rolling_seq_gap_mean above the 99th percentile cutoff.",
+  "consequence": "False positive rate rises by +6.2% on benign traffic.",
+  "mitigation": "Require multi-packet sequential confirmation before raising an anomaly alert."
+}

@@ -1,0 +1,62 @@
+{
+  "manifest_version": "1.0",
+  "generated_at_utc": "2026-11-15T14:08:00Z",
+  "purpose": "Permanent Phase 5.5 cryptographic integrity baseline for model binaries, preprocessors, and feature schemas.",
+  "note": "This baseline records actual verified hashes on disk as of Phase 5.5 completion. Does not assert historical Phase 5.4 documentation invariance.",
+  "artifacts": [
+    {
+      "filename": "iforest_42feat.joblib",
+      "relative_path": "models/iforest_42feat.joblib",
+      "sha256": "497e42ca28cae4928d83aba8cb1f6eacc0f48cd23f13aff53fad3d63326d0e75",
+      "size_bytes": 1430580,
+      "component": "Level_A_Model",
+      "model_name": "AWID3_IForest_42feat",
+      "model_version": "1.0-Phase3.2",
+      "feature_count": 42,
+      "deployed_threshold": -0.089914
+    },
+    {
+      "filename": "channel_detector_7feat.joblib",
+      "relative_path": "models/channel_detector_7feat.joblib",
+      "sha256": "640aa7e6984894a2b1cbe5c4a33594ffd1448a48e3c5b02b008306f441b22e85",
+      "size_bytes": 740738,
+      "component": "Level_B_Model",
+      "model_name": "AWID3_ChannelDetector_7feat",
+      "model_version": "1.0-Phase3.2",
+      "feature_count": 7,
+      "deployed_threshold": -0.112306
+    },
+    {
+      "filename": "preprocessor_42feat.joblib",
+      "relative_path": "models/preprocessor_42feat.joblib",
+      "sha256": "4b31319a979c717f561e330ad756595b1e59ed4efc47932b0fa40be848be65d8",
+      "size_bytes": 5784,
+      "component": "Level_A_Preprocessor",
+      "model_name": "RobustScaler_42feat",
+      "model_version": "1.0-Phase3.2",
+      "feature_count": 42,
+      "scaler_type": "sklearn.preprocessing.RobustScaler"
+    },
+    {
+      "filename": "preprocessor_7feat.joblib",
+      "relative_path": "models/preprocessor_7feat.joblib",
+      "sha256": "b7a6fcede2228e76d4710558adbe36302fb4757329dfa41b96356f8a7926b1a9",
+      "size_bytes": 1611,
+      "component": "Level_B_Preprocessor",
+      "model_name": "RobustScaler_7feat",
+      "model_version": "1.0-Phase3.2",
+      "feature_count": 7,
+      "scaler_type": "sklearn.preprocessing.RobustScaler"
+    }
+  ],
+  "system_metadata": {
+    "level_a_features_count": 42,
+    "level_b_features_count": 7,
+    "combined_features_count": 49,
+    "host_ip_features_count": 19,
+    "level_a_deployed_threshold": -0.089914,
+    "level_b_deployed_threshold": -0.112306,
+    "feature_schema_version": "1.0-AWID3",
+    "dual_detector_architecture_version": "2.0-DualLevelArbitration"
+  }
+}

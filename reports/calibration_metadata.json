@@ -1,0 +1,81 @@
+{
+  "model_name": "AWID3_DualDetector_Arbitrated",
+  "primary_packet_detector": "AWID3_IForest_42feat",
+  "model_artifact": "models/iforest_42feat.joblib",
+  "preprocessor_artifact": "models/preprocessor_42feat.joblib",
+  "model_sha256": "497e42ca28cae4928d83aba8cb1f6eacc0f48cd23f13aff53fad3d63326d0e75",
+  "preprocessor_sha256": "4b31319a979c717f561e330ad756595b1e59ed4efc47932b0fa40be848be65d8",
+  "input_feature_schema": "AWID3_42_FEATURES",
+  "feature_count": 42,
+  "score_direction": "HIGHER_IS_MORE_ANOMALOUS",
+  "score_formula": "s(x) = -decision_function(x)",
+  "score_direction_verification": {
+    "confirmed_normal_mean_score": -0.253365,
+    "confirmed_normal_median_score": -0.269979,
+    "confirmed_attack_mean_score": -0.007143,
+    "confirmed_attack_median_score": -0.002482,
+    "empirical_verdict": "Attack observations produce significantly higher continuous scores than nominal traffic. Therefore, the 99th-percentile (P99) cutoff must be used to restrict false positive alarms to 1% of normal reference records."
+  },
+  "reference_dataset": {
+    "name": "AWID3 Multi-Environment Validation Normal Reference Suite",
+    "version": "1.0-Phase3-ValNormal",
+    "partitions": [
+      "1.Deauth/Deauth_1",
+      "2.Disas/Disas_1",
+      "4.Rogue_AP/RogueAP_1",
+      "5.Krack/Krack_1",
+      "12.Evil_Twin/Evil_Twin_1"
+    ],
+    "total_records": 250000,
+    "traffic_purity": "100% Confirmed Normal (0% Attack contamination)",
+    "score_distribution": {
+      "mean": -0.23145,
+      "median": -0.24589,
+      "p50": -0.24589,
+      "p90": -0.165897,
+      "p95": -0.143341,
+      "p98": -0.110853,
+      "p99": -0.089914,
+      "p99_5": -0.075894,
+      "p99_9": -0.044606
+    }
+  },
+  "single_environment_reference": {
+    "name": "AWID3 Single-Capture Reference Normal (Deauth_1)",
+    "version": "1.0-Deauth1-ValNormal",
+    "total_records": 50000,
+    "p99_cutoff": -0.112054
+  },
+  "final_global_anomaly_cutoff": -0.089914,
+  "percentile_basis": 99.0,
+  "target_false_positive_rate_on_reference": 0.01,
+  "calibration_date": "2026-11-17T18:55:00+05:30",
+  "validation_results": [
+    {
+      "dataset_name": "awid3_deauth_attack_benchmark.csv",
+      "dataset_role": "Separate External Attack Benchmark",
+      "total_records": 2500,
+      "normal_records": 2224,
+      "attack_records": 276,
+      "evaluated_cutoff": -0.089914,
+      "false_positive_rate_on_normal": 0.0737,
+      "false_positive_count": 164,
+      "attack_detection_rate": 0.9891,
+      "true_positive_count": 273,
+      "missed_attacks_count": 3
+    },
+    {
+      "dataset_name": "AWID3 Split Deauth_30 (Processed Peak Attack Split)",
+      "dataset_role": "Separate Multi-Tier Attack Split",
+      "total_records": 50000,
+      "normal_records": 41060,
+      "attack_records": 8940,
+      "evaluated_cutoff": -0.089914,
+      "false_positive_rate_on_normal": 0.1294,
+      "false_positive_count": 5314,
+      "attack_detection_rate": 0.9895,
+      "true_positive_count": 8846,
+      "missed_attacks_count": 94
+    }
+  ]
+}

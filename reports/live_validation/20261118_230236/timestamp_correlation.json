@@ -1,0 +1,55 @@
+{
+  "capture_comparison": {
+    "independent_tshark_total_frames": 36011,
+    "soc_host_captured_packets": 13103,
+    "soc_host_processed_packets": 13103,
+    "soc_host_dropped_packets": 0,
+    "ingestion_ratio_pct": 36.39
+  },
+  "period_breakdown_independent_frames": {
+    "Period A": 17761,
+    "Period B": 15776,
+    "Period C": 1020,
+    "Period D": 1454
+  },
+  "protocol_comparison": {
+    "tshark": {
+      "TCP": 21249,
+      "UDP": 13593,
+      "ICMP": 0,
+      "OTHER": 1169
+    },
+    "soc": {
+      "ICMP": 0,
+      "OTHER": 53,
+      "TCP": 4568,
+      "UDP": 8482
+    }
+  },
+  "top_independent_destinations": {
+    "192.168.0.109": 24453,
+    "20.202.56.101": 3753,
+    "103.102.166.224": 3029,
+    "104.16.123.96": 356,
+    "4.186.157.192": 340,
+    "172.217.113.4": 320,
+    "172.217.117.4": 274,
+    "198.252.206.1": 232,
+    "104.18.21.81": 197,
+    "104.18.32.47": 188
+  },
+  "soc_anomaly_statistics": {
+    "total_events": 1018,
+    "host_ip_events": 1018,
+    "mean_anomaly_score": 0.851041,
+    "min_anomaly_score": 0.78,
+    "max_anomaly_score": 0.99,
+    "attack_alert_count": 994,
+    "victim_degraded_count": 0,
+    "uncertain_count": 0,
+    "severity_distribution": {
+      "HIGH": 994,
+      "MEDIUM": 24
+    }
+  }
+}

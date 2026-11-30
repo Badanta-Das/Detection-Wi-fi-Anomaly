@@ -1,0 +1,375 @@
+{
+  "phase": "4.1",
+  "timestamp": "2026-11-15T13:41:40.032151",
+  "target_rates_pps": [
+    100,
+    500,
+    1000,
+    2000,
+    5000
+  ],
+  "micro_batch_size": 64,
+  "min_duration_sec": 15,
+  "results": [
+    {
+      "target_pps": 100,
+      "batch_size": 1,
+      "total_injected": 1500,
+      "total_dropped": 0,
+      "total_processed": 1500,
+      "loss_rate_pct": 0.0,
+      "elapsed_produce_sec": 15.0,
+      "elapsed_consume_sec": 16.23,
+      "actual_input_rate_pps": 100.0,
+      "actual_output_rate_pps": 92.4,
+      "latency_us": {
+        "mean": 10802.2,
+        "p50": 10907.05,
+        "p95": 12549.93,
+        "p99": 13829.13
+      },
+      "queue": {
+        "max_capacity": 10000,
+        "initial_depth": 0,
+        "final_depth": 0,
+        "peak_depth": 0,
+        "peak_fill_pct": 0.0
+      },
+      "cpu_percent": 0.0,
+      "memory_mb": {
+        "before": 204.41,
+        "after": 204.77,
+        "delta": 0.36
+      },
+      "arbitration": {
+        "raw_anomalies": 524,
+        "attack_alerts": 357
+      },
+      "mode": "single_sample"
+    },
+    {
+      "target_pps": 100,
+      "batch_size": 64,
+      "total_injected": 1500,
+      "total_dropped": 0,
+      "total_processed": 1500,
+      "loss_rate_pct": 0.0,
+      "elapsed_produce_sec": 15.0,
+      "elapsed_consume_sec": 15.01,
+      "actual_input_rate_pps": 100.0,
+      "actual_output_rate_pps": 99.9,
+      "latency_us": {
+        "mean": 394.27,
+        "p50": 233.05,
+        "p95": 323.0,
+        "p99": 9971.17
+      },
+      "queue": {
+        "max_capacity": 10000,
+        "initial_depth": 0,
+        "final_depth": 0,
+        "peak_depth": 0,
+        "peak_fill_pct": 0.0
+      },
+      "cpu_percent": 1.6,
+      "memory_mb": {
+        "before": 204.88,
+        "after": 204.97,
+        "delta": 0.1
+      },
+      "arbitration": {
+        "raw_anomalies": 524,
+        "attack_alerts": 357
+      },
+      "mode": "micro_batch"
+    },
+    {
+      "target_pps": 500,
+      "batch_size": 1,
+      "total_injected": 7489,
+      "total_dropped": 0,
+      "total_processed": 1380,
+      "loss_rate_pct": 0.0,
+      "elapsed_produce_sec": 15.0,
+      "elapsed_consume_sec": 17.02,
+      "actual_input_rate_pps": 499.2,
+      "actual_output_rate_pps": 81.1,
+      "latency_us": {
+        "mean": 12319.4,
+        "p50": 12154.65,
+        "p95": 14278.18,
+        "p99": 16518.54
+      },
+      "queue": {
+        "max_capacity": 10000,
+        "initial_depth": 823,
+        "final_depth": 5874,
+        "peak_depth": 5874,
+        "peak_fill_pct": 58.74
+      },
+      "cpu_percent": 0.0,
+      "memory_mb": {
+        "before": 204.97,
+        "after": 204.99,
+        "delta": 0.02
+      },
+      "arbitration": {
+        "raw_anomalies": 524,
+        "attack_alerts": 357
+      },
+      "mode": "single_sample"
+    },
+    {
+      "target_pps": 500,
+      "batch_size": 64,
+      "total_injected": 7500,
+      "total_dropped": 0,
+      "total_processed": 7500,
+      "loss_rate_pct": 0.0,
+      "elapsed_produce_sec": 15.0,
+      "elapsed_consume_sec": 15.01,
+      "actual_input_rate_pps": 500.0,
+      "actual_output_rate_pps": 499.6,
+      "latency_us": {
+        "mean": 365.73,
+        "p50": 190.8,
+        "p95": 251.2,
+        "p99": 10906.48
+      },
+      "queue": {
+        "max_capacity": 10000,
+        "initial_depth": 1,
+        "final_depth": 1,
+        "peak_depth": 1,
+        "peak_fill_pct": 0.01
+      },
+      "cpu_percent": 0.0,
+      "memory_mb": {
+        "before": 204.99,
+        "after": 205.03,
+        "delta": 0.04
+      },
+      "arbitration": {
+        "raw_anomalies": 1307,
+        "attack_alerts": 1103
+      },
+      "mode": "micro_batch"
+    },
+    {
+      "target_pps": 1000,
+      "batch_size": 1,
+      "total_injected": 11288,
+      "total_dropped": 3679,
+      "total_processed": 1513,
+      "loss_rate_pct": 24.5807,
+      "elapsed_produce_sec": 15.05,
+      "elapsed_consume_sec": 17.07,
+      "actual_input_rate_pps": 749.8,
+      "actual_output_rate_pps": 88.6,
+      "latency_us": {
+        "mean": 11271.41,
+        "p50": 11362.8,
+        "p95": 12853.24,
+        "p99": 13657.09
+      },
+      "queue": {
+        "max_capacity": 10000,
+        "initial_depth": 903,
+        "final_depth": 9995,
+        "peak_depth": 9995,
+        "peak_fill_pct": 99.95
+      },
+      "cpu_percent": 0.0,
+      "memory_mb": {
+        "before": 205.07,
+        "after": 205.2,
+        "delta": 0.13
+      },
+      "arbitration": {
+        "raw_anomalies": 524,
+        "attack_alerts": 357
+      },
+      "mode": "single_sample"
+    },
+    {
+      "target_pps": 1000,
+      "batch_size": 64,
+      "total_injected": 15000,
+      "total_dropped": 0,
+      "total_processed": 15000,
+      "loss_rate_pct": 0.0,
+      "elapsed_produce_sec": 15.0,
+      "elapsed_consume_sec": 15.01,
+      "actual_input_rate_pps": 1000.0,
+      "actual_output_rate_pps": 999.3,
+      "latency_us": {
+        "mean": 368.08,
+        "p50": 187.7,
+        "p95": 238.9,
+        "p99": 11669.64
+      },
+      "queue": {
+        "max_capacity": 10000,
+        "initial_depth": 1,
+        "final_depth": 1,
+        "peak_depth": 8,
+        "peak_fill_pct": 0.08
+      },
+      "cpu_percent": 0.0,
+      "memory_mb": {
+        "before": 205.2,
+        "after": 205.39,
+        "delta": 0.19
+      },
+      "arbitration": {
+        "raw_anomalies": 1540,
+        "attack_alerts": 1333
+      },
+      "mode": "micro_batch"
+    },
+    {
+      "target_pps": 2000,
+      "batch_size": 1,
+      "total_injected": 11142,
+      "total_dropped": 18788,
+      "total_processed": 1354,
+      "loss_rate_pct": 62.7731,
+      "elapsed_produce_sec": 15.01,
+      "elapsed_consume_sec": 17.03,
+      "actual_input_rate_pps": 742.4,
+      "actual_output_rate_pps": 79.5,
+      "latency_us": {
+        "mean": 12559.06,
+        "p50": 12765.05,
+        "p95": 14958.39,
+        "p99": 16238.89
+      },
+      "queue": {
+        "max_capacity": 10000,
+        "initial_depth": 954,
+        "final_depth": 10000,
+        "peak_depth": 10000,
+        "peak_fill_pct": 100.0
+      },
+      "cpu_percent": 0.0,
+      "memory_mb": {
+        "before": 205.53,
+        "after": 205.55,
+        "delta": 0.02
+      },
+      "arbitration": {
+        "raw_anomalies": 524,
+        "attack_alerts": 357
+      },
+      "mode": "single_sample"
+    },
+    {
+      "target_pps": 2000,
+      "batch_size": 64,
+      "total_injected": 30000,
+      "total_dropped": 0,
+      "total_processed": 30000,
+      "loss_rate_pct": 0.0,
+      "elapsed_produce_sec": 15.0,
+      "elapsed_consume_sec": 15.01,
+      "actual_input_rate_pps": 2000.0,
+      "actual_output_rate_pps": 1998.4,
+      "latency_us": {
+        "mean": 342.92,
+        "p50": 142.1,
+        "p95": 221.21,
+        "p99": 11885.17
+      },
+      "queue": {
+        "max_capacity": 10000,
+        "initial_depth": 1,
+        "final_depth": 1,
+        "peak_depth": 16,
+        "peak_fill_pct": 0.16
+      },
+      "cpu_percent": 0.0,
+      "memory_mb": {
+        "before": 205.55,
+        "after": 206.45,
+        "delta": 0.89
+      },
+      "arbitration": {
+        "raw_anomalies": 3167,
+        "attack_alerts": 2913
+      },
+      "mode": "micro_batch"
+    },
+    {
+      "target_pps": 5000,
+      "batch_size": 1,
+      "total_injected": 11257,
+      "total_dropped": 63731,
+      "total_processed": 1460,
+      "loss_rate_pct": 84.9883,
+      "elapsed_produce_sec": 15.01,
+      "elapsed_consume_sec": 17.02,
+      "actual_input_rate_pps": 750.1,
+      "actual_output_rate_pps": 85.8,
+      "latency_us": {
+        "mean": 11645.29,
+        "p50": 11540.1,
+        "p95": 14000.68,
+        "p99": 14834.63
+      },
+      "queue": {
+        "max_capacity": 10000,
+        "initial_depth": 982,
+        "final_depth": 10000,
+        "peak_depth": 10000,
+        "peak_fill_pct": 100.0
+      },
+      "cpu_percent": 0.0,
+      "memory_mb": {
+        "before": 206.68,
+        "after": 206.68,
+        "delta": 0.0
+      },
+      "arbitration": {
+        "raw_anomalies": 524,
+        "attack_alerts": 357
+      },
+      "mode": "single_sample"
+    },
+    {
+      "target_pps": 5000,
+      "batch_size": 64,
+      "total_injected": 55166,
+      "total_dropped": 19827,
+      "total_processed": 52293,
+      "loss_rate_pct": 26.4385,
+      "elapsed_produce_sec": 15.0,
+      "elapsed_consume_sec": 17.02,
+      "actual_input_rate_pps": 3677.3,
+      "actual_output_rate_pps": 3071.8,
+      "latency_us": {
+        "mean": 322.97,
+        "p50": 131.6,
+        "p95": 189.9,
+        "p99": 11319.65
+      },
+      "queue": {
+        "max_capacity": 10000,
+        "initial_depth": 424,
+        "final_depth": 9944,
+        "peak_depth": 10000,
+        "peak_fill_pct": 100.0
+      },
+      "cpu_percent": 0.0,
+      "memory_mb": {
+        "before": 206.68,
+        "after": 210.55,
+        "delta": 3.87
+      },
+      "arbitration": {
+        "raw_anomalies": 4469,
+        "attack_alerts": 3745
+      },
+      "mode": "micro_batch"
+    }
+  ]
+}

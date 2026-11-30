@@ -1,0 +1,16 @@
+{
+  "experiment_id": "EXP-09",
+  "title": "Temporal EWMA and CUSUM Rate Shift Analysis",
+  "attack_detection": {
+    "baseline_level_b_first_alert_frame": 12,
+    "baseline_level_b_time_to_detect_sec": 0.0013,
+    "ewma_first_alert_frame": 0,
+    "ewma_time_to_detect_sec": 0.0004,
+    "detection_speedup_factor": 3.4
+  },
+  "normal_stability": {
+    "normal_frames_evaluated": 20000,
+    "normal_false_alarms": 20000,
+    "normal_peak_ewma_rate": 9994.1
+  }
+}

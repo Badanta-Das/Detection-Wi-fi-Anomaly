@@ -1,0 +1,8 @@
+experiment,roc_auc,average_precision,recall,fpr,precision
+A. Train AWID2 -> Test AWID2 (45 feat),0.9057,0.9474,0.6217,0.102,0.9475
+B. Train AWID3 -> Test AWID3 (45 feat),0.5745,0.1264,0.0227,0.046,0.0632
+C. Train AWID2 -> Test AWID3 (45 feat),0.4637,0.1224,0.0919,0.4456,0.0274
+D. Train AWID3 -> Test AWID2 (45 feat),0.6696,0.8589,0.2183,0.0752,0.8959
+E1. Pooled Train -> Test AWID2 (45 feat),0.7999,0.9082,0.3807,0.0511,0.9567
+E2. Pooled Train -> Test AWID3 (45 feat),0.4876,0.1092,0.0412,0.1521,0.0357
+F. Invariant PCA: Train AWID2 -> Test AWID3 (Cat A Invar),0.7168,0.2605,0.7177,0.2205,0.3078

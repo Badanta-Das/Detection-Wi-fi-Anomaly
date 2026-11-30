@@ -1,0 +1,422 @@
+{
+  "title": "Stage 2.0.2 Quality Gate Corruption & Adversarial Audit",
+  "total_corruption_tests": 24,
+  "passed_tests": 24,
+  "failed_tests": 0,
+  "all_gates_fail_closed": true,
+  "test_results": [
+    {
+      "test_id": "TEST-00",
+      "target_gate": "BASELINE",
+      "description": "Clean synthetic batch verification",
+      "corruption_applied": "None (perfect data)",
+      "expected_failing_gate": "NONE",
+      "actual_gate_passed": null,
+      "overall_pipeline_verdict": "PASSED",
+      "audit_verdict": "PASS",
+      "details": {}
+    },
+    {
+      "test_id": "TEST-01",
+      "target_gate": "GATE-01",
+      "description": "Feature table row count truncation (95 vs 100)",
+      "corruption_applied": "Truncate df_feat to 95 rows",
+      "expected_failing_gate": "GATE-01_row_count_preservation",
+      "actual_gate_passed": false,
+      "overall_pipeline_verdict": "FAILED_CLOSED",
+      "audit_verdict": "PASS",
+      "details": {
+        "passed": false,
+        "expected_rows": 100,
+        "measured_rows": {
+          "features": 95,
+          "labels_cls": 100,
+          "labels_atk": 100
+        }
+      }
+    },
+    {
+      "test_id": "TEST-02",
+      "target_gate": "GATE-02",
+      "description": "Per-file row reconciliation mismatch",
+      "corruption_applied": "source_file_row_counts expects 120, found 100",
+      "expected_failing_gate": "GATE-02_per_file_reconciliation",
+      "actual_gate_passed": false,
+      "overall_pipeline_verdict": "FAILED_CLOSED",
+      "audit_verdict": "PASS",
+      "details": {
+        "passed": false,
+        "files_evaluated": 1,
+        "file_details": {
+          "1": {
+            "expected": 120,
+            "cls": 100,
+            "atk": 100,
+            "match": false
+          }
+        }
+      }
+    },
+    {
+      "test_id": "TEST-03A",
+      "target_gate": "GATE-03",
+      "description": "Feature schema missing required column",
+      "corruption_applied": "Dropped column 'is_deauth'",
+      "expected_failing_gate": "GATE-03_feature_schema",
+      "actual_gate_passed": false,
+      "overall_pipeline_verdict": "FAILED_CLOSED",
+      "audit_verdict": "PASS",
+      "details": {
+        "passed": false,
+        "expected_total_cols": 52,
+        "actual_total_cols": 51,
+        "exact_order_match": false
+      }
+    },
+    {
+      "test_id": "TEST-03B",
+      "target_gate": "GATE-03",
+      "description": "Feature schema column ordering inverted",
+      "corruption_applied": "Swapped last two column positions",
+      "expected_failing_gate": "GATE-03_feature_schema",
+      "actual_gate_passed": false,
+      "overall_pipeline_verdict": "FAILED_CLOSED",
+      "audit_verdict": "PASS",
+      "details": {
+        "passed": false,
+        "expected_total_cols": 52,
+        "actual_total_cols": 52,
+        "exact_order_match": false
+      }
+    },
+    {
+      "test_id": "TEST-04",
+      "target_gate": "GATE-04",
+      "description": "Feature column dtype Float64 non-compliance",
+      "corruption_applied": "Casted frame_len to float64",
+      "expected_failing_gate": "GATE-04_float32_dtypes",
+      "actual_gate_passed": false,
+      "overall_pipeline_verdict": "FAILED_CLOSED",
+      "audit_verdict": "PASS",
+      "details": {
+        "passed": false,
+        "non_float32_columns": [
+          "frame_len:float64"
+        ]
+      }
+    },
+    {
+      "test_id": "TEST-05",
+      "target_gate": "GATE-05",
+      "description": "Floating-point NaN value injection",
+      "corruption_applied": "Injected np.nan at row 10 in signal_dbm",
+      "expected_failing_gate": "GATE-05_null_and_nan_separation",
+      "actual_gate_passed": false,
+      "overall_pipeline_verdict": "FAILED_CLOSED",
+      "audit_verdict": "PASS",
+      "details": {
+        "passed": false,
+        "floating_point_nans": 1,
+        "null_or_none_objects": 0
+      }
+    },
+    {
+      "test_id": "TEST-06A",
+      "target_gate": "GATE-06",
+      "description": "Positive infinity (+inf) injection",
+      "corruption_applied": "Injected np.inf at row 15 in win_m_pkt_rate",
+      "expected_failing_gate": "GATE-06_infinity_detection",
+      "actual_gate_passed": false,
+      "overall_pipeline_verdict": "FAILED_CLOSED",
+      "audit_verdict": "PASS",
+      "details": {
+        "passed": false,
+        "positive_infinity_count": 1,
+        "negative_infinity_count": 0
+      }
+    },
+    {
+      "test_id": "TEST-06B",
+      "target_gate": "GATE-06",
+      "description": "Negative infinity (-inf) injection",
+      "corruption_applied": "Injected -np.inf at row 20 in signal_dbm",
+      "expected_failing_gate": "GATE-06_infinity_detection",
+      "actual_gate_passed": false,
+      "overall_pipeline_verdict": "FAILED_CLOSED",
+      "audit_verdict": "PASS",
+      "details": {
+        "passed": false,
+        "positive_infinity_count": 0,
+        "negative_infinity_count": 1
+      }
+    },
+    {
+      "test_id": "TEST-07A",
+      "target_gate": "GATE-07",
+      "description": "Physical upper bound violation",
+      "corruption_applied": "Set frame_len to 70000.0 > 65535.0",
+      "expected_failing_gate": "GATE-07_physical_feature_bounds",
+      "actual_gate_passed": false,
+      "overall_pipeline_verdict": "FAILED_CLOSED",
+      "audit_verdict": "PASS",
+      "details": {
+        "passed": false,
+        "violations": {
+          "frame_len": {
+            "measured_min": 256.0,
+            "measured_max": 70000.0,
+            "allowed_min": 0.0,
+            "allowed_max": 65535.0
+          }
+        }
+      }
+    },
+    {
+      "test_id": "TEST-07B",
+      "target_gate": "GATE-07",
+      "description": "Physical lower bound violation",
+      "corruption_applied": "Set signal_dbm to -150.0 dBm < -120.0 dBm",
+      "expected_failing_gate": "GATE-07_physical_feature_bounds",
+      "actual_gate_passed": false,
+      "overall_pipeline_verdict": "FAILED_CLOSED",
+      "audit_verdict": "PASS",
+      "details": {
+        "passed": false,
+        "violations": {
+          "signal_dbm": {
+            "measured_min": -150.0,
+            "measured_max": -55.0,
+            "allowed_min": -120.0,
+            "allowed_max": 0.0
+          }
+        }
+      }
+    },
+    {
+      "test_id": "TEST-08",
+      "target_gate": "GATE-08",
+      "description": "Feature / Label target leakage",
+      "corruption_applied": "Injected label_atk column into feature table",
+      "expected_failing_gate": "GATE-08_feature_label_separation",
+      "actual_gate_passed": false,
+      "overall_pipeline_verdict": "FAILED_CLOSED",
+      "audit_verdict": "PASS",
+      "details": {
+        "passed": false,
+        "leaked_columns": [
+          "label_atk"
+        ]
+      }
+    },
+    {
+      "test_id": "TEST-09A",
+      "target_gate": "GATE-09",
+      "description": "Discontinuous row IDs (gap in sequence)",
+      "corruption_applied": "Added gap of 5 at index 50",
+      "expected_failing_gate": "GATE-09_unique_continuous_row_ids",
+      "actual_gate_passed": false,
+      "overall_pipeline_verdict": "FAILED_CLOSED",
+      "audit_verdict": "PASS",
+      "details": {
+        "passed": false,
+        "row_id_start": 0,
+        "row_id_end": 104
+      }
+    },
+    {
+      "test_id": "TEST-09B",
+      "target_gate": "GATE-09",
+      "description": "Duplicate row ID injection",
+      "corruption_applied": "Duplicated row_id 9 at index 10",
+      "expected_failing_gate": "GATE-09_unique_continuous_row_ids",
+      "actual_gate_passed": false,
+      "overall_pipeline_verdict": "FAILED_CLOSED",
+      "audit_verdict": "PASS",
+      "details": {
+        "passed": false,
+        "row_id_start": 0,
+        "row_id_end": 99
+      }
+    },
+    {
+      "test_id": "TEST-09C",
+      "target_gate": "GATE-09",
+      "description": "Non-zero starting row ID",
+      "corruption_applied": "Set row_ids to 1..100 (non-zero start)",
+      "expected_failing_gate": "GATE-09_unique_continuous_row_ids",
+      "actual_gate_passed": false,
+      "overall_pipeline_verdict": "FAILED_CLOSED",
+      "audit_verdict": "PASS",
+      "details": {
+        "passed": false,
+        "row_id_start": 1,
+        "row_id_end": 100
+      }
+    },
+    {
+      "test_id": "TEST-10",
+      "target_gate": "GATE-10",
+      "description": "Cross-file timestamp synchronization misalignment",
+      "corruption_applied": "Desynchronized timestamp in labels_atk row 5",
+      "expected_failing_gate": "GATE-10_cross_file_row_correspondence",
+      "actual_gate_passed": false,
+      "overall_pipeline_verdict": "FAILED_CLOSED",
+      "audit_verdict": "PASS",
+      "details": {
+        "passed": false
+      }
+    },
+    {
+      "test_id": "TEST-11A",
+      "target_gate": "GATE-11",
+      "description": "Missing provenance metadata field",
+      "corruption_applied": "Dropped source_row_index from labels_cls",
+      "expected_failing_gate": "GATE-11_source_provenance",
+      "actual_gate_passed": false,
+      "overall_pipeline_verdict": "FAILED_CLOSED",
+      "audit_verdict": "PASS",
+      "details": {
+        "passed": false,
+        "provenance_fields_cls": [
+          "source_file"
+        ],
+        "provenance_fields_atk": [
+          "source_file",
+          "source_row_index"
+        ]
+      }
+    },
+    {
+      "test_id": "TEST-11B",
+      "target_gate": "GATE-11",
+      "description": "Negative source row index corruption",
+      "corruption_applied": "Set source_row_index = -1 at row 0",
+      "expected_failing_gate": "GATE-11_source_provenance",
+      "actual_gate_passed": false,
+      "overall_pipeline_verdict": "FAILED_CLOSED",
+      "audit_verdict": "PASS",
+      "details": {
+        "passed": false,
+        "provenance_fields_cls": [
+          "source_file",
+          "source_row_index"
+        ],
+        "provenance_fields_atk": [
+          "source_file",
+          "source_row_index"
+        ]
+      }
+    },
+    {
+      "test_id": "TEST-12",
+      "target_gate": "GATE-12",
+      "description": "Temporal timestamp regression (time jump backward)",
+      "corruption_applied": "Set timestamp at row 50 to 1.0s prior to row 49",
+      "expected_failing_gate": "GATE-12_timestamp_session_validation",
+      "actual_gate_passed": false,
+      "overall_pipeline_verdict": "FAILED_CLOSED",
+      "audit_verdict": "PASS",
+      "details": {
+        "passed": false,
+        "timestamp_regressions_detected": 1
+      }
+    },
+    {
+      "test_id": "TEST-13A",
+      "target_gate": "GATE-13",
+      "description": "Sentinel leakage into authentic CLS labels",
+      "corruption_applied": "Injected UNKNOWN_TRUNCATED into labels_cls row 10",
+      "expected_failing_gate": "GATE-13_sentinel_truncation_rule",
+      "actual_gate_passed": false,
+      "overall_pipeline_verdict": "FAILED_CLOSED",
+      "audit_verdict": "PASS",
+      "details": {
+        "passed": false,
+        "details": {
+          "cls_sentinel_leak": 1,
+          "total_sentinels": 0,
+          "expected_unmatched": 1317133,
+          "non_s9_sentinels": 0
+        }
+      }
+    },
+    {
+      "test_id": "TEST-13B",
+      "target_gate": "GATE-13",
+      "description": "Sentinel in non-Session 9 test file",
+      "corruption_applied": "Injected UNKNOWN_TRUNCATED into File 8 (non-S9)",
+      "expected_failing_gate": "GATE-13_sentinel_truncation_rule",
+      "actual_gate_passed": false,
+      "overall_pipeline_verdict": "FAILED_CLOSED",
+      "audit_verdict": "PASS",
+      "details": {
+        "passed": false,
+        "details": {
+          "cls_sentinel_leak": 0,
+          "total_sentinels": 1,
+          "expected_unmatched": 1317133,
+          "non_s9_sentinels": 1
+        }
+      }
+    },
+    {
+      "test_id": "TEST-13C",
+      "target_gate": "GATE-13",
+      "description": "Sentinel placed before truncation boundary in S9",
+      "corruption_applied": "Injected UNKNOWN_TRUNCATED at row index < 3211471 in S9",
+      "expected_failing_gate": "GATE-13_sentinel_truncation_rule",
+      "actual_gate_passed": false,
+      "overall_pipeline_verdict": "FAILED_CLOSED",
+      "audit_verdict": "PASS",
+      "details": {
+        "passed": false,
+        "details": {
+          "cls_sentinel_leak": 0,
+          "total_sentinels": 1,
+          "expected_unmatched": 1317133,
+          "non_s9_sentinels": 0,
+          "sentinels_in_pre_truncation": 1,
+          "sentinels_in_post_truncation": 0
+        }
+      }
+    },
+    {
+      "test_id": "TEST-13D",
+      "target_gate": "GATE-13",
+      "description": "Missing sentinel in physically truncated S9 tail",
+      "corruption_applied": "Substituted 'normal' for sentinel in truncated region (>= 3211471)",
+      "expected_failing_gate": "GATE-13_sentinel_truncation_rule",
+      "actual_gate_passed": false,
+      "overall_pipeline_verdict": "FAILED_CLOSED",
+      "audit_verdict": "PASS",
+      "details": {
+        "passed": false,
+        "details": {
+          "cls_sentinel_leak": 0,
+          "total_sentinels": 99,
+          "expected_unmatched": 1317133,
+          "non_s9_sentinels": 0,
+          "sentinels_in_pre_truncation": 0,
+          "sentinels_in_post_truncation": 99
+        }
+      }
+    },
+    {
+      "test_id": "TEST-13E",
+      "target_gate": "GATE-13",
+      "description": "Sentinel present in intact partition (reduced_train)",
+      "corruption_applied": "Injected UNKNOWN_TRUNCATED into reduced_train ATK labels",
+      "expected_failing_gate": "GATE-13_sentinel_truncation_rule",
+      "actual_gate_passed": false,
+      "overall_pipeline_verdict": "FAILED_CLOSED",
+      "audit_verdict": "PASS",
+      "details": {
+        "passed": false,
+        "details": {
+          "cls_sentinel_leak": 0,
+          "sentinel_count_in_intact_partition": 1
+        }
+      }
+    }
+  ]
+}

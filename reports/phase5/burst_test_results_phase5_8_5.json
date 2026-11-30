@@ -1,0 +1,76 @@
+{
+  "timestamp": "2026-11-16 13:59:35",
+  "production_metrics": {
+    "elapsed_seconds": 10.3224,
+    "total_enqueued": 450,
+    "total_processed": 450,
+    "total_dropped": 0,
+    "packet_loss_rate_pct": 0.0,
+    "max_queue_backlog": 398,
+    "queue_high_water_mark_pct": 19.9,
+    "overflow_event_count": 0,
+    "throughput_packets_per_second": 43.6,
+    "latency_microseconds": {
+      "mean": 22861.03,
+      "p50": 17750.55,
+      "p95": 51193.77,
+      "p99": 99704.35,
+      "min": 10260.0,
+      "max": 220797.0
+    },
+    "arbitration_summary": {
+      "raw_level_a_anomalies": 0,
+      "arbitrated_attack_alerts": 0,
+      "victim_degraded_assigned": 0,
+      "collateral_alarms_suppressed": 0
+    },
+    "shadow_metrics": {
+      "shadow_enabled": true,
+      "async_mode": false,
+      "queue_capacity": 200,
+      "current_queue_depth": 0,
+      "peak_queue_depth": 7,
+      "peak_queue_fill_pct": 3.5,
+      "total_submitted": 449,
+      "total_evaluated": 450,
+      "queue_dropped_evaluations": 0,
+      "drop_rate_pct": 0.0,
+      "processing_errors": 0,
+      "divergent_decisions": 0,
+      "prod_only_alerts": 0,
+      "exp04_only_alerts": 0
+    }
+  },
+  "shadow_metrics": {
+    "shadow_enabled": true,
+    "async_mode": false,
+    "queue_capacity": 200,
+    "current_queue_depth": 0,
+    "peak_queue_depth": 7,
+    "peak_queue_fill_pct": 3.5,
+    "total_submitted": 449,
+    "total_evaluated": 450,
+    "queue_dropped_evaluations": 0,
+    "drop_rate_pct": 0.0,
+    "processing_errors": 0,
+    "divergent_decisions": 0,
+    "prod_only_alerts": 0,
+    "exp04_only_alerts": 0
+  },
+  "overflow_audit": {
+    "max_queue_capacity": 2000,
+    "peak_queue_depth": 398,
+    "peak_queue_fill_pct": 19.9,
+    "total_enqueued": 450,
+    "total_processed": 450,
+    "total_dropped": 0,
+    "packet_loss_rate_pct": 0.0,
+    "overflow_event_count": 0,
+    "overflow_events_sample": []
+  },
+  "verdict": {
+    "zero_production_loss": true,
+    "observable_overflow_telemetry": false,
+    "graceful_stabilization": true
+  }
+}

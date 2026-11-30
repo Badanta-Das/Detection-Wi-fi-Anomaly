@@ -1,0 +1,73 @@
+{
+  "report_metadata": {
+    "report_id": "REP-1794766301-687dee",
+    "title": "API Snapshot Report",
+    "report_type": "EXECUTIVE_SUMMARY",
+    "generated_at": 1794766301.8243458,
+    "generated_by": "SOC Analyst",
+    "analyst_notes": "",
+    "system": "Wi-Fi Anomaly Detection System (Cybersecurity SOC)"
+  },
+  "investigation": {
+    "investigation_id": "INV-1794766301-93fc1e",
+    "title": "Report API Inv",
+    "description": "",
+    "status": "OPEN",
+    "severity": "MEDIUM",
+    "priority": "MEDIUM",
+    "lead_analyst": "SOC Analyst",
+    "assigned_team": "SOC Tier 2",
+    "tags_json": "[]",
+    "created_at": 1794766301.7861102,
+    "updated_at": 1794766301.7861102,
+    "closed_at": null,
+    "summary": "",
+    "conclusion_verdict": "",
+    "recommendations_json": "[]",
+    "metadata_json": "{}",
+    "tags": [],
+    "metadata": {},
+    "recommendations": [],
+    "event_count": 0,
+    "evidence_count": 0,
+    "hypothesis_count": 0
+  },
+  "event_summary": {
+    "total_associated_events": 0,
+    "events_snapshot": []
+  },
+  "timeline_snapshot": [
+    {
+      "entry_id": "TL-1794766301-b2ed91",
+      "investigation_id": "INV-1794766301-93fc1e",
+      "timestamp": 1794766301.7941422,
+      "entry_type": "STATUS_CHANGE",
+      "title": "Investigation Opened: Report API Inv",
+      "description": "Investigation initialized with severity 'MEDIUM' and priority 'MEDIUM'.",
+      "actor": "SOC Analyst",
+      "source_ref": null,
+      "metadata_json": "{}",
+      "metadata": {}
+    }
+  ],
+  "evidence_snapshot": [],
+  "hypotheses_snapshot": [],
+  "analyst_notes_snapshot": [],
+  "audit_trail_snapshot": [
+    {
+      "log_id": "LOG-fc961ab8",
+      "investigation_id": "INV-1794766301-93fc1e",
+      "timestamp": 1794766301.800511,
+      "actor": "SOC Analyst",
+      "action": "INVESTIGATION_CREATED",
+      "entity_type": "INVESTIGATION",
+      "entity_id": "INV-1794766301-93fc1e",
+      "details_json": "{\"title\": \"Report API Inv\", \"severity\": \"MEDIUM\", \"priority\": \"MEDIUM\"}",
+      "details": {
+        "title": "Report API Inv",
+        "severity": "MEDIUM",
+        "priority": "MEDIUM"
+      }
+    }
+  ]
+}

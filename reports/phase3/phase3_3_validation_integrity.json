@@ -1,0 +1,88 @@
+{
+  "timestamp": "2026-11-15 03:38:55",
+  "train_files_count": 5,
+  "val_files_count": 5,
+  "test_files_count": 13,
+  "train_files": [
+    "1.Deauth/Deauth_0",
+    "2.Disas/Disas_0",
+    "4.Rogue_AP/RogueAP_0",
+    "5.Krack/Krack_0",
+    "12.Evil_Twin/Evil_Twin_0"
+  ],
+  "val_files": [
+    "1.Deauth/Deauth_1",
+    "2.Disas/Disas_1",
+    "4.Rogue_AP/RogueAP_1",
+    "5.Krack/Krack_1",
+    "12.Evil_Twin/Evil_Twin_1"
+  ],
+  "test_files": [
+    "1.Deauth/Deauth_30",
+    "2.Disas/Disas_34",
+    "3.(Re)Assoc/(Re)Assoc_24",
+    "4.Rogue_AP/RogueAP_29",
+    "5.Krack/Krack_26",
+    "6.Kr00k/Kr00k_40",
+    "7.SSH/SSH_31",
+    "8.Botnet/Botnet_25",
+    "9.Malware/Malware_40",
+    "10.SQL_Injection/SQL_Injection_36",
+    "11.SSDP/SSDP_161",
+    "12.Evil_Twin/Evil_Twin_42",
+    "13.Website_spoofing/Website_spoofing_52"
+  ],
+  "file_overlap_train_val": [],
+  "file_overlap_train_test": [],
+  "file_overlap_val_test": [],
+  "are_all_partitions_strictly_disjoint": true,
+  "train_label_purity": {
+    "is_pure_normal": true,
+    "distributions": {
+      "1.Deauth/Deauth_0": {
+        "Normal": 50000
+      },
+      "2.Disas/Disas_0": {
+        "Normal": 50000
+      },
+      "4.Rogue_AP/RogueAP_0": {
+        "Normal": 50000
+      },
+      "5.Krack/Krack_0": {
+        "Normal": 50000
+      },
+      "12.Evil_Twin/Evil_Twin_0": {
+        "Normal": 49997
+      }
+    }
+  },
+  "val_label_purity": {
+    "is_pure_normal": true,
+    "distributions": {
+      "1.Deauth/Deauth_1": {
+        "Normal": 50000
+      },
+      "2.Disas/Disas_1": {
+        "Normal": 50000
+      },
+      "4.Rogue_AP/RogueAP_1": {
+        "Normal": 50000
+      },
+      "5.Krack/Krack_1": {
+        "Normal": 50000
+      },
+      "12.Evil_Twin/Evil_Twin_1": {
+        "Normal": 50000
+      }
+    }
+  },
+  "preprocessor_fitting": {
+    "fit_split": "train_only",
+    "val_and_test_fitted": false
+  },
+  "threshold_calibration": {
+    "calibration_split": "validation_only",
+    "test_labels_accessed": false
+  },
+  "status": "PASS"
+}

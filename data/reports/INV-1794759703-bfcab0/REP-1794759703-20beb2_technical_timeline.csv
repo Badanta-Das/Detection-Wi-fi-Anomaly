@@ -1,0 +1,34 @@
+=== INVESTIGATION REPORT SUMMARY ===
+Investigation ID,INV-1794759703-bfcab0
+Title,Active 802.11 Deauth Flood Disruption on Channel 6
+Status,IN_PROGRESS
+Severity,HIGH
+Priority,HIGH
+Lead Analyst,Senior SOC Specialist
+Assigned Team,Wi-Fi Threat Response
+Verdict,
+Summary,
+
+=== ASSOCIATED SECURITY EVENTS ===
+Event ID,Timestamp,Capture Source,Detector,Anomaly Score,Decision,Severity,Suppressed,Transmitter,Forensic Reason
+EVT-AWID3-DEAUTH-001,1794756103.3861992,WIFI_80211,Level_A_IsolationForest,-0.04821,CONFIRMED_ALERT,HIGH,0,00:14:6c:7e:40:80,High framing distortion: Delta sequence jump across management frames
+EVT-AWID3-DEAUTH-002,1794756113.3861992,WIFI_80211,Level_B_ChannelDetector,-0.03541,CONFIRMED_ALERT,CRITICAL,0,00:14:6c:7e:40:80,Macro spectrum disruption: Deauthentication frame rate exceeded 45 fps
+EVT-AWID3-DEAUTH-003,1794756123.3861992,WIFI_80211,ContextualArbitrator,-0.08912,VICTIM_DEGRADED,LOW,1,d0:17:6a:33:11:ff,Suppressed false alarm: Associated station degraded due to channel-wide flood
+
+=== EVIDENCE INVENTORY & CUSTODY ===
+Evidence ID,Title,Type,Filename,Size Bytes,SHA-256 Hash,Verified
+EV-1794759703-6bd56e,Raw Packet Capture Extract (Frames 1-45),PCAP_SAMPLE,deauth_burst_ch6.pcap,76,afb8bd7fdd7805c4e0d5555e968cd96a5e35f1f2aa5fb70e0acf7c60138a48a5,1
+
+=== ATTACK HYPOTHESES & ATTRIBUTION ===
+Hypothesis ID,Title,Attack Family,Status,Confidence Level,Verdict Rationale
+HYP-1794759703-53a576,Rogue Station Deauthentication Injection,DEAUTH_FLOOD,PROPOSED,MODERATE,Corroborating evidence present with minor contradictions or uncertainties (net support 3.5).
+
+=== CHRONOLOGICAL TIMELINE MILESTONES ===
+Timestamp,Type,Title,Actor,Description
+1794759703.4089098,STATUS_CHANGE,Investigation Opened: Active 802.11 Deauth Flood Disruption on Channel 6,Security Orchestrator,Investigation initialized with severity 'HIGH' and priority 'HIGH'.
+1794759703.4236104,EVENT_LINKED,Linked 3 Security Event(s),Security Orchestrator,Initial seed events linked during investigation creation
+1794759703.442998,STATUS_CHANGE,Status Changed: OPEN -> IN_PROGRESS,Senior SOC Specialist,Triaged and confirmed active channel disruption.
+1794759703.466706,EVIDENCE_ADDED,Evidence Added: Raw Packet Capture Extract (Frames 1-45),Forensic Triage Engineer,"Registered 'deauth_burst_ch6.pcap' (PCAP_SAMPLE, 76 bytes, SHA-256: afb8bd7fdd78...)."
+1794759703.489353,HYPOTHESIS_FORMED,Hypothesis Formulated: Rogue Station Deauthentication Injection,Senior SOC Specialist,Hypothesis proposed for family 'DEAUTH_FLOOD' with initial confidence 'LOW'.
+1794759703.5912259,CONTAINMENT,802.11w Protected Management Frames (PMF) Recommended,Senior SOC Specialist,Recommended activating 802.11w PMF on AP to cryptographically authenticate deauth/disas management frames.
+1794759703.6262326,REPORT_GENERATED,Forensic Report Generated: Incident Briefing Report - Deauth Flood Ch6 (JSON),Senior SOC Specialist,"Generated immutable snapshot REP-1794759703-c32f3e (16813 bytes, SHA-256: 5ad5e65808dc...)."

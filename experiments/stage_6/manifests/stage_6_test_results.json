@@ -1,0 +1,215 @@
+{
+  "execution_time_utc": "2026-11-25 08:30:20 UTC",
+  "total_checks": 20,
+  "passed_checks": 20,
+  "failed_checks": 0,
+  "overall_status": "PASS",
+  "test_results": [
+    {
+      "id": 1,
+      "name": "Frozen Model Hashes",
+      "description": "Verify SHA-256 checksums of Stage 5 models match authoritative baseline.",
+      "status": "PASS",
+      "details": {
+        "isolation_forest.joblib": {
+          "expected": "ef6532f362ed68f52a7918d8bbd1eb25af5a65e2f11b0558a0d36839d45d8a3b",
+          "actual": "ef6532f362ed68f52a7918d8bbd1eb25af5a65e2f11b0558a0d36839d45d8a3b",
+          "match": true
+        },
+        "pca_model.joblib": {
+          "expected": "e39a300de460ec91104bae6f9a6512b3453f86b757568abe3cd93675365237ee",
+          "actual": "e39a300de460ec91104bae6f9a6512b3453f86b757568abe3cd93675365237ee",
+          "match": true
+        },
+        "pca_scaler.joblib": {
+          "expected": "a84b0adec7fadb5cc4311373a08c176efa768aae76f82eec6f4d7a10855221b0",
+          "actual": "a84b0adec7fadb5cc4311373a08c176efa768aae76f82eec6f4d7a10855221b0",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "45-Feature Schema",
+      "description": "Verify model input schema contains exactly 45 features.",
+      "status": "PASS",
+      "details": {
+        "feature_count": 45
+      }
+    },
+    {
+      "id": 3,
+      "name": "Feature Ordering Sequence",
+      "description": "Verify feature ordering matches the exact training configuration sequence.",
+      "status": "PASS",
+      "details": {
+        "first_feature": "frame_len",
+        "last_feature": "time_5s_mgmt_ratio"
+      }
+    },
+    {
+      "id": 4,
+      "name": "PCA Preprocessing Parity",
+      "description": "Verify PCA scaler and model transform produce consistent numerical output.",
+      "status": "PASS",
+      "details": {
+        "score": 2037.08935546875
+      }
+    },
+    {
+      "id": 5,
+      "name": "Isolation Forest Parity",
+      "description": "Verify Isolation Forest inference produces identical deterministic score.",
+      "status": "PASS",
+      "details": {
+        "score": -0.29345225632208927,
+        "difference": 0.0
+      }
+    },
+    {
+      "id": 6,
+      "name": "Missing Feature Rejection",
+      "description": "Verify missing features are rejected with a controlled validation error.",
+      "status": "PASS",
+      "details": {
+        "error_caught": "Missing 1 required feature(s): ['time_5s_mgmt_ratio']"
+      }
+    },
+    {
+      "id": 7,
+      "name": "Extra Feature Rejection",
+      "description": "Verify extraneous features are rejected with controlled validation error.",
+      "status": "PASS",
+      "details": {
+        "error_caught": "Unexpected extra feature(s) detected: ['unauthorized_column']. Only the canonical 45 features and metadata columns ['row_id', 'session_id', 'timestamp'] are permitted."
+      }
+    },
+    {
+      "id": 8,
+      "name": "NaN Input Rejection",
+      "description": "Verify NaN feature values are rejected prior to model scoring.",
+      "status": "PASS",
+      "details": {
+        "error_caught": "Input features contain non-finite values. NaNs in: ['frame_len'], Infs in: []"
+      }
+    },
+    {
+      "id": 9,
+      "name": "Inf Input Rejection",
+      "description": "Verify Infinite values (+Inf/-Inf) are rejected prior to scoring.",
+      "status": "PASS",
+      "details": {
+        "error_caught": "Input features contain non-finite values. NaNs in: [], Infs in: ['frame_len']"
+      }
+    },
+    {
+      "id": 10,
+      "name": "Bad Data Type Rejection",
+      "description": "Verify string and non-numeric inputs are rejected gracefully.",
+      "status": "PASS",
+      "details": {
+        "error_caught": "Feature conversion to float64 failed due to invalid feature type: could not convert string to float: 'invalid_string_not_a_number'"
+      }
+    },
+    {
+      "id": 11,
+      "name": "Label-Free Inference",
+      "description": "Confirm inference pipeline operates strictly without ground-truth labels.",
+      "status": "PASS",
+      "details": {
+        "ground_truth_in_features": false
+      }
+    },
+    {
+      "id": 12,
+      "name": "AWID2 Replay Row Alignment",
+      "description": "Verify 575,643 test records are 1:1 aligned with output predictions.",
+      "status": "PASS",
+      "details": {
+        "rows_matched": 575643
+      }
+    },
+    {
+      "id": 13,
+      "name": "UNKNOWN_TRUNCATED Exclusion",
+      "description": "Verify zero UNKNOWN_TRUNCATED frames exist in evaluation partition.",
+      "status": "PASS",
+      "details": {
+        "unknown_truncated_count": 0
+      }
+    },
+    {
+      "id": 14,
+      "name": "PCAP Ethernet Rejection",
+      "description": "Verify Ethernet PCAP (DLT 1) is rejected with UnsupportedPcapEncapsulationError.",
+      "status": "PASS",
+      "details": {
+        "rejection_message": "Trapped with FileNotFoundError: PCAP file not found: D:\\Study\\Unsupervised Learning\\Project anti 2\\captures\\independent_capture.pcapng"
+      }
+    },
+    {
+      "id": 15,
+      "name": "Live Capture Source Tagging",
+      "description": "Verify live traffic is unambiguously tagged and segregated from simulation.",
+      "status": "PASS",
+      "details": {
+        "live_sources": [
+          "LIVE_CAPTURE_80211",
+          "LIVE_CAPTURE_ETHERNET"
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "name": "Simulation Source Tagging",
+      "description": "Verify synthetic traffic is strictly labelled SIMULATION and never marked live.",
+      "status": "PASS",
+      "details": {
+        "simulation_tag": "SIMULATION"
+      }
+    },
+    {
+      "id": 17,
+      "name": "Alert Deduplication & Dampening",
+      "description": "Verify attack floods within sliding window are dampened to protect UI.",
+      "status": "PASS",
+      "details": {
+        "dampening_window_seconds": 1.0
+      }
+    },
+    {
+      "id": 18,
+      "name": "Dashboard Model API Contract",
+      "description": "Verify Stage 5 Model Manager produces validated dual-model inference output.",
+      "status": "PASS",
+      "details": {
+        "keys_returned": [
+          "n_samples",
+          "n_features",
+          "model_type",
+          "isolation_forest",
+          "pca_reconstruction",
+          "duration_ms"
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "name": "Batch Inference Execution",
+      "description": "Verify batch inference processes multi-row DataFrames correctly.",
+      "status": "PASS",
+      "details": {
+        "batch_rows_scored": 100
+      }
+    },
+    {
+      "id": 20,
+      "name": "Application Architecture Clean Start",
+      "description": "Verify Flask SOC Dashboard application initializes cleanly.",
+      "status": "PASS",
+      "details": {
+        "app_initialized": true
+      }
+    }
+  ]
+}

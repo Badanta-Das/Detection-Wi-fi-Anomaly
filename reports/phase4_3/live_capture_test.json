@@ -1,0 +1,78 @@
+{
+  "timestamp": "2026-11-15T15:04:38.189546",
+  "phase": "4.3",
+  "system": {
+    "os_name": "Windows",
+    "os_release": "11",
+    "os_build": "10.0.26300",
+    "is_admin": false
+  },
+  "hardware": {
+    "adapter_name": "Intel(R) Wi-Fi 6E AX211 160MHz",
+    "manufacturer": "Intel",
+    "driver_version": "23.160.0.4",
+    "driver_date": "7-21-2025",
+    "interface_guid": "{5A93A1FB-5040-41B2-9E78-C9B5E1F917CC}",
+    "is_intel": true,
+    "radio_types": [
+      "802.11a",
+      "802.11b",
+      "802.11g",
+      "802.11n",
+      "802.11ac",
+      "802.11ax (Wi-Fi 6E)"
+    ]
+  },
+  "npcap": {
+    "installed": true,
+    "version": "1.88",
+    "install_dir": "C:\\Program Files\\Npcap",
+    "dot11_support_enabled": false,
+    "loopback_support": true,
+    "admin_only": false
+  },
+  "capability_verdict": "PERMISSION_REQUIRED",
+  "tests": {
+    "native_wifi_api": {
+      "call": "WlanOpenHandle(client_version=2)",
+      "result": "FAILED_ACCESS_DENIED (Code 5)",
+      "admin_required": true,
+      "passed": true
+    },
+    "live_host_capture": {
+      "status": "BLOCKED_PERMISSION_DENIED",
+      "error_message": "LiveWindowsHostCapture requires elevated Administrator privileges on Windows. Run the terminal or service as Administrator, or use PCAPHostCapture / SimulatedHostTrafficCapture.",
+      "requires_elevation": true,
+      "verdict": "BLOCKED_REQUIRES_ELEVATION"
+    },
+    "raw_80211_monitor_mode": {
+      "hardware_supported": false,
+      "reason": "Intel AX211 proprietary Windows NDIS 6.x driver translates 802.11 frames to synthetic 802.3 Ethernet frames and drops non-associated management/control frames in firmware. Raw 802.11 monitor mode is physically unsupported on this built-in adapter.",
+      "npcap_dot11_enabled": false,
+      "status": "MONITOR_MODE_UNSUPPORTED"
+    },
+    "simulated_host_traffic_reception": {
+      "packets_generated": 500,
+      "packets_received": 500,
+      "packets_dropped": 0,
+      "elapsed_sec": 0.0005,
+      "loss_rate_pct": 0.0,
+      "status": "PASS"
+    },
+    "pcap_replay_reception": {
+      "source": "D:\\Study\\Unsupervised Learning\\Datasets for projects\\AWID3 dataset\\CSV\\1.Deauth\\Deauth_0.csv",
+      "packets_read": 2000,
+      "expected_packets": 2000,
+      "packets_dropped": 0,
+      "status": "PASS"
+    }
+  },
+  "summary": {
+    "can_monitor_wireless_live": false,
+    "can_monitor_host_managed_live": false,
+    "can_replay_pcap": true,
+    "can_simulate_host_traffic": true,
+    "ready_for_phase5_dashboard": true,
+    "recommendation": "Deploy Pipeline B for host traffic monitoring (requiring Administrator privilege for live capture). Use PCAP Replay for AWID3 802.11 model demonstration, or connect an external MediaTek/Alfa USB Wi-Fi dongle for live over-the-air raw frame capture."
+  }
+}

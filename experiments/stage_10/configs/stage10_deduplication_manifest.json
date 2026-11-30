@@ -1,0 +1,19 @@
+{
+  "total_test_packets": 575643,
+  "total_capture_duration_sec": 1200.289871931076,
+  "benign_observation_time_sec": 950.289871931076,
+  "benign_observation_time_hours": 0.264,
+  "tested_leases": [
+    0,
+    1.0,
+    3.0,
+    5.0,
+    10.0
+  ],
+  "tested_grouping_keys": [
+    "global",
+    "frame_type"
+  ],
+  "target_false_incidents_per_hour": 5.0,
+  "empirical_verdict": "TARGET NOT MET on 20-minute capture with natural drift; false incidents remain elevated unless higher percentile thresholds or stateful multi-packet confirmation is enforced."
+}

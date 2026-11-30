@@ -1,0 +1,317 @@
+{
+  "experiment_id": "EXP-08",
+  "title": "Handshake Arbitration Investigation & Protocol Carve-out",
+  "standard_arbitration": {
+    "precision": 0.4419,
+    "recall": 0.2009,
+    "f1_score": 0.2762,
+    "fpr": 0.0899,
+    "specificity": 0.9101,
+    "roc_auc": 0.6322,
+    "pr_auc": 0.325,
+    "confusion_matrix": {
+      "tp": 34146,
+      "fp": 43133,
+      "tn": 436892,
+      "fn": 135829
+    },
+    "per_attack": {
+      "1.Deauth": {
+        "total_packets": 50000,
+        "detected_packets": 9697,
+        "recall": 0.1939
+      },
+      "10.SQL_Injection": {
+        "total_packets": 50000,
+        "detected_packets": 200,
+        "recall": 0.004
+      },
+      "11.SSDP": {
+        "total_packets": 50000,
+        "detected_packets": 48,
+        "recall": 0.001
+      },
+      "12.Evil_Twin": {
+        "total_packets": 50000,
+        "detected_packets": 858,
+        "recall": 0.0172
+      },
+      "13.Website_spoofing": {
+        "total_packets": 50000,
+        "detected_packets": 350,
+        "recall": 0.007
+      },
+      "2.Disas": {
+        "total_packets": 50000,
+        "detected_packets": 21383,
+        "recall": 0.4277
+      },
+      "3.(Re)Assoc": {
+        "total_packets": 50000,
+        "detected_packets": 2979,
+        "recall": 0.0596
+      },
+      "4.Rogue_AP": {
+        "total_packets": 50000,
+        "detected_packets": 16507,
+        "recall": 0.3301
+      },
+      "5.Krack": {
+        "total_packets": 50000,
+        "detected_packets": 1861,
+        "recall": 0.0372
+      },
+      "6.Kr00k": {
+        "total_packets": 50000,
+        "detected_packets": 21794,
+        "recall": 0.4359
+      },
+      "7.SSH": {
+        "total_packets": 50000,
+        "detected_packets": 277,
+        "recall": 0.0055
+      },
+      "8.Botnet": {
+        "total_packets": 50000,
+        "detected_packets": 499,
+        "recall": 0.01
+      },
+      "9.Malware": {
+        "total_packets": 50000,
+        "detected_packets": 826,
+        "recall": 0.0165
+      }
+    },
+    "per_capture_fpr": {
+      "1.Deauth": {
+        "normal_packets": 41060,
+        "false_positives": 757,
+        "fpr": 0.0184
+      },
+      "10.SQL_Injection": {
+        "normal_packets": 49605,
+        "false_positives": 191,
+        "fpr": 0.0039
+      },
+      "11.SSDP": {
+        "normal_packets": 4145,
+        "false_positives": 34,
+        "fpr": 0.0082
+      },
+      "12.Evil_Twin": {
+        "normal_packets": 27799,
+        "false_positives": 320,
+        "fpr": 0.0115
+      },
+      "13.Website_spoofing": {
+        "normal_packets": 33650,
+        "false_positives": 205,
+        "fpr": 0.0061
+      },
+      "2.Disas": {
+        "normal_packets": 39154,
+        "false_positives": 10537,
+        "fpr": 0.2691
+      },
+      "3.(Re)Assoc": {
+        "normal_packets": 49241,
+        "false_positives": 2311,
+        "fpr": 0.0469
+      },
+      "4.Rogue_AP": {
+        "normal_packets": 49834,
+        "false_positives": 16342,
+        "fpr": 0.3279
+      },
+      "5.Krack": {
+        "normal_packets": 33658,
+        "false_positives": 915,
+        "fpr": 0.0272
+      },
+      "6.Kr00k": {
+        "normal_packets": 38575,
+        "false_positives": 10369,
+        "fpr": 0.2688
+      },
+      "7.SSH": {
+        "normal_packets": 49120,
+        "false_positives": 272,
+        "fpr": 0.0055
+      },
+      "8.Botnet": {
+        "normal_packets": 34117,
+        "false_positives": 341,
+        "fpr": 0.01
+      },
+      "9.Malware": {
+        "normal_packets": 30067,
+        "false_positives": 539,
+        "fpr": 0.0179
+      }
+    },
+    "victim_degraded_count": 244603
+  },
+  "carveout_arbitration": {
+    "precision": 0.4263,
+    "recall": 0.2038,
+    "f1_score": 0.2758,
+    "fpr": 0.0971,
+    "specificity": 0.9029,
+    "roc_auc": 0.6322,
+    "pr_auc": 0.325,
+    "confusion_matrix": {
+      "tp": 34643,
+      "fp": 46617,
+      "tn": 433408,
+      "fn": 135332
+    },
+    "per_attack": {
+      "1.Deauth": {
+        "total_packets": 50000,
+        "detected_packets": 10578,
+        "recall": 0.2116
+      },
+      "10.SQL_Injection": {
+        "total_packets": 50000,
+        "detected_packets": 200,
+        "recall": 0.004
+      },
+      "11.SSDP": {
+        "total_packets": 50000,
+        "detected_packets": 48,
+        "recall": 0.001
+      },
+      "12.Evil_Twin": {
+        "total_packets": 50000,
+        "detected_packets": 959,
+        "recall": 0.0192
+      },
+      "13.Website_spoofing": {
+        "total_packets": 50000,
+        "detected_packets": 350,
+        "recall": 0.007
+      },
+      "2.Disas": {
+        "total_packets": 50000,
+        "detected_packets": 21804,
+        "recall": 0.4361
+      },
+      "3.(Re)Assoc": {
+        "total_packets": 50000,
+        "detected_packets": 3354,
+        "recall": 0.0671
+      },
+      "4.Rogue_AP": {
+        "total_packets": 50000,
+        "detected_packets": 17798,
+        "recall": 0.356
+      },
+      "5.Krack": {
+        "total_packets": 50000,
+        "detected_packets": 2405,
+        "recall": 0.0481
+      },
+      "6.Kr00k": {
+        "total_packets": 50000,
+        "detected_packets": 22149,
+        "recall": 0.443
+      },
+      "7.SSH": {
+        "total_packets": 50000,
+        "detected_packets": 290,
+        "recall": 0.0058
+      },
+      "8.Botnet": {
+        "total_packets": 50000,
+        "detected_packets": 499,
+        "recall": 0.01
+      },
+      "9.Malware": {
+        "total_packets": 50000,
+        "detected_packets": 826,
+        "recall": 0.0165
+      }
+    },
+    "per_capture_fpr": {
+      "1.Deauth": {
+        "normal_packets": 41060,
+        "false_positives": 1638,
+        "fpr": 0.0399
+      },
+      "10.SQL_Injection": {
+        "normal_packets": 49605,
+        "false_positives": 191,
+        "fpr": 0.0039
+      },
+      "11.SSDP": {
+        "normal_packets": 4145,
+        "false_positives": 34,
+        "fpr": 0.0082
+      },
+      "12.Evil_Twin": {
+        "normal_packets": 27799,
+        "false_positives": 354,
+        "fpr": 0.0127
+      },
+      "13.Website_spoofing": {
+        "normal_packets": 33650,
+        "false_positives": 205,
+        "fpr": 0.0061
+      },
+      "2.Disas": {
+        "normal_packets": 39154,
+        "false_positives": 10958,
+        "fpr": 0.2799
+      },
+      "3.(Re)Assoc": {
+        "normal_packets": 49241,
+        "false_positives": 2686,
+        "fpr": 0.0545
+      },
+      "4.Rogue_AP": {
+        "normal_packets": 49834,
+        "false_positives": 17633,
+        "fpr": 0.3538
+      },
+      "5.Krack": {
+        "normal_packets": 33658,
+        "false_positives": 1038,
+        "fpr": 0.0308
+      },
+      "6.Kr00k": {
+        "normal_packets": 38575,
+        "false_positives": 10724,
+        "fpr": 0.278
+      },
+      "7.SSH": {
+        "normal_packets": 49120,
+        "false_positives": 276,
+        "fpr": 0.0056
+      },
+      "8.Botnet": {
+        "normal_packets": 34117,
+        "false_positives": 341,
+        "fpr": 0.01
+      },
+      "9.Malware": {
+        "normal_packets": 30067,
+        "false_positives": 539,
+        "fpr": 0.0179
+      }
+    },
+    "recovered_tps": 497,
+    "newly_introduced_fps": 3484,
+    "victim_degraded_count": 240622
+  },
+  "suppressed_tp_analysis": {
+    "total_suppressed_tps": 1687,
+    "breakdown_by_category": {
+      "12.Evil_Twin": 835,
+      "5.Krack": 823,
+      "7.SSH": 19,
+      "9.Malware": 10
+    },
+    "recovered_tps": 497,
+    "new_fps": 3484
+  }
+}

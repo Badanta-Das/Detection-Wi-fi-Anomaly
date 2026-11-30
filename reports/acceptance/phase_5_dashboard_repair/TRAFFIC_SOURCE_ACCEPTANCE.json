@@ -1,0 +1,68 @@
+{
+  "audit_timestamp": 1795626920.5850847,
+  "host_hardware": {
+    "adapter_name": "Wi-Fi",
+    "adapter_description": "Intel(R) Wi-Fi 6E AX211 160MHz",
+    "is_intel_adapter": true,
+    "npcap_installed": true,
+    "npcap_dot11_support": false,
+    "is_admin": false,
+    "overall_capability_status": "NPCAP_RAW_80211_NOT_ENABLED",
+    "can_monitor_wireless_live": false,
+    "intel_windows_ndis_limitation_documented": true,
+    "limitation_summary": "Intel AX211 miniport driver under Windows NDIS operates strictly in Managed Station mode. The driver filters out all raw 802.11 management frames (beacons, deauths, disassociations) and only passes synthetic 802.3 Ethernet frames to Npcap."
+  },
+  "traffic_sources": {
+    "LIVE_CAPTURE": {
+      "source_id": "LIVE_CAPTURE",
+      "traffic_type": "Host IP / Ethernet live network packets captured via Npcap",
+      "hardware_feasibility": "Operational for TCP/UDP/ICMP on Windows host interface; raw 802.11 monitor mode unsupported on Intel AX211",
+      "labeling_enforced": true
+    },
+    "PCAP_REPLAY": {
+      "source_id": "PCAP_REPLAY",
+      "traffic_type": "Sequential deterministic replay of IEEE 802.11 or Ethernet PCAP captures",
+      "hardware_feasibility": "Fully operational (software parsing)",
+      "labeling_enforced": true
+    },
+    "AWID2_REPLAY": {
+      "source_id": "AWID2_REPLAY",
+      "traffic_type": "High-throughput streaming replay of prepared AWID2 Parquet feature partitions",
+      "hardware_feasibility": "Fully operational (software parquet reader)",
+      "labeling_enforced": true
+    },
+    "SIMULATION": {
+      "source_id": "SIMULATION",
+      "traffic_type": "Synthetic / procedurally generated test frames",
+      "hardware_feasibility": "Fully operational (in-memory test generators)",
+      "labeling_enforced": true
+    }
+  },
+  "zero_misrepresentation_policy": {
+    "enforced": true,
+    "simulated_events_marked_as_live": false,
+    "ui_topbar_source_display": "Reflects exact active state (LIVE_CAPTURE, PCAP_REPLAY, AWID2_REPLAY, or IDLE)"
+  },
+  "concurrency_and_lifecycle_safety": {
+    "singleton_state_manager": true,
+    "repeated_page_refreshes_duplicate_workers": false,
+    "active_worker_threads_after_50_refreshes": 0
+  },
+  "model_score_semantics": {
+    "isolation_forest_metric": "Negative decision function: -decision_function(X)",
+    "isolation_forest_range": "Unbounded real numbers (approx [-0.3, +0.5])",
+    "pca_metric": "Mean Squared Reconstruction Error across 45 standardized features: MSE(X, X_rec)",
+    "pca_range": "Non-negative unbounded real numbers [0, inf)",
+    "are_scores_probabilities": false,
+    "anomaly_score_interpretation": "Higher numerical value strictly indicates greater divergence / anomaly",
+    "calibrated_decision_method": "Empirical training percentile thresholds (train_p90, train_p95, train_p99)"
+  },
+  "label_leakage_controls": {
+    "ground_truth_used_during_inference": false,
+    "infer_signature_parameters": [
+      "data",
+      "model_type"
+    ],
+    "label_independence_certified": true
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "evaluation_type": "True Raw Packet Streaming Causal Extraction",
+  "extractor_module": "src/streaming/streaming_feature_engine.py:StreamingFeatureEngine",
+  "packet_model": "src/capture/packet_capture.py:PacketRecord",
+  "contrast_with_stage_8": "Stage 8 modified tabular DataFrame columns directly without rolling state updating. Stage 10 modified PacketRecord fields and causally re-computed all 49 features across sliding ring buffers.",
+  "wraparound_unit_test": {
+    "test_case": "4095 -> 2",
+    "measured_delta": 3.0,
+    "measured_discontinuity": 1.0,
+    "status": "PASS"
+  }
+}

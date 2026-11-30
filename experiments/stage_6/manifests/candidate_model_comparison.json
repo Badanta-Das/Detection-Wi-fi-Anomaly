@@ -1,0 +1,408 @@
+{
+  "Baseline_Isolation_Forest": {
+    "model_name": "Stage 5 Baseline Isolation Forest",
+    "roc_auc": 0.6896225108466224,
+    "average_precision": 0.24025132380360797,
+    "operating_points": {
+      "p90": {
+        "threshold": -0.036821501995396334,
+        "tp": 29387,
+        "fp": 200926,
+        "tn": 329859,
+        "fn": 15471,
+        "recall": 0.6551116857639663,
+        "precision": 0.12759592380803514,
+        "fpr": 0.3785449852576844,
+        "f1": 0.21359082170722932,
+        "class_metrics": {
+          "normal_fpr": 0.3785449852576844,
+          "flooding_recall": 0.7716438186982834,
+          "impersonation_recall": 0.9972608197619404,
+          "injection_recall": 0.186728210046757
+        }
+      },
+      "p95": {
+        "threshold": 0.006590455465214223,
+        "tp": 25825,
+        "fp": 95363,
+        "tn": 435422,
+        "fn": 19033,
+        "recall": 0.5757055597663739,
+        "precision": 0.2130986566326699,
+        "fpr": 0.1796640824439274,
+        "f1": 0.31105838141237974,
+        "class_metrics": {
+          "normal_fpr": 0.1796640824439274,
+          "flooding_recall": 0.7536124490552056,
+          "impersonation_recall": 0.9497982967279247,
+          "injection_recall": 0.039084042680733726
+        }
+      },
+      "p99": {
+        "threshold": 0.13119406211401105,
+        "tp": 5074,
+        "fp": 4502,
+        "tn": 526283,
+        "fn": 39784,
+        "recall": 0.11311248829640198,
+        "precision": 0.5298663324979115,
+        "fpr": 0.00848177699068361,
+        "f1": 0.18642760039681083,
+        "class_metrics": {
+          "normal_fpr": 0.00848177699068361,
+          "flooding_recall": 0.6126960602692355,
+          "impersonation_recall": 0.00562777030728622,
+          "injection_recall": 0.0
+        }
+      }
+    }
+  },
+  "Baseline_PCA": {
+    "model_name": "Stage 5 Baseline PCA",
+    "roc_auc": 0.6045188557115173,
+    "average_precision": 0.21241396255419726,
+    "operating_points": {
+      "p90": {
+        "threshold": 0.18410462141036987,
+        "tp": 26747,
+        "fp": 282030,
+        "tn": 248755,
+        "fn": 18111,
+        "recall": 0.5962593071469972,
+        "precision": 0.08662238443925552,
+        "fpr": 0.5313450832257882,
+        "f1": 0.15126896376207105,
+        "class_metrics": {
+          "normal_fpr": 0.5313450832257882,
+          "flooding_recall": 0.7684327528714339,
+          "impersonation_recall": 0.955675083420489,
+          "injection_recall": 0.08008632058506174
+        }
+      },
+      "p95": {
+        "threshold": 0.3163643479347229,
+        "tp": 25323,
+        "fp": 146000,
+        "tn": 384785,
+        "fn": 19535,
+        "recall": 0.5645146908020866,
+        "precision": 0.14780852541690256,
+        "fpr": 0.27506429156814904,
+        "f1": 0.23427590768846474,
+        "class_metrics": {
+          "normal_fpr": 0.27506429156814904,
+          "flooding_recall": 0.7537359515870076,
+          "impersonation_recall": 0.9232531500572738,
+          "injection_recall": 0.04088238820285337
+        }
+      },
+      "p99": {
+        "threshold": 0.8698706030845642,
+        "tp": 13008,
+        "fp": 29260,
+        "tn": 501525,
+        "fn": 31850,
+        "recall": 0.2899817200945205,
+        "precision": 0.30775054414687236,
+        "fpr": 0.055125898433452336,
+        "f1": 0.29860202465394947,
+        "class_metrics": {
+          "normal_fpr": 0.055125898433452336,
+          "flooding_recall": 0.4126219587501544,
+          "impersonation_recall": 0.47377857463021067,
+          "injection_recall": 0.009231507013547536
+        }
+      }
+    }
+  },
+  "Candidate_1_Robust_PCA": {
+    "model_name": "Candidate 1: RobustScaler + PCA (20 comps)",
+    "roc_auc": 0.5573352675081849,
+    "average_precision": 0.12286428131792324,
+    "operating_points": {
+      "p90": {
+        "threshold": 0.01741041988134384,
+        "tp": 26138,
+        "fp": 263020,
+        "tn": 267765,
+        "fn": 18720,
+        "recall": 0.58268313344331,
+        "precision": 0.09039348729760201,
+        "fpr": 0.4955302052620176,
+        "f1": 0.15650747269591878,
+        "class_metrics": {
+          "normal_fpr": 0.4955302052620176,
+          "flooding_recall": 0.6871680869457824,
+          "impersonation_recall": 0.9241496090442751,
+          "injection_recall": 0.12096870878791512
+        }
+      },
+      "p95": {
+        "threshold": 0.026947710663080215,
+        "tp": 22535,
+        "fp": 153857,
+        "tn": 376928,
+        "fn": 22323,
+        "recall": 0.502363012171742,
+        "precision": 0.12775522699442152,
+        "fpr": 0.28986689525890896,
+        "f1": 0.20370621468926553,
+        "class_metrics": {
+          "normal_fpr": 0.28986689525890896,
+          "flooding_recall": 0.5545263677905397,
+          "impersonation_recall": 0.8765376761790926,
+          "injection_recall": 0.02667545857810814
+        }
+      },
+      "p99": {
+        "threshold": 0.04629064351320267,
+        "tp": 5538,
+        "fp": 34414,
+        "tn": 496371,
+        "fn": 39320,
+        "recall": 0.12345623968968746,
+        "precision": 0.13861633960752903,
+        "fpr": 0.06483604472620741,
+        "f1": 0.1305978068623983,
+        "class_metrics": {
+          "normal_fpr": 0.06483604472620741,
+          "flooding_recall": 0.32332962825737926,
+          "impersonation_recall": 0.13790527416704018,
+          "injection_recall": 0.00905167246133557
+        }
+      }
+    }
+  },
+  "Candidate_2_Quantile_PCA": {
+    "model_name": "Candidate 2: QuantileTransformer + PCA (20 comps)",
+    "roc_auc": 0.6285354626645506,
+    "average_precision": 0.2072317360039771,
+    "operating_points": {
+      "p90": {
+        "threshold": 0.21338771283626556,
+        "tp": 29084,
+        "fp": 310862,
+        "tn": 219923,
+        "fn": 15774,
+        "recall": 0.6483570377636096,
+        "precision": 0.08555476458025686,
+        "fpr": 0.5856646288045065,
+        "f1": 0.15116266982671697,
+        "class_metrics": {
+          "normal_fpr": 0.5856646288045065,
+          "flooding_recall": 0.9708534024947512,
+          "impersonation_recall": 0.9752975745804074,
+          "injection_recall": 0.09830955520920753
+        }
+      },
+      "p95": {
+        "threshold": 0.36001527309417725,
+        "tp": 24232,
+        "fp": 210574,
+        "tn": 320211,
+        "fn": 20626,
+        "recall": 0.5401934994872709,
+        "precision": 0.10320008858376703,
+        "fpr": 0.3967218365251467,
+        "f1": 0.17329366668573717,
+        "class_metrics": {
+          "normal_fpr": 0.3967218365251467,
+          "flooding_recall": 0.5140175373595158,
+          "impersonation_recall": 0.9473579361521988,
+          "injection_recall": 0.0628222035727131
+        }
+      },
+      "p99": {
+        "threshold": 1.2531317472457886,
+        "tp": 18295,
+        "fp": 24022,
+        "tn": 506763,
+        "fn": 26563,
+        "recall": 0.4078425253020643,
+        "precision": 0.4323321596521493,
+        "fpr": 0.04525749597294573,
+        "f1": 0.41973042730140525,
+        "class_metrics": {
+          "normal_fpr": 0.04525749597294573,
+          "flooding_recall": 0.14215141410398913,
+          "impersonation_recall": 0.847253349270382,
+          "injection_recall": 0.00791272029732646
+        }
+      }
+    }
+  },
+  "Candidate_3_Deep_Subspace_IForest": {
+    "model_name": "Candidate 3: Deep Subspace IForest (300 trees, 512 samples, 80% features)",
+    "roc_auc": 0.6900437538779187,
+    "average_precision": 0.2271736882095128,
+    "operating_points": {
+      "p90": {
+        "threshold": 0.4843929828053332,
+        "tp": 29016,
+        "fp": 157653,
+        "tn": 373132,
+        "fn": 15842,
+        "recall": 0.6468411431628694,
+        "precision": 0.1554409141314305,
+        "fpr": 0.29701856683968086,
+        "f1": 0.250648952390002,
+        "class_metrics": {
+          "normal_fpr": 0.29701856683968086,
+          "flooding_recall": 0.7633691490675559,
+          "impersonation_recall": 0.9956173116191045,
+          "injection_recall": 0.17048315549694282
+        }
+      },
+      "p95": {
+        "threshold": 0.5291749723121374,
+        "tp": 24837,
+        "fp": 77656,
+        "tn": 453129,
+        "fn": 20021,
+        "recall": 0.5536805029203263,
+        "precision": 0.24232874440205673,
+        "fpr": 0.14630405908230262,
+        "f1": 0.33711342305108205,
+        "class_metrics": {
+          "normal_fpr": 0.14630405908230262,
+          "flooding_recall": 0.7366926021983451,
+          "impersonation_recall": 0.9104039045769211,
+          "injection_recall": 0.03548735163649443
+        }
+      },
+      "p99": {
+        "threshold": 0.6454122511834524,
+        "tp": 3574,
+        "fp": 2624,
+        "tn": 528161,
+        "fn": 41284,
+        "recall": 0.07967363680948772,
+        "precision": 0.5766376250403356,
+        "fpr": 0.0049436212402385145,
+        "f1": 0.14000313381385146,
+        "class_metrics": {
+          "normal_fpr": 0.0049436212402385145,
+          "flooding_recall": 0.4327528714338644,
+          "impersonation_recall": 0.0034862293938941183,
+          "injection_recall": 0.0
+        }
+      }
+    }
+  },
+  "Candidate_4_SGD_OCSVM": {
+    "model_name": "Candidate 4: SGD One-Class SVM (nu=0.05)",
+    "roc_auc": 0.693822304973646,
+    "average_precision": 0.3416103419667282,
+    "operating_points": {
+      "p90": {
+        "threshold": 0.00214500285304231,
+        "tp": 29890,
+        "fp": 212491,
+        "tn": 318294,
+        "fn": 14968,
+        "recall": 0.6663248472959116,
+        "precision": 0.12331824689228942,
+        "fpr": 0.40033346835347644,
+        "f1": 0.2081193709767824,
+        "class_metrics": {
+          "normal_fpr": 0.40033346835347644,
+          "flooding_recall": 0.7558354946276399,
+          "impersonation_recall": 0.9999003934458888,
+          "injection_recall": 0.2213763337729289
+        }
+      },
+      "p95": {
+        "threshold": 0.0037307951025765795,
+        "tp": 26376,
+        "fp": 91862,
+        "tn": 438923,
+        "fn": 18482,
+        "recall": 0.5879887645459004,
+        "precision": 0.22307549180466515,
+        "fpr": 0.17306819145228294,
+        "f1": 0.32344140874086424,
+        "class_metrics": {
+          "normal_fpr": 0.17306819145228294,
+          "flooding_recall": 0.7142151414103989,
+          "impersonation_recall": 0.997161213207829,
+          "injection_recall": 0.03422850977101067
+        }
+      },
+      "p99": {
+        "threshold": 0.01698040006301452,
+        "tp": 3478,
+        "fp": 5712,
+        "tn": 525073,
+        "fn": 41380,
+        "recall": 0.0775335503143252,
+        "precision": 0.37845484221980413,
+        "fpr": 0.010761419407104572,
+        "f1": 0.128700414446418,
+        "class_metrics": {
+          "normal_fpr": 0.010761419407104572,
+          "flooding_recall": 0.19822156354205261,
+          "impersonation_recall": 0.09328153792519547,
+          "injection_recall": 0.0
+        }
+      }
+    }
+  },
+  "Candidate_5_Rank_Ensemble": {
+    "model_name": "Candidate 5: Rank Ensemble (Deep IForest + Robust PCA)",
+    "roc_auc": 0.6361286663964354,
+    "average_precision": 0.20280915767031432,
+    "operating_points": {
+      "p90": {
+        "threshold": 0.8854660004673004,
+        "tp": 10588,
+        "fp": 26712,
+        "tn": 504073,
+        "fn": 34270,
+        "recall": 0.2360337063622988,
+        "precision": 0.2838605898123324,
+        "fpr": 0.050325461344989025,
+        "f1": 0.2577472674602595,
+        "class_metrics": {
+          "normal_fpr": 0.050325461344989025,
+          "flooding_recall": 0.46054094108929233,
+          "impersonation_recall": 0.33288510383983266,
+          "injection_recall": 0.01049034887903129
+        }
+      },
+      "p95": {
+        "threshold": 0.9305209891142844,
+        "tp": 4542,
+        "fp": 13293,
+        "tn": 517492,
+        "fn": 40316,
+        "recall": 0.10125284230237638,
+        "precision": 0.2546677880571909,
+        "fpr": 0.025044038546680858,
+        "f1": 0.14489655942449714,
+        "class_metrics": {
+          "normal_fpr": 0.025044038546680858,
+          "flooding_recall": 0.36087439792515746,
+          "impersonation_recall": 0.07435629264405598,
+          "injection_recall": 0.007612996043639852
+        }
+      },
+      "p99": {
+        "threshold": 0.9787005122441294,
+        "tp": 1957,
+        "fp": 3397,
+        "tn": 527388,
+        "fn": 42901,
+        "recall": 0.043626554906594145,
+        "precision": 0.365521105715353,
+        "fpr": 0.006399954783952071,
+        "f1": 0.07794949414482595,
+        "class_metrics": {
+          "normal_fpr": 0.006399954783952071,
+          "flooding_recall": 0.17401506730887983,
+          "impersonation_recall": 0.027242392549429752,
+          "injection_recall": 5.994485073732166e-05
+        }
+      }
+    }
+  }
+}

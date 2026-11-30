@@ -1,0 +1,39 @@
+{
+  "project": "Unsupervised Wi-Fi Anomaly Detection (AWID2 + AWID3)",
+  "stage": "Stage 8: Independent Reproduction, Robustness Testing and Production Readiness",
+  "audit_date": "2026-11-25",
+  "official_verdict": "CONDITIONAL PASS",
+  "python_environment": "D:\\Study\\Unsupervised Learning\\Datasets for projects\\AWID3 dataset\\.venv\\Scripts\\python.exe",
+  "reproducibility_scripts": {
+    "phase3_injection_reproduction": "experiments/stage_8/scripts/run_phase3_reproduction.py",
+    "phase5_arbitration": "experiments/stage_8/scripts/run_phase5_arbitration.py",
+    "phase6_threshold_calibration": "experiments/stage_8/scripts/run_phase6_calibration.py",
+    "phase7_robustness": "experiments/stage_8/scripts/run_phase7_robustness.py",
+    "phase8_generalization": "experiments/stage_8/scripts/run_phase8_generalization.py",
+    "integration_candidate_test": "experiments/stage_8/scripts/test_integration_candidate.py"
+  },
+  "results_artifacts": {
+    "model_hash_manifest": "experiments/stage_8/configs/model_hash_manifest.json",
+    "phase3_injection_reproduction": "experiments/stage_8/results/phase3_injection_reproduction.json",
+    "phase3_fragmentation_reproduction": "experiments/stage_8/results/phase3_fragmentation_reproduction.json",
+    "phase5_arbitration_results_csv": "experiments/stage_8/results/phase5_arbitration_results.csv",
+    "phase5_model_comparison_json": "experiments/stage_8/results/phase5_model_comparison.json",
+    "phase6_threshold_results_csv": "experiments/stage_8/results/phase6_threshold_results.csv",
+    "phase6_precision_recall_curves_csv": "experiments/stage_8/results/phase6_precision_recall_curves.csv",
+    "phase7_perturbation_results_csv": "experiments/stage_8/results/phase7_perturbation_results.csv",
+    "phase8_generalization_results_csv": "experiments/stage_8/results/phase8_generalization_results.csv",
+    "integration_pipeline_telemetry": "experiments/stage_8/results/integration_pipeline_telemetry.json"
+  },
+  "key_metrics_reconciled": {
+    "stage_5_true_iforest_auc": 0.690922,
+    "stage_5_true_pca_auc": 0.605955,
+    "stage_8_dual_engine_auc": 0.8443,
+    "arp_replay_recall_baseline": 0.0,
+    "arp_replay_recall_invariant_pca": 0.6984,
+    "arp_replay_recall_5seed_mean": 0.7164,
+    "deauth_flood_recall": 1.0,
+    "cross_dataset_awid3_transfer_auc": 0.7168,
+    "cross_dataset_awid3_transfer_recall": 0.7177,
+    "inference_latency_microseconds": 63.57
+  }
+}

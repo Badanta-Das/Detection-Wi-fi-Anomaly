@@ -1,0 +1,122 @@
+<!-- Page View: Live Monitoring -->
+<div id="page-live-monitoring" class="page-view">
+    <!-- Controls Header Card -->
+    <div class="card" style="margin-bottom: 20px;">
+        <div class="card-header">
+            <div class="card-title">📡 Windows Host Network Capture Controls</div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+                <div id="live-status-badge"><span class="badge badge-idle">STANDBY</span></div>
+                <div id="live-ingestion-badge"><span class="badge badge-idle">LINK: IDLE</span></div>
+            </div>
+        </div>
+        <div class="card-body">
+            <div style="display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap;">
+                <div class="form-group" style="flex: 1; min-width: 260px; margin-bottom: 0;">
+                    <label class="form-label">Active Network Interface</label>
+                    <select id="live-interface-select" class="form-select">
+                        <option value="Wi-Fi">Wi-Fi (Intel(R) Wi-Fi 6E AX211 160MHz)</option>
+                    </select>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button id="live-start-btn" class="btn btn-primary">▶ Start Live Monitoring</button>
+                    <button id="live-stop-btn" class="btn btn-danger" disabled>⏹ Stop Monitoring</button>
+                </div>
+            </div>
+
+            <!-- Hardware Status Strip -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border-color);">
+                <div>
+                    <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">Physical Adapter</span>
+                    <div id="live-adapter-name" style="font-weight: 600; color: var(--text-bright);">Detecting...</div>
+                </div>
+                <div>
+                    <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">Windows Privilege</span>
+                    <div id="live-admin-status">Checking...</div>
+                </div>
+                <div>
+                    <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">Npcap Capture Access</span>
+                    <div id="live-npcap-access">Checking...</div>
+                </div>
+                <div>
+                    <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">Npcap NDIS Driver</span>
+                    <div id="live-npcap-status">Checking...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Telemetry Grid -->
+    <div class="metric-grid">
+        <div class="metric-card">
+            <div class="metric-header"><span class="metric-label">Packets Captured</span><span>📥</span></div>
+            <div class="metric-value" id="live-total-received">0</div>
+            <div class="metric-subtext">Raw NIC frames received</div>
+        </div>
+        <div class="metric-card normal">
+            <div class="metric-header"><span class="metric-label">Packets Ingested</span><span>⚙️</span></div>
+            <div class="metric-value" id="live-total-processed">0</div>
+            <div class="metric-subtext">Processed through flow engine</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-header"><span class="metric-label">Dropped Packets</span><span>🚫</span></div>
+            <div class="metric-value" id="live-total-dropped">0</div>
+            <div class="metric-subtext">Queue backlog: <span id="live-queue-pct">0.0%</span></div>
+        </div>
+        <div class="metric-card warning">
+            <div class="metric-header"><span class="metric-label">Suspicious Flows</span><span>🔎</span></div>
+            <div class="metric-value" id="live-active-anomalies">0</div>
+            <div class="metric-subtext">Statistical threshold violations</div>
+        </div>
+        <div class="metric-card critical">
+            <div class="metric-header"><span class="metric-label">Confirmed Host Alerts</span><span>🔥</span></div>
+            <div class="metric-value" id="live-confirmed-alerts">0</div>
+            <div class="metric-subtext">Portscans, SYN floods, C2 beaconing</div>
+        </div>
+    </div>
+
+    <!-- Secondary Telemetry Grid: Flow & Performance Integrity -->
+    <div class="metric-grid" style="margin-top: -8px; margin-bottom: 20px;">
+        <div class="metric-card">
+            <div class="metric-header"><span class="metric-label">Capture Uptime</span><span>⏱️</span></div>
+            <div class="metric-value" id="live-uptime">00:00:00</div>
+            <div class="metric-subtext">Session duration</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-header"><span class="metric-label">Peak Line Rate</span><span>⚡</span></div>
+            <div class="metric-value" id="live-peak-pps">0.0 pps</div>
+            <div class="metric-subtext">Avg: <span id="live-avg-pps">0.0 pps</span></div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-header"><span class="metric-label">Active Flow Trackers</span><span>🔀</span></div>
+            <div class="metric-value" id="live-active-flows">0</div>
+            <div class="metric-subtext">Alerted flows: <span id="live-unique-flows">0</span></div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-header"><span class="metric-label">Suppressed Collateral</span><span>🛡️</span></div>
+            <div class="metric-value" id="live-suppressed-alerts">0</div>
+            <div class="metric-subtext">VICTIM_DEGRADED preserved</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-header"><span class="metric-label">Protocol Breakdown</span><span>🌐</span></div>
+            <div style="font-size: 13px; font-weight: 600; color: var(--text-bright); margin-top: 6px; display: flex; gap: 8px;">
+                <span>TCP: <span id="live-proto-tcp">0</span></span>
+                <span>UDP: <span id="live-proto-udp">0</span></span>
+                <span>ICMP: <span id="live-proto-icmp">0</span></span>
+            </div>
+            <div class="metric-subtext">Last frame: <span id="live-last-pkt-time">None</span></div>
+        </div>
+    </div>
+
+    <!-- Live Line Rate Chart -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">📊 Live Ingestion Line Rate Throughput</div>
+            <span class="badge badge-normal badge-pulse">Real-Time Stream</span>
+        </div>
+        <div class="card-body">
+            <div class="chart-container">
+                <canvas id="live-pps-chart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>

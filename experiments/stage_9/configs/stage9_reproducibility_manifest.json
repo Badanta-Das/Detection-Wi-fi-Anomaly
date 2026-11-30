@@ -1,0 +1,37 @@
+{
+  "stage": "STAGE 9 INDEPENDENT ACCEPTANCE AUDIT",
+  "audit_timestamp": "2026-11-25 10:56:29 UTC",
+  "auditor": "SOC Antigravity Independent Audit Agent",
+  "overall_verdict": "CONDITIONAL PASS (APPROVED FOR STAGED PRODUCTION DEPLOYMENT)",
+  "models_audited": {
+    "engine1_iforest": {
+      "file": "experiments/stage_7_5/models/EXP-F_Track_1_iforest.joblib",
+      "sha256": "f576a0b0c8157493728c817b4a083ac76b45671c848df6999e834662a10d5cf1",
+      "features": 45,
+      "role": "Volumetric and rate specialist"
+    },
+    "engine2_pca": {
+      "file": "experiments/stage_7_5/models/EXP-D_Track_1_pca.joblib",
+      "sha256": "667c11222482336edf25f0f5b97346c2f86d9692a965a1b072edb307f506bc26",
+      "features": 23,
+      "role": "Invariant protocol structure & replay specialist"
+    },
+    "stage5_baseline_iforest": {
+      "file": "Datasets for projects/New dataset/experiments/stage_5_baseline_50k/models/isolation_forest.joblib",
+      "sha256": "ef6532f362ed68f5150e7a17441584c042296d19eeb6f1311ff9c00b73c4d7ec",
+      "features": 16,
+      "role": "Baseline reference"
+    }
+  },
+  "scorecard_summary": {
+    "total_criteria": 11,
+    "passed": 8,
+    "conditional_pass": 3,
+    "failed": 0
+  },
+  "mandatory_deployment_conditions": [
+    "1. Implement async micro-batching buffer (batch_size=100, timeout=20ms) in streaming inference pipeline.",
+    "2. Implement event-level sliding window deduplication in dashboard state manager to prevent operator alert fatigue.",
+    "3. Maintain physical capture mode distinction: full dual-engine for PCAP Replay; Layer 3/4 flow fallback for Windows Npcap Live Host-IP."
+  ]
+}

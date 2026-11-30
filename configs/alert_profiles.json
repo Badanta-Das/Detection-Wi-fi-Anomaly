@@ -1,0 +1,49 @@
+{
+  "active_profile": "balanced_soc",
+  "profiles": {
+    "lab_forensic": {
+      "name": "Lab & Forensic Profile (Maximum Recall)",
+      "description": "High-sensitivity profile designed for forensic research and post-incident investigation where missing any anomalous packet is unacceptable.",
+      "tier1_threshold_percentile": 99.9,
+      "tier2_base_percentile": 98.0,
+      "consecutive_streak_k": 5,
+      "deduplication_lease_seconds": 5.0,
+      "metrics": {
+        "packet_fpr_pct": 11.56,
+        "packet_recall_pct": 61.63,
+        "false_incidents_per_hour": 314.9,
+        "median_detection_delay_ms": 0.0
+      }
+    },
+    "balanced_soc": {
+      "name": "Balanced SOC Profile (Recommended Default)",
+      "description": "Enterprise-ready operational profile delivering a 74% reduction in false incident tickets while preserving attack campaign detection.",
+      "tier1_threshold_percentile": 99.9,
+      "tier2_base_percentile": 99.0,
+      "consecutive_streak_k": 8,
+      "deduplication_lease_seconds": 15.0,
+      "metrics": {
+        "packet_fpr_pct": 8.35,
+        "packet_recall_pct": 47.05,
+        "false_incidents_per_hour": 123.0,
+        "median_detection_delay_ms": 0.0,
+        "noise_reduction_pct": 74.2
+      }
+    },
+    "ultra_quiet_enterprise": {
+      "name": "Ultra-Quiet Enterprise Profile (Minimal Fatigue)",
+      "description": "Ultra-strict policy for high-volume network backbones designed to virtually eliminate alert fatigue.",
+      "tier1_threshold_percentile": 99.9,
+      "tier2_base_percentile": 99.5,
+      "consecutive_streak_k": 10,
+      "deduplication_lease_seconds": 30.0,
+      "metrics": {
+        "packet_fpr_pct": 6.11,
+        "packet_recall_pct": 35.61,
+        "false_incidents_per_hour": 75.0,
+        "median_detection_delay_ms": 0.0,
+        "noise_reduction_pct": 84.3
+      }
+    }
+  }
+}

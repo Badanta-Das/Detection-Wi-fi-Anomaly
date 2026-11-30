@@ -1,0 +1,100 @@
+{
+  "audit_timestamp": 1795593905.9636297,
+  "vectors_tested": 100,
+  "max_diff_isolation_forest": 0.0,
+  "max_diff_pca_reconstruction": 1.3247347269151888e-07,
+  "tolerance": 1e-05,
+  "verdict": "PASS",
+  "sample_vector_comparisons": [
+    {
+      "row_id": 0,
+      "if_expected": -0.063693,
+      "if_calculated": -0.063693,
+      "if_diff": 0.0,
+      "pca_expected": 0.529218,
+      "pca_calculated": 0.529218,
+      "pca_diff": 8.506122561868779e-08
+    },
+    {
+      "row_id": 1,
+      "if_expected": 0.027766,
+      "if_calculated": 0.027766,
+      "if_diff": 0.0,
+      "pca_expected": 1.015676,
+      "pca_calculated": 1.015676,
+      "pca_diff": 8.384859784271725e-08
+    },
+    {
+      "row_id": 7,
+      "if_expected": -0.025743,
+      "if_calculated": -0.025743,
+      "if_diff": 0.0,
+      "pca_expected": 0.353331,
+      "pca_calculated": 0.353331,
+      "pca_diff": 7.098198462340832e-08
+    },
+    {
+      "row_id": 10,
+      "if_expected": -0.032932,
+      "if_calculated": -0.032932,
+      "if_diff": 0.0,
+      "pca_expected": 0.348048,
+      "pca_calculated": 0.348048,
+      "pca_diff": 1.608266431141203e-08
+    },
+    {
+      "row_id": 23,
+      "if_expected": -0.029336,
+      "if_calculated": -0.029336,
+      "if_diff": 0.0,
+      "pca_expected": 0.459177,
+      "pca_calculated": 0.459177,
+      "pca_diff": 5.7970636402338016e-08
+    },
+    {
+      "row_id": 27,
+      "if_expected": -0.027686,
+      "if_calculated": -0.027686,
+      "if_diff": 0.0,
+      "pca_expected": 0.464383,
+      "pca_calculated": 0.464383,
+      "pca_diff": 1.0629176488974323e-07
+    },
+    {
+      "row_id": 58,
+      "if_expected": -0.02425,
+      "if_calculated": -0.02425,
+      "if_diff": 0.0,
+      "pca_expected": 0.400013,
+      "pca_calculated": 0.400013,
+      "pca_diff": 8.393589734367879e-08
+    },
+    {
+      "row_id": 68,
+      "if_expected": 0.004361,
+      "if_calculated": 0.004361,
+      "if_diff": 0.0,
+      "pca_expected": 0.470363,
+      "pca_calculated": 0.470363,
+      "pca_diff": 5.1935893308208136e-08
+    },
+    {
+      "row_id": 90,
+      "if_expected": -0.037256,
+      "if_calculated": -0.037256,
+      "if_diff": 0.0,
+      "pca_expected": 0.391774,
+      "pca_calculated": 0.391774,
+      "pca_diff": 2.2084641337904998e-08
+    },
+    {
+      "row_id": 100,
+      "if_expected": -0.038612,
+      "if_calculated": -0.038612,
+      "if_diff": 0.0,
+      "pca_expected": 0.38135,
+      "pca_calculated": 0.381351,
+      "pca_diff": 3.4129801429472195e-08
+    }
+  ]
+}

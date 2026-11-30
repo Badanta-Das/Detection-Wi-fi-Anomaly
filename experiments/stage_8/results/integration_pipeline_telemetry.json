@@ -1,0 +1,8 @@
+{
+  "status": "READY_FOR_INTEGRATION_REVIEW",
+  "pipeline_latency_us": 63.57,
+  "engine1_model": "EXP-F_Track_1_iforest.joblib",
+  "engine2_model": "EXP-D_Track_1_pca.joblib",
+  "fallback_model": "Stage 5 Baseline (isolation_forest.joblib)",
+  "memory_rss_mb": 165.96
+}

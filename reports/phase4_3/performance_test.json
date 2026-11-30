@@ -1,0 +1,246 @@
+{
+  "phase": "4.3",
+  "timestamp": "2026-11-15T15:05:28.963936",
+  "status": "PASS",
+  "sustained_load_test_results": {
+    "100": {
+      "single_sample": {
+        "batch_size": 1,
+        "actual_in_rate_pps": 100.0,
+        "actual_out_rate_pps": 92.4,
+        "packet_loss_rate_pct": 0.0,
+        "total_injected": 1500,
+        "total_dropped": 0,
+        "total_processed": 1500,
+        "p50_latency_us": 10907.05,
+        "p95_latency_us": 12549.93,
+        "mean_latency_us": 10802.2,
+        "peak_queue_depth": 0,
+        "peak_queue_fill_pct": 0.0,
+        "memory_delta_mb": 0.36
+      },
+      "micro_batch": {
+        "batch_size": 64,
+        "actual_in_rate_pps": 100.0,
+        "actual_out_rate_pps": 99.9,
+        "packet_loss_rate_pct": 0.0,
+        "total_injected": 1500,
+        "total_dropped": 0,
+        "total_processed": 1500,
+        "p50_latency_us": 233.05,
+        "p95_latency_us": 323.0,
+        "mean_latency_us": 394.27,
+        "peak_queue_depth": 0,
+        "peak_queue_fill_pct": 0.0,
+        "memory_delta_mb": 0.1
+      }
+    },
+    "500": {
+      "single_sample": {
+        "batch_size": 1,
+        "actual_in_rate_pps": 499.2,
+        "actual_out_rate_pps": 81.1,
+        "packet_loss_rate_pct": 0.0,
+        "total_injected": 7489,
+        "total_dropped": 0,
+        "total_processed": 1380,
+        "p50_latency_us": 12154.65,
+        "p95_latency_us": 14278.18,
+        "mean_latency_us": 12319.4,
+        "peak_queue_depth": 5874,
+        "peak_queue_fill_pct": 58.74,
+        "memory_delta_mb": 0.02
+      },
+      "micro_batch": {
+        "batch_size": 64,
+        "actual_in_rate_pps": 500.0,
+        "actual_out_rate_pps": 499.6,
+        "packet_loss_rate_pct": 0.0,
+        "total_injected": 7500,
+        "total_dropped": 0,
+        "total_processed": 7500,
+        "p50_latency_us": 190.8,
+        "p95_latency_us": 251.2,
+        "mean_latency_us": 365.73,
+        "peak_queue_depth": 1,
+        "peak_queue_fill_pct": 0.01,
+        "memory_delta_mb": 0.04
+      }
+    },
+    "1000": {
+      "single_sample": {
+        "batch_size": 1,
+        "actual_in_rate_pps": 749.8,
+        "actual_out_rate_pps": 88.6,
+        "packet_loss_rate_pct": 24.5807,
+        "total_injected": 11288,
+        "total_dropped": 3679,
+        "total_processed": 1513,
+        "p50_latency_us": 11362.8,
+        "p95_latency_us": 12853.24,
+        "mean_latency_us": 11271.41,
+        "peak_queue_depth": 9995,
+        "peak_queue_fill_pct": 99.95,
+        "memory_delta_mb": 0.13
+      },
+      "micro_batch": {
+        "batch_size": 64,
+        "actual_in_rate_pps": 1000.0,
+        "actual_out_rate_pps": 999.3,
+        "packet_loss_rate_pct": 0.0,
+        "total_injected": 15000,
+        "total_dropped": 0,
+        "total_processed": 15000,
+        "p50_latency_us": 187.7,
+        "p95_latency_us": 238.9,
+        "mean_latency_us": 368.08,
+        "peak_queue_depth": 8,
+        "peak_queue_fill_pct": 0.08,
+        "memory_delta_mb": 0.19
+      }
+    },
+    "2000": {
+      "single_sample": {
+        "batch_size": 1,
+        "actual_in_rate_pps": 742.4,
+        "actual_out_rate_pps": 79.5,
+        "packet_loss_rate_pct": 62.7731,
+        "total_injected": 11142,
+        "total_dropped": 18788,
+        "total_processed": 1354,
+        "p50_latency_us": 12765.05,
+        "p95_latency_us": 14958.39,
+        "mean_latency_us": 12559.06,
+        "peak_queue_depth": 10000,
+        "peak_queue_fill_pct": 100.0,
+        "memory_delta_mb": 0.02
+      },
+      "micro_batch": {
+        "batch_size": 64,
+        "actual_in_rate_pps": 2000.0,
+        "actual_out_rate_pps": 1998.4,
+        "packet_loss_rate_pct": 0.0,
+        "total_injected": 30000,
+        "total_dropped": 0,
+        "total_processed": 30000,
+        "p50_latency_us": 142.1,
+        "p95_latency_us": 221.21,
+        "mean_latency_us": 342.92,
+        "peak_queue_depth": 16,
+        "peak_queue_fill_pct": 0.16,
+        "memory_delta_mb": 0.89
+      }
+    },
+    "5000": {
+      "single_sample": {
+        "batch_size": 1,
+        "actual_in_rate_pps": 750.1,
+        "actual_out_rate_pps": 85.8,
+        "packet_loss_rate_pct": 84.9883,
+        "total_injected": 11257,
+        "total_dropped": 63731,
+        "total_processed": 1460,
+        "p50_latency_us": 11540.1,
+        "p95_latency_us": 14000.68,
+        "mean_latency_us": 11645.29,
+        "peak_queue_depth": 10000,
+        "peak_queue_fill_pct": 100.0,
+        "memory_delta_mb": 0.0
+      },
+      "micro_batch": {
+        "batch_size": 64,
+        "actual_in_rate_pps": 3677.3,
+        "actual_out_rate_pps": 3071.8,
+        "packet_loss_rate_pct": 26.4385,
+        "total_injected": 55166,
+        "total_dropped": 19827,
+        "total_processed": 52293,
+        "p50_latency_us": 131.6,
+        "p95_latency_us": 189.9,
+        "mean_latency_us": 322.97,
+        "peak_queue_depth": 10000,
+        "peak_queue_fill_pct": 100.0,
+        "memory_delta_mb": 3.87
+      }
+    }
+  },
+  "micro_batch_benchmark_results": [
+    {
+      "batch_size": 1,
+      "throughput_pps": 93.8,
+      "mean_latency_us": 10633.17,
+      "p50_latency_us": 9234.25,
+      "p95_latency_us": 14731.07,
+      "p99_latency_us": 29064.6,
+      "memory_peak_mb": 179.11,
+      "anomalies_detected": 1489,
+      "alerts_emitted": 1282
+    },
+    {
+      "batch_size": 16,
+      "throughput_pps": 1383.7,
+      "mean_latency_us": 716.96,
+      "p50_latency_us": 130.7,
+      "p95_latency_us": 9138.9,
+      "p99_latency_us": 9701.34,
+      "memory_peak_mb": 179.42,
+      "anomalies_detected": 1489,
+      "alerts_emitted": 1282
+    },
+    {
+      "batch_size": 32,
+      "throughput_pps": 2277.0,
+      "mean_latency_us": 433.45,
+      "p50_latency_us": 129.1,
+      "p95_latency_us": 193.4,
+      "p99_latency_us": 9843.94,
+      "memory_peak_mb": 179.46,
+      "anomalies_detected": 1489,
+      "alerts_emitted": 1282
+    },
+    {
+      "batch_size": 64,
+      "throughput_pps": 3295.0,
+      "mean_latency_us": 297.89,
+      "p50_latency_us": 128.8,
+      "p95_latency_us": 161.31,
+      "p99_latency_us": 10418.31,
+      "memory_peak_mb": 179.49,
+      "anomalies_detected": 1489,
+      "alerts_emitted": 1282
+    },
+    {
+      "batch_size": 128,
+      "throughput_pps": 4279.8,
+      "mean_latency_us": 228.25,
+      "p50_latency_us": 128.7,
+      "p95_latency_us": 149.2,
+      "p99_latency_us": 289.25,
+      "memory_peak_mb": 179.5,
+      "anomalies_detected": 1489,
+      "alerts_emitted": 1283
+    }
+  ],
+  "dashboard_telemetry_integration": {
+    "max_sustainable_zero_loss_pps": 2000.0,
+    "peak_throughput_ceiling_pps": 3295.0,
+    "recommended_batch_size": 64,
+    "queue_capacity_limit": 10000,
+    "backpressure_threshold_pct": 80.0,
+    "overload_indicators": {
+      "is_congested_boolean": "Exposed via EventProcessor.is_congested (queue fill >= 80%)",
+      "queue_fill_percentage": "Exposed via EventProcessor.queue_fill_pct",
+      "dropped_packets_counter": "Exposed via EventProcessor.total_dropped",
+      "overflow_registry_sample": "Exposed via EventProcessor.get_overflow_report()"
+    }
+  },
+  "graceful_shutdown_verification": {
+    "status": "VERIFIED",
+    "partial_buffer_flushed": true,
+    "lost_events_on_close": 0
+  },
+  "overload_handling_summary": {
+    "below_2000_pps": "0.00% packet loss, < 0.2% queue utilization, < 325 us P95 latency",
+    "at_5000_pps": "Pipeline sustains ~3,072 pps line rate, bounded queue sheds 26.44% excess safely, memory stays under 211 MB"
+  }
+}

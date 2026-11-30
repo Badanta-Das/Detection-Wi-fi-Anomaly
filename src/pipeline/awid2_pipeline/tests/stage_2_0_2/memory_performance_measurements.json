@@ -1,0 +1,96 @@
+{
+  "title": "Stage 2.0.2 Memory Boundedness and Leak Prevention Audit",
+  "benchmark_parameters": {
+    "chunk_size": 2000,
+    "iterations": 50,
+    "total_frames_processed": 100000,
+    "configured_max_memory_mb": 2500.0,
+    "configured_warning_memory_mb": 2000.0
+  },
+  "baseline_memory_mb": {
+    "parent_rss_mb": 131.18,
+    "child_rss_mb": 0,
+    "total_tree_rss_mb": 131.18
+  },
+  "peak_tree_memory_mb": 143.54,
+  "final_memory_mb": {
+    "parent_rss_mb": 143.54,
+    "child_rss_mb": 0,
+    "total_tree_rss_mb": 143.54
+  },
+  "growth_after_warmup_mb": 4.27,
+  "telemetry_samples": [
+    {
+      "iteration": 1,
+      "cumulative_frames": 2000,
+      "parent_rss_mb": 137.71,
+      "total_tree_rss_mb": 137.71
+    },
+    {
+      "iteration": 5,
+      "cumulative_frames": 10000,
+      "parent_rss_mb": 138.39,
+      "total_tree_rss_mb": 138.39
+    },
+    {
+      "iteration": 10,
+      "cumulative_frames": 20000,
+      "parent_rss_mb": 139.27,
+      "total_tree_rss_mb": 139.27
+    },
+    {
+      "iteration": 15,
+      "cumulative_frames": 30000,
+      "parent_rss_mb": 140.96,
+      "total_tree_rss_mb": 140.96
+    },
+    {
+      "iteration": 20,
+      "cumulative_frames": 40000,
+      "parent_rss_mb": 141.12,
+      "total_tree_rss_mb": 141.12
+    },
+    {
+      "iteration": 25,
+      "cumulative_frames": 50000,
+      "parent_rss_mb": 140.71,
+      "total_tree_rss_mb": 140.71
+    },
+    {
+      "iteration": 30,
+      "cumulative_frames": 60000,
+      "parent_rss_mb": 141.97,
+      "total_tree_rss_mb": 141.97
+    },
+    {
+      "iteration": 35,
+      "cumulative_frames": 70000,
+      "parent_rss_mb": 142.05,
+      "total_tree_rss_mb": 142.05
+    },
+    {
+      "iteration": 40,
+      "cumulative_frames": 80000,
+      "parent_rss_mb": 141.26,
+      "total_tree_rss_mb": 141.26
+    },
+    {
+      "iteration": 45,
+      "cumulative_frames": 90000,
+      "parent_rss_mb": 141.9,
+      "total_tree_rss_mb": 141.9
+    },
+    {
+      "iteration": 50,
+      "cumulative_frames": 100000,
+      "parent_rss_mb": 143.54,
+      "total_tree_rss_mb": 143.54
+    }
+  ],
+  "checks": {
+    "memory_bounded_no_linear_growth": true,
+    "below_hard_ceiling_2500mb": true,
+    "below_warning_threshold_2000mb": true
+  },
+  "overall_memory_verdict": "PASS"
+}

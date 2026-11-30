@@ -1,0 +1,382 @@
+<!-- Page View: Model Evaluation Centre (Phase 5.5) -->
+<div id="page-model-evaluation" class="page-view">
+    <!-- SECTION A: EVALUATION OVERVIEW STRIP -->
+    <div class="metric-grid" style="margin-bottom: 20px;">
+        <div class="metric-card normal">
+            <div class="metric-header"><span class="metric-label">Total Benchmarks</span><span>📚</span></div>
+            <div class="metric-value" id="eval-overview-total">--</div>
+            <div class="metric-subtext">Historical evaluation runs</div>
+        </div>
+        <div class="metric-card normal">
+            <div class="metric-header"><span class="metric-label">Completed Runs</span><span>✅</span></div>
+            <div class="metric-value" id="eval-overview-completed">--</div>
+            <div class="metric-subtext">Successfully finished</div>
+        </div>
+        <div class="metric-card info">
+            <div class="metric-header"><span class="metric-label">Datasets Tested</span><span>💾</span></div>
+            <div class="metric-value" id="eval-overview-datasets">--</div>
+            <div class="metric-subtext">Unique capture sets</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-header"><span class="metric-label">Available Pipelines</span><span>⚙️</span></div>
+            <div class="metric-value" style="font-size: 18px; font-weight: 700; color: var(--accent-cyan);">4 Pipelines</div>
+            <div class="metric-subtext">Level A, B, Dual, Host-IP</div>
+        </div>
+    </div>
+
+    <!-- RUN SELECTOR & PROVENANCE HEADER -->
+    <div class="card" style="margin-bottom: 20px;">
+        <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <div class="card-title">📈 Unified Model Evaluation Centre & Provenance Analytics</div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+                <button id="btn-export-eval-json" class="btn btn-secondary btn-sm" title="Export full evaluation as JSON">📥 Export JSON</button>
+                <button id="btn-export-eval-csv" class="btn btn-secondary btn-sm" title="Export metrics as CSV">📊 Export CSV</button>
+                <div id="eval-meta-mode"><span class="badge badge-normal">LABELED</span></div>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="form-group" style="margin-bottom: 12px;">
+                <label class="form-label">Select Evaluation Benchmark Run</label>
+                <select id="eval-runs-select" class="form-select">
+                    <option value="">Loading evaluations...</option>
+                </select>
+            </div>
+
+            <!-- Provenance & Configuration Strip -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; padding-top: 12px; border-top: 1px solid var(--border-color); font-size: 13px;">
+                <div>
+                    <span style="color: var(--text-muted); font-size: 11px; text-transform: uppercase;">Pipeline & Model</span>
+                    <div id="eval-meta-model" style="font-weight: 600; color: var(--text-bright);">--</div>
+                </div>
+                <div>
+                    <span style="color: var(--text-muted); font-size: 11px; text-transform: uppercase;">Calibrated Threshold</span>
+                    <code id="eval-meta-thresh">--</code>
+                </div>
+                <div>
+                    <span style="color: var(--text-muted); font-size: 11px; text-transform: uppercase;">Evaluated Records</span>
+                    <div id="eval-meta-records" style="font-weight: 600; color: var(--text-bright);">--</div>
+                </div>
+                <div>
+                    <span style="color: var(--text-muted); font-size: 11px; text-transform: uppercase;">Detected Anomalies</span>
+                    <div id="eval-meta-anomalies" style="font-weight: 600; color: var(--text-bright);">--</div>
+                </div>
+                <div>
+                    <span style="color: var(--text-muted); font-size: 11px; text-transform: uppercase;">Model SHA-256</span>
+                    <code id="eval-meta-model-hash" style="font-size: 10px;" title="Model SHA-256 hash">--</code>
+                </div>
+                <div>
+                    <span style="color: var(--text-muted); font-size: 11px; text-transform: uppercase;">Dataset SHA-256</span>
+                    <code id="eval-meta-dataset-hash" style="font-size: 10px;" title="Dataset SHA-256 hash">--</code>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Empty State -->
+    <div id="eval-empty-state" class="empty-state" style="display: none;">
+        <div class="empty-state-icon">📊</div>
+        <div class="empty-state-title">No Evaluation Benchmark Selected</div>
+        <div class="empty-state-text">Select an evaluation run from the dropdown above or run an evaluation from the Dataset Laboratory.</div>
+    </div>
+
+    <!-- LABELED EVALUATION SECTION -->
+    <div id="eval-labeled-section">
+        <!-- SECTION B: COMPREHENSIVE PERFORMANCE CARDS -->
+        <div class="metric-grid" style="grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-bottom: 20px;">
+            <div class="metric-card normal">
+                <div class="metric-header"><span class="metric-label">Precision</span><span>🎯</span></div>
+                <div class="metric-value" id="eval-metric-precision">--</div>
+                <div class="metric-subtext">TP / (TP + FP)</div>
+            </div>
+            <div class="metric-card normal">
+                <div class="metric-header"><span class="metric-label">Recall</span><span>🔍</span></div>
+                <div class="metric-value" id="eval-metric-recall">--</div>
+                <div class="metric-subtext">TP / (TP + FN)</div>
+            </div>
+            <div class="metric-card info">
+                <div class="metric-header"><span class="metric-label">F1-Score</span><span>⚖️</span></div>
+                <div class="metric-value" id="eval-metric-f1">--</div>
+                <div class="metric-subtext">Harmonic mean</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-header"><span class="metric-label">ROC-AUC</span><span>📉</span></div>
+                <div class="metric-value" id="eval-metric-roc">--</div>
+                <div class="metric-subtext">Continuous scores</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-header"><span class="metric-label">PR-AUC (AP)</span><span>📈</span></div>
+                <div class="metric-value" id="eval-metric-pr">--</div>
+                <div class="metric-subtext">Average Precision</div>
+            </div>
+            <div class="metric-card warning">
+                <div class="metric-header"><span class="metric-label">False Positive Rate</span><span>⚠️</span></div>
+                <div class="metric-value" id="eval-metric-fpr">--</div>
+                <div class="metric-subtext">FP / (FP + TN)</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-header"><span class="metric-label">Specificity</span><span>🛡️</span></div>
+                <div class="metric-value" id="eval-metric-specificity">--</div>
+                <div class="metric-subtext">TN / (TN + FP)</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-header"><span class="metric-label">Balanced Accuracy</span><span>⚖️</span></div>
+                <div class="metric-value" id="eval-metric-balanced-acc">--</div>
+                <div class="metric-subtext">(Recall + Spec) / 2</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-header"><span class="metric-label">MCC</span><span>📐</span></div>
+                <div class="metric-value" id="eval-metric-mcc">--</div>
+                <div class="metric-subtext">Matthews Corrcoef</div>
+            </div>
+        </div>
+
+        <!-- SECTION C & SECTION F: CONFUSION MATRIX & DUAL-LEVEL ARBITRATION -->
+        <div class="grid-2col" style="margin-bottom: 20px;">
+            <!-- Confusion Matrix Card -->
+            <div class="card">
+                <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+                    <div class="card-title">🧮 Binary Confusion Matrix</div>
+                    <span class="badge badge-info" id="cm-positive-class-badge">Positive: ATTACK</span>
+                </div>
+                <div class="card-body">
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; text-align: center;">
+                        <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid var(--status-normal); padding: 16px; border-radius: 6px;">
+                            <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">True Positive (TP)</span>
+                            <div id="cm-tp" style="font-size: 22px; font-weight: 700; color: #6ee7b7; font-family: var(--font-mono);">0</div>
+                            <small style="color: var(--text-muted);">Attacks correctly detected</small>
+                        </div>
+                        <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid var(--severity-critical); padding: 16px; border-radius: 6px;">
+                            <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">False Negative (FN)</span>
+                            <div id="cm-fn" style="font-size: 22px; font-weight: 700; color: #fca5a5; font-family: var(--font-mono);">0</div>
+                            <small style="color: var(--text-muted);">Attacks missed (Type II)</small>
+                        </div>
+                        <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid var(--status-warning); padding: 16px; border-radius: 6px;">
+                            <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">False Positive (FP)</span>
+                            <div id="cm-fp" style="font-size: 22px; font-weight: 700; color: #fde047; font-family: var(--font-mono);">0</div>
+                            <small style="color: var(--text-muted);">Normal flagged (Type I)</small>
+                        </div>
+                        <div style="background: rgba(59, 130, 246, 0.1); border: 1px solid var(--accent-blue); padding: 16px; border-radius: 6px;">
+                            <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">True Negative (TN)</span>
+                            <div id="cm-tn" style="font-size: 22px; font-weight: 700; color: #93c5fd; font-family: var(--font-mono);">0</div>
+                            <small style="color: var(--text-muted);">Normal correctly passed</small>
+                        </div>
+                    </div>
+                    <div style="margin-top: 10px; font-size: 11px; color: var(--text-muted); text-align: right;" id="cm-sample-verification">
+                        Sample Verification: TP + FP + TN + FN = Total Labeled Samples
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dual-Level Arbitration Impact Card -->
+            <div id="eval-arbitration-card" class="card" style="display: none;">
+                <div class="card-header">
+                    <div class="card-title">⚖️ Dual-Level Contextual Arbitration Impact</div>
+                    <span class="badge badge-normal">Raw Level A vs Arbitrated</span>
+                </div>
+                <div class="card-body">
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 12px;">
+                        <div style="background: rgba(30, 41, 59, 0.6); padding: 12px; border-radius: 6px; border: 1px solid var(--border-color);">
+                            <span style="color: var(--text-muted); font-size: 11px;">FALSE POSITIVES REDUCED</span>
+                            <div id="arb-fp-reduction" style="font-size: 20px; font-weight: 700; color: var(--status-normal);">--</div>
+                            <small style="color: var(--text-muted);">Macro channel filtering</small>
+                        </div>
+                        <div style="background: rgba(30, 41, 59, 0.6); padding: 12px; border-radius: 6px; border: 1px solid var(--border-color);">
+                            <span style="color: var(--text-muted); font-size: 11px;">SUPPRESSED ALERTS</span>
+                            <div id="arb-suppressed-count" style="font-size: 20px; font-weight: 700; color: var(--status-warning);">--</div>
+                            <small style="color: var(--text-muted);">Degraded victim / false alarm</small>
+                        </div>
+                    </div>
+                    <div style="font-size: 12px; line-height: 1.6; color: var(--text-secondary);">
+                        <div>• <strong>Precision Delta:</strong> <span id="arb-precision-delta">--</span></div>
+                        <div>• <strong>FPR Reduction:</strong> <span id="arb-fpr-delta">--</span></div>
+                        <div>• <strong>Confirmed Alerts:</strong> <span id="arb-confirmed-count">--</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION D: ROC & PR CURVES -->
+        <div class="grid-2col" style="margin-bottom: 20px;">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">📉 Receiver Operating Characteristic (ROC Curve)</div>
+                    <span class="badge badge-info" id="roc-auc-badge">AUC: --</span>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container" style="height: 260px;">
+                        <canvas id="eval-roc-chart"></canvas>
+                    </div>
+                    <div style="font-size: 11px; color: var(--text-muted); margin-top: 6px; text-align: center;">
+                        X-axis: False Positive Rate (FPR) • Y-axis: True Positive Rate (TPR) • Marker: Deployed Threshold
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">📈 Precision-Recall Curve</div>
+                    <span class="badge badge-info" id="pr-auc-badge">AP: --</span>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container" style="height: 260px;">
+                        <canvas id="eval-pr-chart"></canvas>
+                    </div>
+                    <div style="font-size: 11px; color: var(--text-muted); margin-top: 6px; text-align: center;">
+                        X-axis: Recall • Y-axis: Precision • Metric: Average Precision • Marker: Deployed Threshold
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION E: PER-ATTACK BREAKDOWN -->
+        <div class="card" style="margin-bottom: 20px;">
+            <div class="card-header">
+                <div class="card-title">📊 Granular Per-Attack Category Sensitivity</div>
+                <span class="badge badge-normal">AWID3 Category Recall</span>
+            </div>
+            <div class="card-body">
+                <div class="chart-container-sm" style="height: 180px; margin-bottom: 14px;">
+                    <canvas id="eval-per-attack-chart"></canvas>
+                </div>
+                <div class="table-responsive" style="max-height: 220px; overflow-y: auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Attack Class</th>
+                                <th>Total Packets</th>
+                                <th>Detected</th>
+                                <th>Missed</th>
+                                <th>Recall</th>
+                                <th>Mean Score</th>
+                            </tr>
+                        </thead>
+                        <tbody id="eval-per-attack-tbody"></tbody>
+                    </table>
+                </div>
+                <div class="alert-box info" style="margin-top: 12px; font-size: 12px;">
+                    ℹ️ <strong>Note on Unsupervised Detection:</strong> Per-family metrics evaluate binary anomaly detection recall against known ground-truth labels. The unsupervised Isolation Forest detects statistical anomalies, not multi-class attack attribution.
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION G: THRESHOLD & SCORE ANALYSIS -->
+        <div class="card" style="margin-bottom: 20px;">
+            <div class="card-header">
+                <div class="card-title">🎯 Calibrated Threshold & Score Distribution Analysis</div>
+                <span class="badge badge-warning">Exploratory Sensitivity</span>
+            </div>
+            <div class="card-body">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 16px;">
+                    <div style="background: rgba(30, 41, 59, 0.4); padding: 12px; border-radius: 6px;">
+                        <span style="color: var(--text-muted); font-size: 11px;">DEPLOYED THRESHOLD</span>
+                        <div id="thresh-deployed-val" style="font-size: 18px; font-weight: 700; color: var(--accent-cyan);">--</div>
+                        <small style="color: var(--text-muted);">Calibrated on Normal validation</small>
+                    </div>
+                    <div style="background: rgba(30, 41, 59, 0.4); padding: 12px; border-radius: 6px;">
+                        <span style="color: var(--text-muted); font-size: 11px;">NORMAL MEAN SCORE</span>
+                        <div id="thresh-normal-mean" style="font-size: 18px; font-weight: 700; color: var(--status-normal);">--</div>
+                        <small style="color: var(--text-muted);">Benign baseline traffic</small>
+                    </div>
+                    <div style="background: rgba(30, 41, 59, 0.4); padding: 12px; border-radius: 6px;">
+                        <span style="color: var(--text-muted); font-size: 11px;">ATTACK MEAN SCORE</span>
+                        <div id="thresh-attack-mean" style="font-size: 18px; font-weight: 700; color: var(--severity-critical);">--</div>
+                        <small style="color: var(--text-muted);">Hostile attack traffic</small>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Percentile</th>
+                                <th>Candidate Threshold</th>
+                                <th>Anomaly Rate</th>
+                                <th>Precision</th>
+                                <th>Recall</th>
+                                <th>F1-Score</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="thresh-sensitivity-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- UNLABELED EVALUATION SECTION -->
+    <div id="eval-unlabeled-section" style="display: none;">
+        <div class="alert-box info" style="margin-bottom: 20px;">
+            <div style="font-size: 18px;">ℹ️</div>
+            <div>
+                <strong>Unlabeled Dataset Evaluation Integrity:</strong>
+                <div style="margin-top: 2px;">
+                    Ground-truth labels are absent in this dataset. Classification metrics (Accuracy, Precision, Recall, F1) are strictly withheld to prevent fabricated metrics. Anomaly detection is reported via score distribution statistics and calibrated threshold analysis.
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 20px;">
+            <div class="card-header">
+                <div class="card-title">📊 Anomaly Score Distribution & Percentiles</div>
+                <span class="badge badge-info">Calibrated Cutoff Analysis</span>
+            </div>
+            <div class="card-body">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px;">
+                    <div><span style="color: var(--text-muted); font-size: 11px;">MEAN SCORE</span><div id="eval-unlabeled-mean" class="metric-value" style="font-size: 20px;">--</div></div>
+                    <div><span style="color: var(--text-muted); font-size: 11px;">STD DEVIATION</span><div id="eval-unlabeled-std" class="metric-value" style="font-size: 20px;">--</div></div>
+                    <div><span style="color: var(--text-muted); font-size: 11px;">MINIMUM SCORE</span><div id="eval-unlabeled-min" class="metric-value" style="font-size: 20px;">--</div></div>
+                    <div><span style="color: var(--text-muted); font-size: 11px;">MAXIMUM SCORE</span><div id="eval-unlabeled-max" class="metric-value" style="font-size: 20px;">--</div></div>
+                    <div><span style="color: var(--text-muted); font-size: 11px;">MEDIAN (P50)</span><div id="eval-unlabeled-p50" class="metric-value" style="font-size: 20px;">--</div></div>
+                    <div><span style="color: var(--text-muted); font-size: 11px;">95TH PERCENTILE</span><div id="eval-unlabeled-p95" class="metric-value" style="font-size: 20px;">--</div></div>
+                    <div><span style="color: var(--text-muted); font-size: 11px;">99TH PERCENTILE</span><div id="eval-unlabeled-p99" class="metric-value" style="font-size: 20px;">--</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION H: EVALUATION RUNS HISTORY & COMPARISON SELECTOR -->
+    <div class="card" style="margin-bottom: 20px;">
+        <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+            <div class="card-title">📜 Evaluation Run History</div>
+            <button id="btn-compare-selected-evals" class="btn btn-primary btn-sm" disabled>⚖️ Compare Selected Runs (0)</button>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 30px;"><input type="checkbox" id="eval-select-all-cb"></th>
+                            <th>Evaluation ID</th>
+                            <th>Pipeline</th>
+                            <th>Model</th>
+                            <th>Dataset</th>
+                            <th>Records</th>
+                            <th>Precision</th>
+                            <th>Recall</th>
+                            <th>F1-Score</th>
+                            <th>Timestamp</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="eval-history-tbody">
+                        <tr><td colspan="11" style="text-align: center; color: var(--text-muted);">Loading evaluation history...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION I: RUN COMPARISON MODAL -->
+    <div id="eval-comparison-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content" style="max-width: 900px; width: 95%;">
+            <div class="modal-header">
+                <div class="modal-title">⚖️ Side-by-Side Model Benchmark Comparison</div>
+                <button class="modal-close" id="btn-close-comparison-modal">&times;</button>
+            </div>
+            <div class="modal-body" id="eval-comparison-body">
+                <div style="text-align: center; color: var(--text-muted); padding: 20px;">Loading comparison...</div>
+            </div>
+        </div>
+    </div>
+</div>

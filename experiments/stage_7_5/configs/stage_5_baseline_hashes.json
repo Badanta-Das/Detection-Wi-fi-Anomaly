@@ -1,0 +1,14 @@
+{
+  "isolation_forest.joblib": {
+    "sha256": "ef6532f362ed68f52a7918d8bbd1eb25af5a65e2f11b0558a0d36839d45d8a3b",
+    "size_bytes": 3740545
+  },
+  "pca_model.joblib": {
+    "sha256": "e39a300de460ec91104bae6f9a6512b3453f86b757568abe3cd93675365237ee",
+    "size_bytes": 11946
+  },
+  "pca_scaler.joblib": {
+    "sha256": "a84b0adec7fadb5cc4311373a08c176efa768aae76f82eec6f4d7a10855221b0",
+    "size_bytes": 1647
+  }
+}

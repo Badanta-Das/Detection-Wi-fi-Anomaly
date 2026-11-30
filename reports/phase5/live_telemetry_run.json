@@ -1,0 +1,95 @@
+{
+  "timestamp": "2026-11-15T17:16:16.729926",
+  "is_admin": false,
+  "adapter": "Intel(R) Wi-Fi 6E AX211 160MHz",
+  "actual_capture_duration_seconds": 7.01,
+  "packets_received": 563,
+  "packets_processed": 563,
+  "packets_dropped": 0,
+  "average_throughput_pps": 80.3,
+  "peak_throughput_pps": 94.1,
+  "memory_consumption_mb_rss": 177.07,
+  "active_flows": 52,
+  "protocol_distribution": {
+    "TCP": 459,
+    "UDP": 104,
+    "ICMP": 0,
+    "OTHER": 0
+  },
+  "confirmed_alerts": 147,
+  "suppressed_alerts": 0,
+  "sse_events_delivered": 157,
+  "dashboard_api_healthy": true,
+  "telemetry_samples": [
+    {
+      "elapsed_sec": 1.0,
+      "lifecycle_state": "LIVE",
+      "ingestion_status": "ACTIVE",
+      "packets": 89,
+      "pps": 86.9,
+      "flows": 2,
+      "memory_mb": 176.4,
+      "cpu_pct": 6.3
+    },
+    {
+      "elapsed_sec": 2.0,
+      "lifecycle_state": "LIVE",
+      "ingestion_status": "ACTIVE",
+      "packets": 183,
+      "pps": 94.1,
+      "flows": 2,
+      "memory_mb": 176.6,
+      "cpu_pct": 1.7
+    },
+    {
+      "elapsed_sec": 3.0,
+      "lifecycle_state": "LIVE",
+      "ingestion_status": "ACTIVE",
+      "packets": 276,
+      "pps": 92.2,
+      "flows": 2,
+      "memory_mb": 176.6,
+      "cpu_pct": 2.3
+    },
+    {
+      "elapsed_sec": 4.0,
+      "lifecycle_state": "LIVE",
+      "ingestion_status": "ACTIVE",
+      "packets": 346,
+      "pps": 92.2,
+      "flows": 2,
+      "memory_mb": 176.6,
+      "cpu_pct": 2.3
+    },
+    {
+      "elapsed_sec": 5.0,
+      "lifecycle_state": "LIVE",
+      "ingestion_status": "ACTIVE",
+      "packets": 419,
+      "pps": 71.3,
+      "flows": 49,
+      "memory_mb": 176.7,
+      "cpu_pct": 9.2
+    },
+    {
+      "elapsed_sec": 6.0,
+      "lifecycle_state": "LIVE",
+      "ingestion_status": "ACTIVE",
+      "packets": 492,
+      "pps": 72.2,
+      "flows": 52,
+      "memory_mb": 176.9,
+      "cpu_pct": 12.6
+    },
+    {
+      "elapsed_sec": 7.0,
+      "lifecycle_state": "LIVE",
+      "ingestion_status": "ACTIVE",
+      "packets": 562,
+      "pps": 72.3,
+      "flows": 52,
+      "memory_mb": 176.9,
+      "cpu_pct": 13.0
+    }
+  ]
+}

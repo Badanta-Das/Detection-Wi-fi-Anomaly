@@ -1,0 +1,436 @@
+{
+  "dataset_name": "AWID3 (Aegean Wi-Fi Intrusion Dataset 3)",
+  "source_version": "AWID3 (2021, IEEE 802.11ac, WPA2 Enterprise & Personal)",
+  "raw_inventory": {
+    "1.Deauth": {
+      "file_count": 33,
+      "total_size_bytes": 1963902445,
+      "total_size_mb": 1872.92,
+      "sample_files": [
+        "Deauth_0.csv",
+        "Deauth_1.csv",
+        "Deauth_10.csv"
+      ]
+    },
+    "10.SQL_Injection": {
+      "file_count": 52,
+      "total_size_bytes": 3796911146,
+      "total_size_mb": 3621.02,
+      "sample_files": [
+        "SQL_Injection_0.csv",
+        "SQL_Injection_1.csv",
+        "SQL_Injection_10.csv"
+      ]
+    },
+    "11.SSDP": {
+      "file_count": 163,
+      "total_size_bytes": 8020556106,
+      "total_size_mb": 7649.0,
+      "sample_files": [
+        "SSDP_0.csv",
+        "SSDP_1.csv",
+        "SSDP_10.csv"
+      ]
+    },
+    "12.Evil_Twin": {
+      "file_count": 76,
+      "total_size_bytes": 5241090141,
+      "total_size_mb": 4998.29,
+      "sample_files": [
+        "Evil_Twin_0.csv",
+        "Evil_Twin_1.csv",
+        "Evil_Twin_10.csv"
+      ]
+    },
+    "13.Website_spoofing": {
+      "file_count": 54,
+      "total_size_bytes": 2852818222,
+      "total_size_mb": 2720.66,
+      "sample_files": [
+        "Website_spoofing_0.csv",
+        "Website_spoofing_1.csv",
+        "Website_spoofing_10.csv"
+      ]
+    },
+    "2.Disas": {
+      "file_count": 41,
+      "total_size_bytes": 2376064054,
+      "total_size_mb": 2265.99,
+      "sample_files": [
+        "Disas_0.csv",
+        "Disas_1.csv",
+        "Disas_10.csv"
+      ]
+    },
+    "3.(Re)Assoc": {
+      "file_count": 37,
+      "total_size_bytes": 2546045957,
+      "total_size_mb": 2428.1,
+      "sample_files": [
+        "(Re)Assoc_0.csv",
+        "(Re)Assoc_1.csv",
+        "(Re)Assoc_10.csv"
+      ]
+    },
+    "4.Rogue_AP": {
+      "file_count": 40,
+      "total_size_bytes": 2494565417,
+      "total_size_mb": 2379.0,
+      "sample_files": [
+        "RogueAP_0.csv",
+        "RogueAP_1.csv",
+        "RogueAP_10.csv"
+      ]
+    },
+    "5.Krack": {
+      "file_count": 29,
+      "total_size_bytes": 2476537969,
+      "total_size_mb": 2361.81,
+      "sample_files": [
+        "Krack_0.csv",
+        "Krack_1.csv",
+        "Krack_10.csv"
+      ]
+    },
+    "6.Kr00k": {
+      "file_count": 59,
+      "total_size_bytes": 3698499299,
+      "total_size_mb": 3527.16,
+      "sample_files": [
+        "Kr00k_0.csv",
+        "Kr00k_1.csv",
+        "Kr00k_10.csv"
+      ]
+    },
+    "7.SSH": {
+      "file_count": 49,
+      "total_size_bytes": 3002633640,
+      "total_size_mb": 2863.53,
+      "sample_files": [
+        "SSH_0.csv",
+        "SSH_1.csv",
+        "SSH_10.csv"
+      ]
+    },
+    "8.Botnet": {
+      "file_count": 65,
+      "total_size_bytes": 4270211129,
+      "total_size_mb": 4072.39,
+      "sample_files": [
+        "Botnet_0.csv",
+        "Botnet_1.csv",
+        "Botnet_10.csv"
+      ]
+    },
+    "9.Malware": {
+      "file_count": 47,
+      "total_size_bytes": 3408771500,
+      "total_size_mb": 3250.86,
+      "sample_files": [
+        "Malware_0.csv",
+        "Malware_1.csv",
+        "Malware_10.csv"
+      ]
+    }
+  },
+  "processed_info": {
+    "manifest_summary": {
+      "total_files_processed": 745,
+      "total_packets_processed": 36962899,
+      "total_normal_packets": 30387099,
+      "total_attack_packets": 6575490,
+      "per_category_summary": {
+        "1.Deauth": {
+          "file_count": 33,
+          "rows_processed": 1526469,
+          "normal_packets": 1488412,
+          "attack_packets": 38057,
+          "compressed_size_kb": 77691.70000000003,
+          "failures": 0
+        },
+        "10.SQL_Injection": {
+          "file_count": 52,
+          "rows_processed": 2598356,
+          "normal_packets": 2595727,
+          "attack_packets": 2629,
+          "compressed_size_kb": 126407.61000000006,
+          "failures": 0
+        },
+        "11.SSDP": {
+          "file_count": 163,
+          "rows_processed": 8141644,
+          "normal_packets": 2641517,
+          "attack_packets": 5499851,
+          "compressed_size_kb": 224761.29999999987,
+          "failures": 0
+        },
+        "12.Evil_Twin": {
+          "file_count": 76,
+          "rows_processed": 3728706,
+          "normal_packets": 3624040,
+          "attack_packets": 104641,
+          "compressed_size_kb": 182238.8099999999,
+          "failures": 0
+        },
+        "13.Website_spoofing": {
+          "file_count": 54,
+          "rows_processed": 2668567,
+          "normal_packets": 2263446,
+          "attack_packets": 405121,
+          "compressed_size_kb": 122004.06999999998,
+          "failures": 0
+        },
+        "2.Disas": {
+          "file_count": 41,
+          "rows_processed": 1963716,
+          "normal_packets": 1890704,
+          "attack_packets": 73012,
+          "compressed_size_kb": 97720.44,
+          "failures": 0
+        },
+        "3.(Re)Assoc": {
+          "file_count": 37,
+          "rows_processed": 1793938,
+          "normal_packets": 1788458,
+          "attack_packets": 5474,
+          "compressed_size_kb": 89336.34,
+          "failures": 0
+        },
+        "4.Rogue_AP": {
+          "file_count": 40,
+          "rows_processed": 1923185,
+          "normal_packets": 1921876,
+          "attack_packets": 1309,
+          "compressed_size_kb": 99823.75000000001,
+          "failures": 0
+        },
+        "5.Krack": {
+          "file_count": 29,
+          "rows_processed": 1388488,
+          "normal_packets": 1350810,
+          "attack_packets": 37678,
+          "compressed_size_kb": 69511.81000000001,
+          "failures": 0
+        },
+        "6.Kr00k": {
+          "file_count": 59,
+          "rows_processed": 2900440,
+          "normal_packets": 2708637,
+          "attack_packets": 191803,
+          "compressed_size_kb": 143964.48000000004,
+          "failures": 0
+        },
+        "7.SSH": {
+          "file_count": 49,
+          "rows_processed": 2440570,
+          "normal_packets": 2428688,
+          "attack_packets": 11882,
+          "compressed_size_kb": 122554.94000000002,
+          "failures": 0
+        },
+        "8.Botnet": {
+          "file_count": 65,
+          "rows_processed": 3226060,
+          "normal_packets": 3169167,
+          "attack_packets": 56891,
+          "compressed_size_kb": 160561.56000000003,
+          "failures": 0
+        },
+        "9.Malware": {
+          "file_count": 47,
+          "rows_processed": 2312760,
+          "normal_packets": 2181148,
+          "attack_packets": 131611,
+          "compressed_size_kb": 113390.28000000001,
+          "failures": 0
+        }
+      }
+    },
+    "schema_info": {
+      "feature_count": 49,
+      "feature_names": [
+        "frame_len",
+        "time_delta",
+        "is_mgmt",
+        "is_ctrl",
+        "is_data",
+        "is_deauth",
+        "is_disas",
+        "is_beacon",
+        "is_assoc_req",
+        "is_auth",
+        "is_retry",
+        "is_protected",
+        "duration",
+        "signal_dbm",
+        "datarate",
+        "reason_code",
+        "has_disconnect_reason",
+        "is_reason_code_7",
+        "has_valid_seq",
+        "seq_delta",
+        "is_seq_discontinuity",
+        "is_duplicate_seq",
+        "is_anomalous_dup",
+        "is_out_of_order",
+        "rolling_seq_gap_mean",
+        "rolling_seq_discontinuity_rate",
+        "rolling_anomalous_dup_rate",
+        "win_s_mgmt_ratio",
+        "win_s_deauth_rate",
+        "win_s_disas_rate",
+        "win_s_retry_ratio",
+        "win_m_mgmt_ratio",
+        "win_m_deauth_count",
+        "win_m_disas_count",
+        "win_m_beacon_rate",
+        "win_m_len_mean",
+        "win_m_len_std",
+        "win_m_delta_mean",
+        "win_m_delta_std",
+        "win_l_mgmt_ratio",
+        "win_l_retry_ratio",
+        "win_m_pkt_rate",
+        "time_1s_mgmt_cnt",
+        "time_1s_deauth_cnt",
+        "time_1s_disas_cnt",
+        "time_5s_mgmt_cnt",
+        "time_5s_deauth_cnt",
+        "time_5s_mgmt_ratio",
+        "time_10s_deauth_cnt"
+      ],
+      "dtypes": {
+        "frame_len": "float64",
+        "time_delta": "float64",
+        "is_mgmt": "float64",
+        "is_ctrl": "float64",
+        "is_data": "float64",
+        "is_deauth": "float64",
+        "is_disas": "float64",
+        "is_beacon": "float64",
+        "is_assoc_req": "float64",
+        "is_auth": "float64",
+        "is_retry": "float64",
+        "is_protected": "float64",
+        "duration": "float64",
+        "signal_dbm": "float64",
+        "datarate": "float64",
+        "reason_code": "float64",
+        "has_disconnect_reason": "float64",
+        "is_reason_code_7": "float64",
+        "has_valid_seq": "int64",
+        "seq_delta": "float64",
+        "is_seq_discontinuity": "int64",
+        "is_duplicate_seq": "int64",
+        "is_anomalous_dup": "int64",
+        "is_out_of_order": "int64",
+        "rolling_seq_gap_mean": "float64",
+        "rolling_seq_discontinuity_rate": "float64",
+        "rolling_anomalous_dup_rate": "float64",
+        "win_s_mgmt_ratio": "float64",
+        "win_s_deauth_rate": "float64",
+        "win_s_disas_rate": "float64",
+        "win_s_retry_ratio": "float64",
+        "win_m_mgmt_ratio": "float64",
+        "win_m_deauth_count": "float64",
+        "win_m_disas_count": "float64",
+        "win_m_beacon_rate": "float64",
+        "win_m_len_mean": "float64",
+        "win_m_len_std": "float64",
+        "win_m_delta_mean": "float64",
+        "win_m_delta_std": "float64",
+        "win_l_mgmt_ratio": "float64",
+        "win_l_retry_ratio": "float64",
+        "win_m_pkt_rate": "float64",
+        "time_1s_mgmt_cnt": "float64",
+        "time_1s_deauth_cnt": "float64",
+        "time_1s_disas_cnt": "float64",
+        "time_5s_mgmt_cnt": "float64",
+        "time_5s_deauth_cnt": "float64",
+        "time_5s_mgmt_ratio": "float64",
+        "time_10s_deauth_cnt": "float64"
+      },
+      "sample_stats": {
+        "frame_len": {
+          "min": 70.0,
+          "max": 1506.0,
+          "mean": 170.748,
+          "nulls": 0
+        },
+        "time_delta": {
+          "min": 0.0,
+          "max": 0.102451,
+          "mean": 0.01861856,
+          "nulls": 0
+        },
+        "duration": {
+          "min": 0.0,
+          "max": 390.0,
+          "mean": 44.652,
+          "nulls": 0
+        },
+        "signal_dbm": {
+          "min": -82.0,
+          "max": -29.0,
+          "mean": -43.428,
+          "nulls": 0
+        },
+        "datarate": {
+          "min": 6.0,
+          "max": 173.333,
+          "mean": 15.229999,
+          "nulls": 0
+        },
+        "seq_delta": {
+          "min": -2048.0,
+          "max": 2046.0,
+          "mean": -1.528,
+          "nulls": 0
+        }
+      }
+    },
+    "sample_label_breakdown": {
+      "1.Deauth": {
+        "Normal": 250000
+      },
+      "10.SQL_Injection": {
+        "Normal": 250000
+      },
+      "11.SSDP": {
+        "Normal": 78371,
+        "SSDP": 171629
+      },
+      "12.Evil_Twin": {
+        "Normal": 249993
+      },
+      "13.Website_spoofing": {
+        "Normal": 249940,
+        "Website_spoofing": 58
+      },
+      "2.Disas": {
+        "Normal": 250000
+      },
+      "3.(Re)Assoc": {
+        "Normal": 250000
+      },
+      "4.Rogue_AP": {
+        "Normal": 250000
+      },
+      "5.Krack": {
+        "Normal": 249998
+      },
+      "6.Kr00k": {
+        "Normal": 250000
+      },
+      "7.SSH": {
+        "Normal": 249998
+      },
+      "8.Botnet": {
+        "Normal": 249997
+      },
+      "9.Malware": {
+        "Normal": 249997
+      }
+    }
+  }
+}

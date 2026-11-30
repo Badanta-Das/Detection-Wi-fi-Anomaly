@@ -1,0 +1,14 @@
+category,layer_type,total_frames,attack_frames,normal_frames,attack_prevalence_pct,dual_engine_p98_recall,recall_ci95_low,recall_ci95_high,dual_engine_p98_fpr,precision_pct,pca_alone_recall_p99,iforest_alone_recall_p99,roc_auc,average_precision
+1.Deauth,Wi-Fi Layer 2 MAC,5000,45,4955,0.9,100.0,92.13,100.0,8.31,9.85,0.0,100.0,0.9947,0.4709
+10.SQL_Injection,Layer 7 Application,5000,10,4990,0.2,20.0,5.67,50.98,14.61,0.27,10.0,10.0,0.6346,0.0031
+11.SSDP,Layer 7 Application,5000,4648,352,92.96,100.0,99.92,100.0,100.0,92.96,100.0,0.0,0.5263,0.9333
+12.Evil_Twin,Wi-Fi Layer 2 MAC,5000,4,4996,0.08,0.0,0.0,48.99,2.82,0.0,0.0,0.0,0.5187,0.0011
+13.Website_spoofing,Layer 7 Application,5000,371,4629,7.42,75.2,70.56,79.32,76.76,7.28,74.66,0.54,0.482,0.0777
+2.Disas,Wi-Fi Layer 2 MAC,5000,81,4919,1.62,100.0,95.47,100.0,100.0,1.62,100.0,16.05,0.3391,0.0134
+3.(Re)Assoc,Wi-Fi Layer 2 MAC,5000,29,4971,0.58,34.48,19.94,52.65,15.63,1.27,3.45,31.03,0.7898,0.0137
+4.Rogue_AP,Wi-Fi Layer 2 MAC,5000,6,4994,0.12,100.0,60.97,100.0,47.72,0.25,16.67,100.0,0.8206,0.0042
+5.Krack,Wi-Fi Layer 2 MAC,5000,229,4771,4.58,73.8,67.74,79.07,23.56,13.07,33.62,66.38,0.8168,0.233
+6.Kr00k,Wi-Fi Layer 2 MAC,458,0,458,0.0,0.0,0.0,0.0,3.28,0.0,0.0,0.0,N/A,N/A
+7.SSH,Layer 7 Application,5000,85,4915,1.7,23.53,15.78,33.57,7.59,5.09,7.06,16.47,0.7212,0.0489
+8.Botnet,Layer 7 Application,5000,181,4819,3.62,37.02,30.32,44.25,28.64,4.63,37.02,0.0,0.5596,0.0433
+9.Malware,Layer 7 Application,5000,1762,3238,35.24,17.82,16.1,19.68,6.92,58.36,0.0,17.82,0.7346,0.5162

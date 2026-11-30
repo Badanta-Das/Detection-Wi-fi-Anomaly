@@ -1,0 +1,3165 @@
+{
+  "suite_execution_time_seconds": 39.41,
+  "experiments": {
+    "EXP-A": {
+      "IsolationForest": {
+        "fit_time": 0.27,
+        "cutoffs": {
+          "p95": 0.527466075398761,
+          "p97_5": 0.5456210567586065,
+          "p99": 0.5603961903003465
+        },
+        "eval_p99": {
+          "awid2": {
+            "roc_auc": 0.8743,
+            "pr_auc": 0.9302,
+            "actual_fpr": 0.0617,
+            "overall_recall": 0.3658,
+            "confusion_matrix": [
+              [
+                14208,
+                934
+              ],
+              [
+                28448,
+                16410
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 4,
+                "missed": 13640,
+                "recall": 0.0003,
+                "mean_score": 0.5131
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 23,
+                "missed": 2848,
+                "recall": 0.008,
+                "mean_score": 0.514
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 39,
+                "missed": 128,
+                "recall": 0.2335,
+                "mean_score": 0.5532
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 4445,
+                "missed": 0,
+                "recall": 1.0,
+                "mean_score": 0.6421
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 265,
+                "missed": 346,
+                "recall": 0.4337,
+                "mean_score": 0.5598
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.3093,
+            "pr_auc": 0.0991,
+            "actual_fpr": 0.3564,
+            "overall_recall": 0.0608,
+            "confusion_matrix": [
+              [
+                21159,
+                11719
+              ],
+              [
+                4219,
+                273
+              ]
+            ]
+          }
+        },
+        "eval_p95": {
+          "awid2": {
+            "roc_auc": 0.8743,
+            "pr_auc": 0.9302,
+            "actual_fpr": 0.1324,
+            "overall_recall": 0.6177,
+            "confusion_matrix": [
+              [
+                13137,
+                2005
+              ],
+              [
+                17151,
+                27707
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 1728,
+                "missed": 11916,
+                "recall": 0.1266,
+                "mean_score": 0.5131
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 567,
+                "missed": 2304,
+                "recall": 0.1975,
+                "mean_score": 0.514
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 161,
+                "missed": 6,
+                "recall": 0.9641,
+                "mean_score": 0.5532
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 4445,
+                "missed": 0,
+                "recall": 1.0,
+                "mean_score": 0.6421
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 460,
+                "missed": 151,
+                "recall": 0.7529,
+                "mean_score": 0.5598
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.3093,
+            "pr_auc": 0.0991,
+            "actual_fpr": 0.7462,
+            "overall_recall": 0.7774,
+            "confusion_matrix": [
+              [
+                8343,
+                24535
+              ],
+              [
+                1000,
+                3492
+              ]
+            ]
+          }
+        }
+      },
+      "PCAReconstruction": {
+        "fit_time": 0.01,
+        "cutoffs": {
+          "p95": 5.2572221755981445,
+          "p97_5": 7.304144382476807,
+          "p99": 10.772607803344727
+        },
+        "eval_p99": {
+          "awid2": {
+            "roc_auc": 0.8528,
+            "pr_auc": 0.9166,
+            "actual_fpr": 0.1738,
+            "overall_recall": 0.581,
+            "confusion_matrix": [
+              [
+                12510,
+                2632
+              ],
+              [
+                18795,
+                26063
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 890,
+                "missed": 12754,
+                "recall": 0.0652,
+                "mean_score": 8.8193
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 121,
+                "missed": 2750,
+                "recall": 0.0421,
+                "mean_score": 6.8504
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 46,
+                "missed": 121,
+                "recall": 0.2754,
+                "mean_score": 18.1724
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 4445,
+                "missed": 0,
+                "recall": 1.0,
+                "mean_score": 2246615.0
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 107,
+                "missed": 504,
+                "recall": 0.1751,
+                "mean_score": 189343.2969
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.5969,
+            "pr_auc": 0.1338,
+            "actual_fpr": 0.6855,
+            "overall_recall": 0.9688,
+            "confusion_matrix": [
+              [
+                10340,
+                22538
+              ],
+              [
+                140,
+                4352
+              ]
+            ]
+          }
+        },
+        "eval_p95": {
+          "awid2": {
+            "roc_auc": 0.8528,
+            "pr_auc": 0.9166,
+            "actual_fpr": 0.3324,
+            "overall_recall": 0.9491,
+            "confusion_matrix": [
+              [
+                10109,
+                5033
+              ],
+              [
+                2283,
+                42575
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 12407,
+                "missed": 1237,
+                "recall": 0.9093,
+                "mean_score": 8.8193
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 2793,
+                "missed": 78,
+                "recall": 0.9728,
+                "mean_score": 6.8504
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 164,
+                "missed": 3,
+                "recall": 0.982,
+                "mean_score": 18.1724
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 4445,
+                "missed": 0,
+                "recall": 1.0,
+                "mean_score": 2246615.0
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 238,
+                "missed": 373,
+                "recall": 0.3895,
+                "mean_score": 189343.2969
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.5969,
+            "pr_auc": 0.1338,
+            "actual_fpr": 0.8717,
+            "overall_recall": 0.9993,
+            "confusion_matrix": [
+              [
+                4217,
+                28661
+              ],
+              [
+                3,
+                4489
+              ]
+            ]
+          }
+        }
+      },
+      "DeepAutoencoder": {
+        "fit_time": 1.14,
+        "cutoffs": {
+          "p95": 0.6557384729385376,
+          "p97_5": 0.7801217436790466,
+          "p99": 0.9675240516662598
+        },
+        "eval_p99": {
+          "awid2": {
+            "roc_auc": 0.8258,
+            "pr_auc": 0.9087,
+            "actual_fpr": 0.2735,
+            "overall_recall": 0.7263,
+            "confusion_matrix": [
+              [
+                11000,
+                4142
+              ],
+              [
+                12276,
+                32582
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 6287,
+                "missed": 7357,
+                "recall": 0.4608,
+                "mean_score": 0.8986
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 193,
+                "missed": 2678,
+                "recall": 0.0672,
+                "mean_score": 0.6666
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 153,
+                "missed": 14,
+                "recall": 0.9162,
+                "mean_score": 239.632
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 4445,
+                "missed": 0,
+                "recall": 1.0,
+                "mean_score": 195201.9844
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 470,
+                "missed": 141,
+                "recall": 0.7692,
+                "mean_score": 22923.7422
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.6089,
+            "pr_auc": 0.137,
+            "actual_fpr": 1.0,
+            "overall_recall": 1.0,
+            "confusion_matrix": [
+              [
+                0,
+                32878
+              ],
+              [
+                0,
+                4492
+              ]
+            ]
+          }
+        }
+      },
+      "DualDetectorArbitrated": {
+        "eval_p99": {
+          "awid2": {
+            "roc_auc": 0.8469,
+            "pr_auc": 0.9155,
+            "actual_fpr": 0.1894,
+            "overall_recall": 0.5896,
+            "confusion_matrix": [
+              [
+                12274,
+                2868
+              ],
+              [
+                18408,
+                26450
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 894,
+                "missed": 12750,
+                "recall": 0.0655,
+                "mean_score": 0.9771
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 134,
+                "missed": 2737,
+                "recall": 0.0467,
+                "mean_score": 0.9683
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 73,
+                "missed": 94,
+                "recall": 0.4371,
+                "mean_score": 0.9873
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 4445,
+                "missed": 0,
+                "recall": 1.0,
+                "mean_score": 1.0
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 279,
+                "missed": 332,
+                "recall": 0.4566,
+                "mean_score": 0.9721
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.7085,
+            "pr_auc": 0.1944,
+            "actual_fpr": 0.7394,
+            "overall_recall": 0.9715,
+            "confusion_matrix": [
+              [
+                8568,
+                24310
+              ],
+              [
+                128,
+                4364
+              ]
+            ]
+          }
+        },
+        "eval_p95": {
+          "awid2": {
+            "roc_auc": 0.8469,
+            "pr_auc": 0.9155,
+            "actual_fpr": 0.3649,
+            "overall_recall": 0.9586,
+            "confusion_matrix": [
+              [
+                9616,
+                5526
+              ],
+              [
+                1858,
+                43000
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 12417,
+                "missed": 1227,
+                "recall": 0.9101,
+                "mean_score": 0.9771
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 2805,
+                "missed": 66,
+                "recall": 0.977,
+                "mean_score": 0.9683
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 166,
+                "missed": 1,
+                "recall": 0.994,
+                "mean_score": 0.9873
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 4445,
+                "missed": 0,
+                "recall": 1.0,
+                "mean_score": 1.0
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 493,
+                "missed": 118,
+                "recall": 0.8069,
+                "mean_score": 0.9721
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.7085,
+            "pr_auc": 0.1944,
+            "actual_fpr": 0.9832,
+            "overall_recall": 1.0,
+            "confusion_matrix": [
+              [
+                551,
+                32327
+              ],
+              [
+                0,
+                4492
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "EXP-B": {
+      "IsolationForest": {
+        "fit_time": 0.23,
+        "cutoffs": {
+          "p95": 0.5636479061120943,
+          "p97_5": 0.5869482912546148,
+          "p99": 0.6036477896106881
+        },
+        "eval_p99": {
+          "awid2": {
+            "roc_auc": 0.6508,
+            "pr_auc": 0.8382,
+            "actual_fpr": 0.0581,
+            "overall_recall": 0.1062,
+            "confusion_matrix": [
+              [
+                14262,
+                880
+              ],
+              [
+                40094,
+                4764
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 1,
+                "missed": 13643,
+                "recall": 0.0001,
+                "mean_score": 0.4721
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 2,
+                "missed": 2869,
+                "recall": 0.0007,
+                "mean_score": 0.5136
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 86,
+                "missed": 81,
+                "recall": 0.515,
+                "mean_score": 0.6034
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 1835,
+                "missed": 2610,
+                "recall": 0.4128,
+                "mean_score": 0.6002
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 311,
+                "missed": 300,
+                "recall": 0.509,
+                "mean_score": 0.6028
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.5566,
+            "pr_auc": 0.1264,
+            "actual_fpr": 0.0404,
+            "overall_recall": 0.0194,
+            "confusion_matrix": [
+              [
+                31550,
+                1328
+              ],
+              [
+                4405,
+                87
+              ]
+            ]
+          }
+        },
+        "eval_p95": {
+          "awid2": {
+            "roc_auc": 0.6508,
+            "pr_auc": 0.8382,
+            "actual_fpr": 0.1686,
+            "overall_recall": 0.5569,
+            "confusion_matrix": [
+              [
+                12589,
+                2553
+              ],
+              [
+                19875,
+                24983
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 24,
+                "missed": 13620,
+                "recall": 0.0018,
+                "mean_score": 0.4721
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 137,
+                "missed": 2734,
+                "recall": 0.0477,
+                "mean_score": 0.5136
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 160,
+                "missed": 7,
+                "recall": 0.9581,
+                "mean_score": 0.6034
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 4405,
+                "missed": 40,
+                "recall": 0.991,
+                "mean_score": 0.6002
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 575,
+                "missed": 36,
+                "recall": 0.9411,
+                "mean_score": 0.6028
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.5566,
+            "pr_auc": 0.1264,
+            "actual_fpr": 0.1382,
+            "overall_recall": 0.0646,
+            "confusion_matrix": [
+              [
+                28335,
+                4543
+              ],
+              [
+                4202,
+                290
+              ]
+            ]
+          }
+        }
+      },
+      "PCAReconstruction": {
+        "fit_time": 0.02,
+        "cutoffs": {
+          "p95": 129.386211186571,
+          "p97_5": 314.9240560250249,
+          "p99": 8448.0620756146
+        },
+        "eval_p99": {
+          "awid2": {
+            "roc_auc": 0.3685,
+            "pr_auc": 0.7241,
+            "actual_fpr": 0.0338,
+            "overall_recall": 0.1499,
+            "confusion_matrix": [
+              [
+                14630,
+                512
+              ],
+              [
+                38133,
+                6725
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 0,
+                "missed": 13644,
+                "recall": 0.0,
+                "mean_score": 6.1507
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 0,
+                "missed": 2871,
+                "recall": 0.0,
+                "mean_score": 14.9109
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 0,
+                "missed": 167,
+                "recall": 0.0,
+                "mean_score": 24.3541
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 4335,
+                "missed": 110,
+                "recall": 0.9753,
+                "mean_score": 4492807.8514
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 90,
+                "missed": 521,
+                "recall": 0.1473,
+                "mean_score": 428282.9279
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.5891,
+            "pr_auc": 0.133,
+            "actual_fpr": 0.1386,
+            "overall_recall": 0.0036,
+            "confusion_matrix": [
+              [
+                28322,
+                4556
+              ],
+              [
+                4476,
+                16
+              ]
+            ]
+          }
+        },
+        "eval_p95": {
+          "awid2": {
+            "roc_auc": 0.3685,
+            "pr_auc": 0.7241,
+            "actual_fpr": 0.051,
+            "overall_recall": 0.1628,
+            "confusion_matrix": [
+              [
+                14370,
+                772
+              ],
+              [
+                37555,
+                7303
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 0,
+                "missed": 13644,
+                "recall": 0.0,
+                "mean_score": 6.1507
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 0,
+                "missed": 2871,
+                "recall": 0.0,
+                "mean_score": 14.9109
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 5,
+                "missed": 162,
+                "recall": 0.0299,
+                "mean_score": 24.3541
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 4425,
+                "missed": 20,
+                "recall": 0.9955,
+                "mean_score": 4492807.8514
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 90,
+                "missed": 521,
+                "recall": 0.1473,
+                "mean_score": 428282.9279
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.5891,
+            "pr_auc": 0.133,
+            "actual_fpr": 0.2953,
+            "overall_recall": 0.0138,
+            "confusion_matrix": [
+              [
+                23170,
+                9708
+              ],
+              [
+                4430,
+                62
+              ]
+            ]
+          }
+        }
+      },
+      "DeepAutoencoder": {
+        "fit_time": 1.22,
+        "cutoffs": {
+          "p95": 76.58800676372537,
+          "p97_5": 145.85934680763413,
+          "p99": 903.2298863384565
+        },
+        "eval_p99": {
+          "awid2": {
+            "roc_auc": 0.4106,
+            "pr_auc": 0.7456,
+            "actual_fpr": 0.0343,
+            "overall_recall": 0.1548,
+            "confusion_matrix": [
+              [
+                14622,
+                520
+              ],
+              [
+                37913,
+                6945
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 0,
+                "missed": 13644,
+                "recall": 0.0,
+                "mean_score": 0.8549
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 0,
+                "missed": 2871,
+                "recall": 0.0,
+                "mean_score": 1.901
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 0,
+                "missed": 167,
+                "recall": 0.0,
+                "mean_score": 3.1305
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 4425,
+                "missed": 20,
+                "recall": 0.9955,
+                "mean_score": 724722.6418
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 90,
+                "missed": 521,
+                "recall": 0.1473,
+                "mean_score": 58731.4536
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.508,
+            "pr_auc": 0.1121,
+            "actual_fpr": 0.163,
+            "overall_recall": 0.01,
+            "confusion_matrix": [
+              [
+                27520,
+                5358
+              ],
+              [
+                4447,
+                45
+              ]
+            ]
+          }
+        }
+      },
+      "DualDetectorArbitrated": {
+        "eval_p99": {
+          "awid2": {
+            "roc_auc": 0.5923,
+            "pr_auc": 0.832,
+            "actual_fpr": 0.0806,
+            "overall_recall": 0.191,
+            "confusion_matrix": [
+              [
+                13922,
+                1220
+              ],
+              [
+                36289,
+                8569
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 1,
+                "missed": 13643,
+                "recall": 0.0001,
+                "mean_score": 0.7408
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 1,
+                "missed": 2870,
+                "recall": 0.0003,
+                "mean_score": 0.8554
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 84,
+                "missed": 83,
+                "recall": 0.503,
+                "mean_score": 0.9844
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 4401,
+                "missed": 44,
+                "recall": 0.9901,
+                "mean_score": 0.9997
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 325,
+                "missed": 286,
+                "recall": 0.5319,
+                "mean_score": 0.9835
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.5446,
+            "pr_auc": 0.1207,
+            "actual_fpr": 0.1681,
+            "overall_recall": 0.0225,
+            "confusion_matrix": [
+              [
+                27351,
+                5527
+              ],
+              [
+                4391,
+                101
+              ]
+            ]
+          }
+        },
+        "eval_p95": {
+          "awid2": {
+            "roc_auc": 0.5923,
+            "pr_auc": 0.832,
+            "actual_fpr": 0.1971,
+            "overall_recall": 0.5583,
+            "confusion_matrix": [
+              [
+                12158,
+                2984
+              ],
+              [
+                19814,
+                25044
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 24,
+                "missed": 13620,
+                "recall": 0.0018,
+                "mean_score": 0.7408
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 137,
+                "missed": 2734,
+                "recall": 0.0477,
+                "mean_score": 0.8554
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 160,
+                "missed": 7,
+                "recall": 0.9581,
+                "mean_score": 0.9844
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 4445,
+                "missed": 0,
+                "recall": 1.0,
+                "mean_score": 0.9997
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 577,
+                "missed": 34,
+                "recall": 0.9444,
+                "mean_score": 0.9835
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.5446,
+            "pr_auc": 0.1207,
+            "actual_fpr": 0.3708,
+            "overall_recall": 0.0672,
+            "confusion_matrix": [
+              [
+                20688,
+                12190
+              ],
+              [
+                4190,
+                302
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "EXP-C_Naive": {
+      "IsolationForest": {
+        "fit_time": 0.35,
+        "cutoffs": {
+          "p95": 0.526904234964334,
+          "p97_5": 0.5450449670978837,
+          "p99": 0.5675719156958473
+        },
+        "eval_p99": {
+          "awid2": {
+            "roc_auc": 0.7749,
+            "pr_auc": 0.9046,
+            "actual_fpr": 0.0267,
+            "overall_recall": 0.209,
+            "confusion_matrix": [
+              [
+                14738,
+                404
+              ],
+              [
+                35482,
+                9376
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 0,
+                "missed": 13644,
+                "recall": 0.0,
+                "mean_score": 0.4392
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 0,
+                "missed": 2871,
+                "recall": 0.0,
+                "mean_score": 0.4597
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 3,
+                "missed": 164,
+                "recall": 0.018,
+                "mean_score": 0.5341
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 4261,
+                "missed": 184,
+                "recall": 0.9586,
+                "mean_score": 0.5925
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 133,
+                "missed": 478,
+                "recall": 0.2177,
+                "mean_score": 0.5429
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.6037,
+            "pr_auc": 0.1348,
+            "actual_fpr": 0.0477,
+            "overall_recall": 0.0347,
+            "confusion_matrix": [
+              [
+                31311,
+                1567
+              ],
+              [
+                4336,
+                156
+              ]
+            ]
+          }
+        },
+        "eval_p95": {
+          "awid2": {
+            "roc_auc": 0.7749,
+            "pr_auc": 0.9046,
+            "actual_fpr": 0.079,
+            "overall_recall": 0.5338,
+            "confusion_matrix": [
+              [
+                13946,
+                1196
+              ],
+              [
+                20915,
+                23943
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 1,
+                "missed": 13643,
+                "recall": 0.0001,
+                "mean_score": 0.4392
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 9,
+                "missed": 2862,
+                "recall": 0.0031,
+                "mean_score": 0.4597
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 118,
+                "missed": 49,
+                "recall": 0.7066,
+                "mean_score": 0.5341
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 4445,
+                "missed": 0,
+                "recall": 1.0,
+                "mean_score": 0.5925
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 381,
+                "missed": 230,
+                "recall": 0.6236,
+                "mean_score": 0.5429
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.6037,
+            "pr_auc": 0.1348,
+            "actual_fpr": 0.1983,
+            "overall_recall": 0.0833,
+            "confusion_matrix": [
+              [
+                26359,
+                6519
+              ],
+              [
+                4118,
+                374
+              ]
+            ]
+          }
+        }
+      },
+      "PCAReconstruction": {
+        "fit_time": 0.04,
+        "cutoffs": {
+          "p95": 13.25084270276638,
+          "p97_5": 87.12110076144698,
+          "p99": 202.9404504724515
+        },
+        "eval_p99": {
+          "awid2": {
+            "roc_auc": 0.7042,
+            "pr_auc": 0.8548,
+            "actual_fpr": 0.0377,
+            "overall_recall": 0.1568,
+            "confusion_matrix": [
+              [
+                14571,
+                571
+              ],
+              [
+                37826,
+                7032
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 0,
+                "missed": 13644,
+                "recall": 0.0,
+                "mean_score": 3.1446
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 0,
+                "missed": 2871,
+                "recall": 0.0,
+                "mean_score": 2.1351
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 0,
+                "missed": 167,
+                "recall": 0.0,
+                "mean_score": 9.5016
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 4420,
+                "missed": 25,
+                "recall": 0.9944,
+                "mean_score": 5958802.0516
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 90,
+                "missed": 521,
+                "recall": 0.1473,
+                "mean_score": 480649.2822
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.538,
+            "pr_auc": 0.1191,
+            "actual_fpr": 0.2874,
+            "overall_recall": 0.0163,
+            "confusion_matrix": [
+              [
+                23430,
+                9448
+              ],
+              [
+                4419,
+                73
+              ]
+            ]
+          }
+        },
+        "eval_p95": {
+          "awid2": {
+            "roc_auc": 0.7042,
+            "pr_auc": 0.8548,
+            "actual_fpr": 0.0668,
+            "overall_recall": 0.1936,
+            "confusion_matrix": [
+              [
+                14131,
+                1011
+              ],
+              [
+                36174,
+                8684
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 5,
+                "missed": 13639,
+                "recall": 0.0004,
+                "mean_score": 3.1446
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 0,
+                "missed": 2871,
+                "recall": 0.0,
+                "mean_score": 2.1351
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 8,
+                "missed": 159,
+                "recall": 0.0479,
+                "mean_score": 9.5016
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 4436,
+                "missed": 9,
+                "recall": 0.998,
+                "mean_score": 5958802.0516
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 119,
+                "missed": 492,
+                "recall": 0.1948,
+                "mean_score": 480649.2822
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.538,
+            "pr_auc": 0.1191,
+            "actual_fpr": 0.352,
+            "overall_recall": 0.0243,
+            "confusion_matrix": [
+              [
+                21305,
+                11573
+              ],
+              [
+                4383,
+                109
+              ]
+            ]
+          }
+        }
+      },
+      "DeepAutoencoder": {
+        "fit_time": 2.51,
+        "cutoffs": {
+          "p95": 2.9435951946121053,
+          "p97_5": 104.35143866945606,
+          "p99": 217.3621928224743
+        },
+        "eval_p99": {
+          "awid2": {
+            "roc_auc": 0.7764,
+            "pr_auc": 0.8756,
+            "actual_fpr": 0.0377,
+            "overall_recall": 0.1572,
+            "confusion_matrix": [
+              [
+                14571,
+                571
+              ],
+              [
+                37808,
+                7050
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 0,
+                "missed": 13644,
+                "recall": 0.0,
+                "mean_score": 0.3518
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 0,
+                "missed": 2871,
+                "recall": 0.0,
+                "mean_score": 0.4015
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 0,
+                "missed": 167,
+                "recall": 0.0,
+                "mean_score": 1.5492
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 4445,
+                "missed": 0,
+                "recall": 1.0,
+                "mean_score": 200325.883
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 90,
+                "missed": 521,
+                "recall": 0.1473,
+                "mean_score": 23092.3447
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.5416,
+            "pr_auc": 0.1201,
+            "actual_fpr": 0.199,
+            "overall_recall": 0.0183,
+            "confusion_matrix": [
+              [
+                26334,
+                6544
+              ],
+              [
+                4410,
+                82
+              ]
+            ]
+          }
+        }
+      },
+      "DualDetectorArbitrated": {
+        "eval_p99": {
+          "awid2": {
+            "roc_auc": 0.742,
+            "pr_auc": 0.886,
+            "actual_fpr": 0.0486,
+            "overall_recall": 0.2141,
+            "confusion_matrix": [
+              [
+                14406,
+                736
+              ],
+              [
+                35252,
+                9606
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 0,
+                "missed": 13644,
+                "recall": 0.0,
+                "mean_score": 0.7207
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 0,
+                "missed": 2871,
+                "recall": 0.0,
+                "mean_score": 0.6481
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 3,
+                "missed": 164,
+                "recall": 0.018,
+                "mean_score": 0.9535
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 4428,
+                "missed": 17,
+                "recall": 0.9962,
+                "mean_score": 0.9999
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 145,
+                "missed": 466,
+                "recall": 0.2373,
+                "mean_score": 0.9534
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.5403,
+            "pr_auc": 0.1192,
+            "actual_fpr": 0.3004,
+            "overall_recall": 0.0376,
+            "confusion_matrix": [
+              [
+                23000,
+                9878
+              ],
+              [
+                4323,
+                169
+              ]
+            ]
+          }
+        },
+        "eval_p95": {
+          "awid2": {
+            "roc_auc": 0.742,
+            "pr_auc": 0.886,
+            "actual_fpr": 0.1096,
+            "overall_recall": 0.5379,
+            "confusion_matrix": [
+              [
+                13483,
+                1659
+              ],
+              [
+                20731,
+                24127
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 6,
+                "missed": 13638,
+                "recall": 0.0004,
+                "mean_score": 0.7207
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 9,
+                "missed": 2862,
+                "recall": 0.0031,
+                "mean_score": 0.6481
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 118,
+                "missed": 49,
+                "recall": 0.7066,
+                "mean_score": 0.9535
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 4445,
+                "missed": 0,
+                "recall": 1.0,
+                "mean_score": 0.9999
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 385,
+                "missed": 226,
+                "recall": 0.6301,
+                "mean_score": 0.9534
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.5403,
+            "pr_auc": 0.1192,
+            "actual_fpr": 0.3977,
+            "overall_recall": 0.0857,
+            "confusion_matrix": [
+              [
+                19803,
+                13075
+              ],
+              [
+                4107,
+                385
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "EXP-D_Invariant": {
+      "IsolationForest": {
+        "fit_time": 0.32,
+        "cutoffs": {
+          "p95": 0.6148492754958425,
+          "p97_5": 0.6370509711504071,
+          "p99": 0.6495975267819333
+        },
+        "eval_p99": {
+          "awid2": {
+            "roc_auc": 0.829,
+            "pr_auc": 0.9171,
+            "actual_fpr": 0.0304,
+            "overall_recall": 0.3031,
+            "confusion_matrix": [
+              [
+                14682,
+                460
+              ],
+              [
+                31262,
+                13596
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 0,
+                "missed": 13644,
+                "recall": 0.0,
+                "mean_score": 0.5215
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 0,
+                "missed": 2871,
+                "recall": 0.0,
+                "mean_score": 0.5141
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 4,
+                "missed": 163,
+                "recall": 0.024,
+                "mean_score": 0.5914
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 81,
+                "missed": 4364,
+                "recall": 0.0182,
+                "mean_score": 0.5602
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 99,
+                "missed": 512,
+                "recall": 0.162,
+                "mean_score": 0.5997
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.6433,
+            "pr_auc": 0.2154,
+            "actual_fpr": 0.0111,
+            "overall_recall": 0.0096,
+            "confusion_matrix": [
+              [
+                32513,
+                365
+              ],
+              [
+                4449,
+                43
+              ]
+            ]
+          }
+        },
+        "eval_p95": {
+          "awid2": {
+            "roc_auc": 0.829,
+            "pr_auc": 0.9171,
+            "actual_fpr": 0.0814,
+            "overall_recall": 0.396,
+            "confusion_matrix": [
+              [
+                13909,
+                1233
+              ],
+              [
+                27095,
+                17763
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 0,
+                "missed": 13644,
+                "recall": 0.0,
+                "mean_score": 0.5215
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 5,
+                "missed": 2866,
+                "recall": 0.0017,
+                "mean_score": 0.5141
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 43,
+                "missed": 124,
+                "recall": 0.2575,
+                "mean_score": 0.5914
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 250,
+                "missed": 4195,
+                "recall": 0.0562,
+                "mean_score": 0.5602
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 295,
+                "missed": 316,
+                "recall": 0.4828,
+                "mean_score": 0.5997
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.6433,
+            "pr_auc": 0.2154,
+            "actual_fpr": 0.0378,
+            "overall_recall": 0.0534,
+            "confusion_matrix": [
+              [
+                31635,
+                1243
+              ],
+              [
+                4252,
+                240
+              ]
+            ]
+          }
+        }
+      },
+      "PCAReconstruction": {
+        "fit_time": 0.01,
+        "cutoffs": {
+          "p95": 24138.279296875,
+          "p97_5": 37057.50390625,
+          "p99": 54354.859375
+        },
+        "eval_p99": {
+          "awid2": {
+            "roc_auc": 0.8132,
+            "pr_auc": 0.9073,
+            "actual_fpr": 0.1179,
+            "overall_recall": 0.5392,
+            "confusion_matrix": [
+              [
+                13357,
+                1785
+              ],
+              [
+                20669,
+                24189
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 9529,
+                "missed": 4115,
+                "recall": 0.6984,
+                "mean_score": 74212.6172
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 212,
+                "missed": 2659,
+                "recall": 0.0738,
+                "mean_score": 24881.75
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 0,
+                "missed": 167,
+                "recall": 0.0,
+                "mean_score": 5054.1538
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 1461,
+                "missed": 2984,
+                "recall": 0.3287,
+                "mean_score": 38308.9727
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 26,
+                "missed": 585,
+                "recall": 0.0426,
+                "mean_score": 13304.3105
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.7168,
+            "pr_auc": 0.2605,
+            "actual_fpr": 0.2205,
+            "overall_recall": 0.7177,
+            "confusion_matrix": [
+              [
+                25628,
+                7250
+              ],
+              [
+                1268,
+                3224
+              ]
+            ]
+          }
+        },
+        "eval_p95": {
+          "awid2": {
+            "roc_auc": 0.8132,
+            "pr_auc": 0.9073,
+            "actual_fpr": 0.1917,
+            "overall_recall": 0.7252,
+            "confusion_matrix": [
+              [
+                12240,
+                2902
+              ],
+              [
+                12328,
+                32530
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 11286,
+                "missed": 2358,
+                "recall": 0.8272,
+                "mean_score": 74212.6172
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 1267,
+                "missed": 1604,
+                "recall": 0.4413,
+                "mean_score": 24881.75
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 7,
+                "missed": 160,
+                "recall": 0.0419,
+                "mean_score": 5054.1538
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 2737,
+                "missed": 1708,
+                "recall": 0.6157,
+                "mean_score": 38308.9727
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 114,
+                "missed": 497,
+                "recall": 0.1866,
+                "mean_score": 13304.3105
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.7168,
+            "pr_auc": 0.2605,
+            "actual_fpr": 0.2766,
+            "overall_recall": 0.7235,
+            "confusion_matrix": [
+              [
+                23784,
+                9094
+              ],
+              [
+                1242,
+                3250
+              ]
+            ]
+          }
+        }
+      },
+      "DeepAutoencoder": {
+        "fit_time": 1.2,
+        "cutoffs": {
+          "p95": 3.4388904571533203,
+          "p97_5": 7.4600725173950195,
+          "p99": 15.360503196716309
+        },
+        "eval_p99": {
+          "awid2": {
+            "roc_auc": 0.7537,
+            "pr_auc": 0.8759,
+            "actual_fpr": 0.0225,
+            "overall_recall": 0.0686,
+            "confusion_matrix": [
+              [
+                14802,
+                340
+              ],
+              [
+                41782,
+                3076
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 149,
+                "missed": 13495,
+                "recall": 0.0109,
+                "mean_score": 1.7345
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 67,
+                "missed": 2804,
+                "recall": 0.0233,
+                "mean_score": 1.2318
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 4,
+                "missed": 163,
+                "recall": 0.024,
+                "mean_score": 1.4865
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 1329,
+                "missed": 3116,
+                "recall": 0.299,
+                "mean_score": 72.0057
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 122,
+                "missed": 489,
+                "recall": 0.1997,
+                "mean_score": 54.1263
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.6402,
+            "pr_auc": 0.1561,
+            "actual_fpr": 0.0708,
+            "overall_recall": 0.02,
+            "confusion_matrix": [
+              [
+                30550,
+                2328
+              ],
+              [
+                4402,
+                90
+              ]
+            ]
+          }
+        }
+      },
+      "DualDetectorArbitrated": {
+        "eval_p99": {
+          "awid2": {
+            "roc_auc": 0.8395,
+            "pr_auc": 0.9118,
+            "actual_fpr": 0.1376,
+            "overall_recall": 0.6073,
+            "confusion_matrix": [
+              [
+                13058,
+                2084
+              ],
+              [
+                17615,
+                27243
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 9529,
+                "missed": 4115,
+                "recall": 0.6984,
+                "mean_score": 0.9298
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 212,
+                "missed": 2659,
+                "recall": 0.0738,
+                "mean_score": 0.9065
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 4,
+                "missed": 163,
+                "recall": 0.024,
+                "mean_score": 0.9173
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 1530,
+                "missed": 2915,
+                "recall": 0.3442,
+                "mean_score": 0.9414
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 116,
+                "missed": 495,
+                "recall": 0.1899,
+                "mean_score": 0.9325
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.7089,
+            "pr_auc": 0.2867,
+            "actual_fpr": 0.2272,
+            "overall_recall": 0.7242,
+            "confusion_matrix": [
+              [
+                25408,
+                7470
+              ],
+              [
+                1239,
+                3253
+              ]
+            ]
+          }
+        },
+        "eval_p95": {
+          "awid2": {
+            "roc_auc": 0.8395,
+            "pr_auc": 0.9118,
+            "actual_fpr": 0.2365,
+            "overall_recall": 0.7934,
+            "confusion_matrix": [
+              [
+                11561,
+                3581
+              ],
+              [
+                9267,
+                35591
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 11286,
+                "missed": 2358,
+                "recall": 0.8272,
+                "mean_score": 0.9298
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 1267,
+                "missed": 1604,
+                "recall": 0.4413,
+                "mean_score": 0.9065
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 43,
+                "missed": 124,
+                "recall": 0.2575,
+                "mean_score": 0.9173
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 2907,
+                "missed": 1538,
+                "recall": 0.654,
+                "mean_score": 0.9414
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 346,
+                "missed": 265,
+                "recall": 0.5663,
+                "mean_score": 0.9325
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.7089,
+            "pr_auc": 0.2867,
+            "actual_fpr": 0.2972,
+            "overall_recall": 0.7409,
+            "confusion_matrix": [
+              [
+                23106,
+                9772
+              ],
+              [
+                1164,
+                3328
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "EXP-E_Invariant": {
+      "IsolationForest": {
+        "fit_time": 0.23,
+        "cutoffs": {
+          "p95": 0.6204975100530217,
+          "p97_5": 0.6440713703958706,
+          "p99": 0.6734683080032482
+        },
+        "eval_p99": {
+          "awid2": {
+            "roc_auc": 0.6585,
+            "pr_auc": 0.8727,
+            "actual_fpr": 0.0236,
+            "overall_recall": 0.2291,
+            "confusion_matrix": [
+              [
+                14784,
+                358
+              ],
+              [
+                34581,
+                10277
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 1,
+                "missed": 13643,
+                "recall": 0.0001,
+                "mean_score": 0.4328
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 0,
+                "missed": 2871,
+                "recall": 0.0,
+                "mean_score": 0.4838
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 69,
+                "missed": 98,
+                "recall": 0.4132,
+                "mean_score": 0.6651
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 61,
+                "missed": 4384,
+                "recall": 0.0137,
+                "mean_score": 0.533
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 132,
+                "missed": 479,
+                "recall": 0.216,
+                "mean_score": 0.6452
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.4642,
+            "pr_auc": 0.1143,
+            "actual_fpr": 0.0023,
+            "overall_recall": 0.0036,
+            "confusion_matrix": [
+              [
+                32803,
+                75
+              ],
+              [
+                4476,
+                16
+              ]
+            ]
+          }
+        },
+        "eval_p95": {
+          "awid2": {
+            "roc_auc": 0.6585,
+            "pr_auc": 0.8727,
+            "actual_fpr": 0.0749,
+            "overall_recall": 0.4706,
+            "confusion_matrix": [
+              [
+                14008,
+                1134
+              ],
+              [
+                23749,
+                21109
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 1,
+                "missed": 13643,
+                "recall": 0.0001,
+                "mean_score": 0.4328
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 67,
+                "missed": 2804,
+                "recall": 0.0233,
+                "mean_score": 0.4838
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 155,
+                "missed": 12,
+                "recall": 0.9281,
+                "mean_score": 0.6651
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 338,
+                "missed": 4107,
+                "recall": 0.076,
+                "mean_score": 0.533
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 486,
+                "missed": 125,
+                "recall": 0.7954,
+                "mean_score": 0.6452
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.4642,
+            "pr_auc": 0.1143,
+            "actual_fpr": 0.0346,
+            "overall_recall": 0.0272,
+            "confusion_matrix": [
+              [
+                31741,
+                1137
+              ],
+              [
+                4370,
+                122
+              ]
+            ]
+          }
+        }
+      },
+      "PCAReconstruction": {
+        "fit_time": 0.01,
+        "cutoffs": {
+          "p95": 15772.2307067972,
+          "p97_5": 22404.723065276834,
+          "p99": 34753.8695807485
+        },
+        "eval_p99": {
+          "awid2": {
+            "roc_auc": 0.5367,
+            "pr_auc": 0.7609,
+            "actual_fpr": 0.0705,
+            "overall_recall": 0.0713,
+            "confusion_matrix": [
+              [
+                14074,
+                1068
+              ],
+              [
+                41658,
+                3200
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 1033,
+                "missed": 12611,
+                "recall": 0.0757,
+                "mean_score": 10411.8897
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 242,
+                "missed": 2629,
+                "recall": 0.0843,
+                "mean_score": 14165.4424
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 9,
+                "missed": 158,
+                "recall": 0.0539,
+                "mean_score": 14367.8033
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 1078,
+                "missed": 3367,
+                "recall": 0.2425,
+                "mean_score": 24362.2625
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 284,
+                "missed": 327,
+                "recall": 0.4648,
+                "mean_score": 46164.3411
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.4282,
+            "pr_auc": 0.0961,
+            "actual_fpr": 0.0129,
+            "overall_recall": 0.0,
+            "confusion_matrix": [
+              [
+                32453,
+                425
+              ],
+              [
+                4492,
+                0
+              ]
+            ]
+          }
+        },
+        "eval_p95": {
+          "awid2": {
+            "roc_auc": 0.5367,
+            "pr_auc": 0.7609,
+            "actual_fpr": 0.1406,
+            "overall_recall": 0.1373,
+            "confusion_matrix": [
+              [
+                13013,
+                2129
+              ],
+              [
+                38699,
+                6159
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 1498,
+                "missed": 12146,
+                "recall": 0.1098,
+                "mean_score": 10411.8897
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 1023,
+                "missed": 1848,
+                "recall": 0.3563,
+                "mean_score": 14165.4424
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 61,
+                "missed": 106,
+                "recall": 0.3653,
+                "mean_score": 14367.8033
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 1739,
+                "missed": 2706,
+                "recall": 0.3912,
+                "mean_score": 24362.2625
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 415,
+                "missed": 196,
+                "recall": 0.6792,
+                "mean_score": 46164.3411
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.4282,
+            "pr_auc": 0.0961,
+            "actual_fpr": 0.0555,
+            "overall_recall": 0.0018,
+            "confusion_matrix": [
+              [
+                31053,
+                1825
+              ],
+              [
+                4484,
+                8
+              ]
+            ]
+          }
+        }
+      },
+      "DeepAutoencoder": {
+        "fit_time": 1.25,
+        "cutoffs": {
+          "p95": 27.11308572257658,
+          "p97_5": 62.77001260645793,
+          "p99": 118.7571113390553
+        },
+        "eval_p99": {
+          "awid2": {
+            "roc_auc": 0.3387,
+            "pr_auc": 0.6992,
+            "actual_fpr": 0.0152,
+            "overall_recall": 0.0164,
+            "confusion_matrix": [
+              [
+                14912,
+                230
+              ],
+              [
+                44122,
+                736
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 17,
+                "missed": 13627,
+                "recall": 0.0012,
+                "mean_score": 0.7555
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 14,
+                "missed": 2857,
+                "recall": 0.0049,
+                "mean_score": 3.3769
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 7,
+                "missed": 160,
+                "recall": 0.0419,
+                "mean_score": 17.0164
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 256,
+                "missed": 4189,
+                "recall": 0.0576,
+                "mean_score": 24.1863
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 127,
+                "missed": 484,
+                "recall": 0.2079,
+                "mean_score": 80.149
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.3102,
+            "pr_auc": 0.0875,
+            "actual_fpr": 0.0314,
+            "overall_recall": 0.0082,
+            "confusion_matrix": [
+              [
+                31845,
+                1033
+              ],
+              [
+                4455,
+                37
+              ]
+            ]
+          }
+        }
+      },
+      "DualDetectorArbitrated": {
+        "eval_p99": {
+          "awid2": {
+            "roc_auc": 0.6552,
+            "pr_auc": 0.8431,
+            "actual_fpr": 0.0839,
+            "overall_recall": 0.2834,
+            "confusion_matrix": [
+              [
+                13871,
+                1271
+              ],
+              [
+                32146,
+                12712
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 1033,
+                "missed": 12611,
+                "recall": 0.0757,
+                "mean_score": 0.6549
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 235,
+                "missed": 2636,
+                "recall": 0.0819,
+                "mean_score": 0.8745
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 69,
+                "missed": 98,
+                "recall": 0.4132,
+                "mean_score": 0.9832
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 1082,
+                "missed": 3363,
+                "recall": 0.2434,
+                "mean_score": 0.9104
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 322,
+                "missed": 289,
+                "recall": 0.527,
+                "mean_score": 0.98
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.3878,
+            "pr_auc": 0.0946,
+            "actual_fpr": 0.0143,
+            "overall_recall": 0.0036,
+            "confusion_matrix": [
+              [
+                32407,
+                471
+              ],
+              [
+                4476,
+                16
+              ]
+            ]
+          }
+        },
+        "eval_p95": {
+          "awid2": {
+            "roc_auc": 0.6552,
+            "pr_auc": 0.8431,
+            "actual_fpr": 0.1807,
+            "overall_recall": 0.5643,
+            "confusion_matrix": [
+              [
+                12406,
+                2736
+              ],
+              [
+                19544,
+                25314
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 1497,
+                "missed": 12147,
+                "recall": 0.1097,
+                "mean_score": 0.6549
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 1028,
+                "missed": 1843,
+                "recall": 0.3581,
+                "mean_score": 0.8745
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 158,
+                "missed": 9,
+                "recall": 0.9461,
+                "mean_score": 0.9832
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 1812,
+                "missed": 2633,
+                "recall": 0.4076,
+                "mean_score": 0.9104
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 543,
+                "missed": 68,
+                "recall": 0.8887,
+                "mean_score": 0.98
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.3878,
+            "pr_auc": 0.0946,
+            "actual_fpr": 0.0842,
+            "overall_recall": 0.0283,
+            "confusion_matrix": [
+              [
+                30109,
+                2769
+              ],
+              [
+                4365,
+                127
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "EXP-F_Harmonized": {
+      "IsolationForest": {
+        "fit_time": 0.35,
+        "cutoffs": {
+          "p95": 0.524740676012388,
+          "p97_5": 0.5447351416860179,
+          "p99": 0.5638124451074059
+        },
+        "eval_p99": {
+          "awid2": {
+            "roc_auc": 0.8393,
+            "pr_auc": 0.9199,
+            "actual_fpr": 0.022,
+            "overall_recall": 0.1627,
+            "confusion_matrix": [
+              [
+                14809,
+                333
+              ],
+              [
+                37560,
+                7298
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 0,
+                "missed": 13644,
+                "recall": 0.0,
+                "mean_score": 0.4532
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 1,
+                "missed": 2870,
+                "recall": 0.0003,
+                "mean_score": 0.4727
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 5,
+                "missed": 162,
+                "recall": 0.0299,
+                "mean_score": 0.5186
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 3975,
+                "missed": 470,
+                "recall": 0.8943,
+                "mean_score": 0.5813
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 120,
+                "missed": 491,
+                "recall": 0.1964,
+                "mean_score": 0.533
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.6055,
+            "pr_auc": 0.1355,
+            "actual_fpr": 0.058,
+            "overall_recall": 0.024,
+            "confusion_matrix": [
+              [
+                30970,
+                1908
+              ],
+              [
+                4384,
+                108
+              ]
+            ]
+          }
+        },
+        "eval_p95": {
+          "awid2": {
+            "roc_auc": 0.8393,
+            "pr_auc": 0.9199,
+            "actual_fpr": 0.067,
+            "overall_recall": 0.416,
+            "confusion_matrix": [
+              [
+                14127,
+                1015
+              ],
+              [
+                26199,
+                18659
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 1,
+                "missed": 13643,
+                "recall": 0.0001,
+                "mean_score": 0.4532
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 48,
+                "missed": 2823,
+                "recall": 0.0167,
+                "mean_score": 0.4727
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 66,
+                "missed": 101,
+                "recall": 0.3952,
+                "mean_score": 0.5186
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 4437,
+                "missed": 8,
+                "recall": 0.9982,
+                "mean_score": 0.5813
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 323,
+                "missed": 288,
+                "recall": 0.5286,
+                "mean_score": 0.533
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.6055,
+            "pr_auc": 0.1355,
+            "actual_fpr": 0.1686,
+            "overall_recall": 0.0552,
+            "confusion_matrix": [
+              [
+                27336,
+                5542
+              ],
+              [
+                4244,
+                248
+              ]
+            ]
+          }
+        }
+      },
+      "PCAReconstruction": {
+        "fit_time": 0.03,
+        "cutoffs": {
+          "p95": 54125.233715345654,
+          "p97_5": 75351.95342158603,
+          "p99": 96952.90871266118
+        },
+        "eval_p99": {
+          "awid2": {
+            "roc_auc": 0.3988,
+            "pr_auc": 0.7346,
+            "actual_fpr": 0.0279,
+            "overall_recall": 0.1167,
+            "confusion_matrix": [
+              [
+                14719,
+                423
+              ],
+              [
+                39623,
+                5235
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 277,
+                "missed": 13367,
+                "recall": 0.0203,
+                "mean_score": 7103.2464
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 0,
+                "missed": 2871,
+                "recall": 0.0,
+                "mean_score": 7570.0963
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 0,
+                "missed": 167,
+                "recall": 0.0,
+                "mean_score": 4903.3049
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 3412,
+                "missed": 1033,
+                "recall": 0.7676,
+                "mean_score": 325019.2984
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 99,
+                "missed": 512,
+                "recall": 0.162,
+                "mean_score": 55929.1355
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.3191,
+            "pr_auc": 0.0842,
+            "actual_fpr": 0.0,
+            "overall_recall": 0.0,
+            "confusion_matrix": [
+              [
+                32878,
+                0
+              ],
+              [
+                4492,
+                0
+              ]
+            ]
+          }
+        },
+        "eval_p95": {
+          "awid2": {
+            "roc_auc": 0.3988,
+            "pr_auc": 0.7346,
+            "actual_fpr": 0.0426,
+            "overall_recall": 0.1421,
+            "confusion_matrix": [
+              [
+                14497,
+                645
+              ],
+              [
+                38484,
+                6374
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 511,
+                "missed": 13133,
+                "recall": 0.0375,
+                "mean_score": 7103.2464
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 2,
+                "missed": 2869,
+                "recall": 0.0007,
+                "mean_score": 7570.0963
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 0,
+                "missed": 167,
+                "recall": 0.0,
+                "mean_score": 4903.3049
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 3898,
+                "missed": 547,
+                "recall": 0.8769,
+                "mean_score": 325019.2984
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 173,
+                "missed": 438,
+                "recall": 0.2831,
+                "mean_score": 55929.1355
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.3191,
+            "pr_auc": 0.0842,
+            "actual_fpr": 0.0022,
+            "overall_recall": 0.0,
+            "confusion_matrix": [
+              [
+                32807,
+                71
+              ],
+              [
+                4492,
+                0
+              ]
+            ]
+          }
+        }
+      },
+      "DeepAutoencoder": {
+        "fit_time": 2.81,
+        "cutoffs": {
+          "p95": 4.51884050312871,
+          "p97_5": 8.7993241401666,
+          "p99": 17.307292812549687
+        },
+        "eval_p99": {
+          "awid2": {
+            "roc_auc": 0.8064,
+            "pr_auc": 0.8875,
+            "actual_fpr": 0.0374,
+            "overall_recall": 0.1569,
+            "confusion_matrix": [
+              [
+                14576,
+                566
+              ],
+              [
+                37818,
+                7040
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 34,
+                "missed": 13610,
+                "recall": 0.0025,
+                "mean_score": 0.9768
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 1,
+                "missed": 2870,
+                "recall": 0.0003,
+                "mean_score": 0.9255
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 0,
+                "missed": 167,
+                "recall": 0.0,
+                "mean_score": 1.2408
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 4374,
+                "missed": 71,
+                "recall": 0.984,
+                "mean_score": 8703.4984
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 93,
+                "missed": 518,
+                "recall": 0.1522,
+                "mean_score": 753.3859
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.378,
+            "pr_auc": 0.0889,
+            "actual_fpr": 0.1644,
+            "overall_recall": 0.0145,
+            "confusion_matrix": [
+              [
+                27473,
+                5405
+              ],
+              [
+                4427,
+                65
+              ]
+            ]
+          }
+        }
+      },
+      "DualDetectorArbitrated": {
+        "eval_p99": {
+          "awid2": {
+            "roc_auc": 0.7704,
+            "pr_auc": 0.8932,
+            "actual_fpr": 0.0413,
+            "overall_recall": 0.1761,
+            "confusion_matrix": [
+              [
+                14516,
+                626
+              ],
+              [
+                36960,
+                7898
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 277,
+                "missed": 13367,
+                "recall": 0.0203,
+                "mean_score": 0.6652
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 1,
+                "missed": 2870,
+                "recall": 0.0003,
+                "mean_score": 0.7925
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 5,
+                "missed": 162,
+                "recall": 0.0299,
+                "mean_score": 0.9334
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 4188,
+                "missed": 257,
+                "recall": 0.9422,
+                "mean_score": 0.9978
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 148,
+                "missed": 463,
+                "recall": 0.2422,
+                "mean_score": 0.9477
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.5816,
+            "pr_auc": 0.1287,
+            "actual_fpr": 0.0578,
+            "overall_recall": 0.024,
+            "confusion_matrix": [
+              [
+                30978,
+                1900
+              ],
+              [
+                4384,
+                108
+              ]
+            ]
+          }
+        },
+        "eval_p95": {
+          "awid2": {
+            "roc_auc": 0.7704,
+            "pr_auc": 0.8932,
+            "actual_fpr": 0.0899,
+            "overall_recall": 0.4288,
+            "confusion_matrix": [
+              [
+                13780,
+                1362
+              ],
+              [
+                25625,
+                19233
+              ]
+            ],
+            "injection_breakdown": {
+              "arp": {
+                "total_eligible": 13644,
+                "detected": 512,
+                "missed": 13132,
+                "recall": 0.0375,
+                "mean_score": 0.6652
+              },
+              "chop_chop": {
+                "total_eligible": 2871,
+                "detected": 49,
+                "missed": 2822,
+                "recall": 0.0171,
+                "mean_score": 0.7925
+              },
+              "fragmentation": {
+                "total_eligible": 167,
+                "detected": 66,
+                "missed": 101,
+                "recall": 0.3952,
+                "mean_score": 0.9334
+              },
+              "deauthentication": {
+                "total_eligible": 4445,
+                "detected": 4437,
+                "missed": 8,
+                "recall": 0.9982,
+                "mean_score": 0.9978
+              },
+              "evil_twin": {
+                "total_eligible": 611,
+                "detected": 370,
+                "missed": 241,
+                "recall": 0.6056,
+                "mean_score": 0.9477
+              }
+            }
+          },
+          "awid3": {
+            "roc_auc": 0.5816,
+            "pr_auc": 0.1287,
+            "actual_fpr": 0.1688,
+            "overall_recall": 0.0552,
+            "confusion_matrix": [
+              [
+                27327,
+                5551
+              ],
+              [
+                4244,
+                248
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "Stage5_Baseline": {
+      "Stage5_IForest": {
+        "awid2_roc_auc": 0.5871,
+        "awid3_roc_auc": 0.1957
+      },
+      "Stage5_PCAReconstruction": {
+        "awid2_roc_auc": 0.2102,
+        "awid3_roc_auc": 0.8812
+      }
+    }
+  }
+}

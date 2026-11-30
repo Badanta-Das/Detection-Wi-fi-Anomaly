@@ -1,0 +1,21 @@
+dataset,session,episode_key,attack_type,packet_count,duration_sec,detected,delay_pkts,delay_sec,alerts_in_ep
+AWID2,10:03 UTC (Test),fragmentation_ep0,fragmentation,68,15.374,True,46,0.1446,110
+AWID2,10:03 UTC (Test),fragmentation_ep1,fragmentation,99,15.744,True,1970,6.8743,18
+AWID2,10:03 UTC (Test),arp_ep0,arp,13644,50.448,True,62,0.0489,46439
+AWID2,10:03 UTC (Test),probe_request_ep0,probe_request,212,5.035,True,80,0.1627,1424
+AWID2,10:03 UTC (Test),chop_chop_ep0,chop_chop,2871,59.887,True,88,0.46,1392
+AWID2,10:03 UTC (Test),rts_ep0,rts,199,4.54,True,113,0.562,177
+AWID2,10:03 UTC (Test),deauthentication_ep0,deauthentication,931,4.655,True,0,0.0,1368
+AWID2,10:03 UTC (Test),deauthentication_ep1,deauthentication,1625,9.732,True,0,0.0,1551
+AWID2,10:03 UTC (Test),amok_ep0,amok,477,9.766,True,6,0.0049,1447
+AWID2,10:03 UTC (Test),beacon_ep0,beacon,599,7.967,True,0,0.0,879
+AWID2,10:03 UTC (Test),evil_twin_ep0,evil_twin,611,59.782,True,26,0.2644,1415
+AWID2,10:03 UTC (Test),deauthentication_ep2,deauthentication,545,2.513,True,0,0.0,490
+AWID2,10:03 UTC (Test),deauthentication_ep3,deauthentication,676,2.785,True,0,0.0,595
+AWID2,10:03 UTC (Test),cafe_latte_ep0,cafe_latte,379,39.648,True,2,0.0052,811
+AWID2,10:03 UTC (Test),probe_request_ep1,probe_request,157,3.284,True,83,0.1685,77
+AWID2,10:03 UTC (Test),cts_ep0,cts,1759,1.455,True,72,0.0581,1752
+AWID2,10:03 UTC (Test),deauthentication_ep4,deauthentication,668,2.79,True,0,0.0,649
+AWID2,10:03 UTC (Test),hirte_ep0,hirte,19089,60.204,True,1,0.0031,37283
+AWID2,10:03 UTC (Test),power_saving_ep0,power_saving,165,5.039,True,3,0.004,1465
+AWID2,10:03 UTC (Test),disassociation_ep0,disassociation,84,2.006,True,6,0.0405,123

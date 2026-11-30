@@ -1,0 +1,8 @@
+test_type,config_name,max_batch,target_rate_pkts_s,effective_tput_pkts_s,p50_latency_ms,p95_latency_ms,p99_latency_ms,max_latency_ms,mean_batch_inf_ms,mean_queue_depth,max_queue_depth,dropped_packets,queue_stable
+Batch Configuration Scaling,Serial (N=1),1,2000,114.3,2076.28,3903.12,4081.64,4122.74,8.68,242.1,484,0,True
+Batch Configuration Scaling,Batch-10,10,2000,719.2,1391.32,1746.06,1776.35,1784.97,13.75,957.6,1920,0,True
+Batch Configuration Scaling,Batch-50,50,2000,1593.9,676.0,1008.57,1034.58,1049.58,30.61,1005.9,2050,0,True
+Batch Configuration Scaling,"Production Micro-Batch (N=100, 20ms)",100,2000,1739.0,835.64,1394.25,1458.48,1478.19,55.0,334.8,2857,0,True
+Batch Configuration Scaling,Batch-250,250,2000,1818.1,769.42,1232.72,1295.51,1314.54,126.57,347.3,2375,0,True
+Batch Configuration Scaling,Batch-500,500,2000,1946.8,587.64,796.63,844.08,863.8,209.8,58.2,1228,0,True
+Batch Configuration Scaling,Batch-1000,1000,2000,1506.8,1036.46,1403.53,1464.47,1470.4,365.61,56.3,2089,0,True

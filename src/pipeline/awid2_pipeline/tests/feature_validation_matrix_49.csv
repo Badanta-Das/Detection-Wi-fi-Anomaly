@@ -1,0 +1,50 @@
+order,feature_name,status,expected_sample,actual_sample,dtype,physical_unit,source_column,test_description
+1,frame_len,PASS,"128, default 0, clip[0, 65535]",128.0,float32,bytes,Col 7 (frame.len),"Length parsing, imputation, and clipping"
+2,time_delta,PASS,"0.005, default 0.0001, clip[0, 3600]",0.005,float32,seconds,Col 4 (frame.time_delta),"Inter-arrival delta, missing default, clip"
+3,is_mgmt,PASS,"1.0 for type 0, 0.0 otherwise",1.0,float32,binary,Col 65 (wlan.fc.type),Management frame indicator
+4,is_ctrl,PASS,"1.0 for type 1, 0.0 otherwise",1.0,float32,binary,Col 65 (wlan.fc.type),Control frame indicator
+5,is_data,PASS,"1.0 for type 2, 0.0 otherwise",1.0,float32,binary,Col 65 (wlan.fc.type),Data frame indicator
+6,is_deauth,PASS,1.0 for type 0 subtype 12,1.0,float32,binary,"Col 65, 66 (fc.type, fc.subtype)",Deauthentication frame indicator
+7,is_disas,PASS,1.0 for type 0 subtype 10,1.0,float32,binary,"Col 65, 66 (fc.type, fc.subtype)",Disassociation frame indicator
+8,is_beacon,PASS,1.0 for type 0 subtype 8,1.0,float32,binary,"Col 65, 66 (fc.type, fc.subtype)",Beacon frame indicator
+9,is_assoc_req,PASS,1.0 for type 0 subtype 0,1.0,float32,binary,"Col 65, 66 (fc.type, fc.subtype)",Association Request indicator
+10,is_auth,PASS,1.0 for type 0 subtype 11,1.0,float32,binary,"Col 65, 66 (fc.type, fc.subtype)",Authentication frame indicator
+11,is_retry,PASS,"1.0 for retry, 0.0, clip[0, 1]",1.0,float32,binary,Col 69 (wlan.fc.retry),Retransmission flag
+12,is_protected,PASS,"1.0 for protected, 0.0, clip[0, 1]",1.0,float32,binary,Col 72 (wlan.fc.protected),Protection flag
+13,duration,PASS,"30.0, default 0, clip[0, 32767]",30.0,float32,microseconds,Col 74 (wlan.duration),NAV channel duration
+14,signal_dbm,PASS,"-65.0, default -65.0, clip[-120, 0]",-50.0,float32,dBm,Col 60 (radiotap.dbm_antsignal),Calibrated antenna signal
+15,datarate,PASS,"24.0, default 24.0, clip[0, 1000]",24.0,float32,Mbps,Col 46 (radiotap.datarate),Physical data transmission rate
+16,reason_code,PASS,"7.0, hex 2.0, default 0, clip[0, 65535]",7.0,float32,integer code,Col 109 (wlan.fixed.reason_code),Deauth reason code
+17,has_disconnect_reason,PASS,1.0 if reason > 0 else 0.0,1.0,float32,binary,Col 109 (wlan.fixed.reason_code),Disconnect reason presence
+18,is_reason_code_7,PASS,1.0 if reason == 7 else 0.0,1.0,float32,binary,Col 109 (wlan.fixed.reason_code),Reason Code 7 (Class 3 frame)
+19,has_valid_seq,PASS,"1.0 for valid seq, 0.0 for '?'",1.0,float32,binary,Col 81 (wlan.seq),Valid sequence number indicator
+20,seq_delta,PASS,"+1.0, +4.0, -3.0, wrap +2.0",1.0,float32,sequence step,Col 81 modulo 4096,Signed circular sequence displacement
+21,is_seq_discontinuity,PASS,"1.0 on jump/dup/late, 0.0 on normal",1.0,float32,binary,Sequence stream tracking,Sequence discontinuity detection
+22,is_duplicate_seq,PASS,"1.0 for seq_delta == 0, 0.0 otherwise",1.0,float32,binary,Sequence stream tracking,Duplicate sequence indicator
+23,is_anomalous_dup,PASS,1.0 for duplicate without retry,1.0,float32,binary,Seq tracking + Retry flag,Anomalous duplicate (injection/replay)
+24,is_out_of_order,PASS,1.0 for negative signed displacement,1.0,float32,binary,Signed circular displacement,Out-of-order late packet arrival
+25,rolling_seq_gap_mean,PASS,1.6667,1.6666666,float32,steps,Rolling mean abs(seq_delta),Rolling sequence gap magnitude
+26,rolling_seq_discontinuity_rate,PASS,0.3333,0.33333334,float32,ratio,Rolling mean is_seq_discontinuity,Rolling discontinuity rate
+27,rolling_anomalous_dup_rate,PASS,0.2000,0.2,float32,ratio,Rolling mean is_anomalous_dup,Rolling anomalous duplicate rate
+28,win_s_mgmt_ratio,PASS,1.0 at row 29,1.0,float32,ratio,Rolling window W=30,Short window management ratio
+29,win_s_deauth_rate,PASS,0.3333,0.33333334,float32,ratio,Rolling window W=30,Short window deauth frequency
+30,win_s_disas_rate,PASS,0.3333,0.33333334,float32,ratio,Rolling window W=30,Short window disas frequency
+31,win_s_retry_ratio,PASS,0.50 at row 149,0.5,float32,ratio,Rolling window W=30,Short window retransmission ratio
+32,win_m_mgmt_ratio,PASS,1.0 at row 99,1.0,float32,ratio,Rolling window W=100,Medium window management ratio
+33,win_m_deauth_count,PASS,10.0 at row 99,10.0,float32,count,Rolling window W=100,Medium window deauth count
+34,win_m_disas_count,PASS,10.0 at row 99,10.0,float32,count,Rolling window W=100,Medium window disas count
+35,win_m_beacon_rate,PASS,0.80 at row 99,0.8,float32,ratio,Rolling window W=100,Medium window beacon rate
+36,win_m_len_mean,PASS,115.60,115.6,float32,bytes,Rolling window W=100,Medium window frame length mean
+37,win_m_len_std,PASS,24.9411,24.941143,float32,bytes,Rolling window W=100,Medium window frame length standard deviation
+38,win_m_delta_mean,PASS,0.05,0.05,float32,seconds,Rolling window W=100,Medium window delta mean
+39,win_m_delta_std,PASS,0.00,0.0,float32,seconds,Rolling window W=100,Medium window delta standard deviation
+40,win_l_mgmt_ratio,PASS,0.3333,0.33333334,float32,ratio,Rolling window W=300,Long window management ratio
+41,win_l_retry_ratio,PASS,0.3333,0.33333334,float32,ratio,Rolling window W=300,Long window retry ratio
+42,win_m_pkt_rate,PASS,20.00,20.0,float32,packets/sec,Rolling window W=100 (1/delta),Estimated packet rate
+43,time_1s_mgmt_cnt,PASS,11.0 at row 10 (0.5s),11.0,float32,count,Genuine 1.0s sliding window,1-second window management frame count
+44,time_1s_deauth_cnt,PASS,"10.0 at row 9, 0.0 at row 50",10.0,float32,count,Genuine 1.0s sliding window,1-second window deauth frame count
+45,time_1s_disas_cnt,PASS,"10.0 at row 19, 0.0 at row 50",10.0,float32,count,Genuine 1.0s sliding window,1-second window disas frame count
+46,time_5s_mgmt_cnt,PASS,100.0 at row 99,100.0,float32,count,Genuine 5.0s sliding window,5-second window management frame count
+47,time_5s_deauth_cnt,PASS,"10.0 at row 99, 0.0 at row 150",10.0,float32,count,Genuine 5.0s sliding window,5-second window deauth frame count
+48,time_5s_mgmt_ratio,PASS,1.0 at row 99,1.0,float32,ratio,Genuine 5.0s sliding window,5-second window management frame ratio
+49,time_10s_deauth_cnt,PASS,"10.0 at row 150, 0.0 at row 250",10.0,float32,count,Genuine 10.0s sliding window,10-second window deauth frame count

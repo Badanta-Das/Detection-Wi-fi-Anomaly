@@ -1,0 +1,17 @@
+{
+  "evaluation_partition": "AWID2 Reduced Test Stratified Slice (40k Normal + 10k Attacks)",
+  "perturbation_scope": "Post-Hoc Tabular Feature Perturbation",
+  "methodology_audit": {
+    "is_raw_packet_simulation": false,
+    "description": "Perturbations were injected directly into pre-extracted tabular DataFrames rather than modifying raw PCAP frames and re-running feature extractors.",
+    "consequence_for_rolling_features": "Sliding window features (win_s_*, win_m_*, time_*) were not re-computed with stateful causal tracking across the perturbed stream.",
+    "arbitration_discrepancy_resolved": "Stage 8 computed AUC via np.maximum(raw_score1, raw_score2), which was numerically dominated by PCA reconstruction error (scale 10^4). Stage 9 computed AUC on the true calibrated max-percentile score np.maximum(p1, p2)."
+  },
+  "tested_scenarios": [
+    "Packet Loss",
+    "Packet Reordering",
+    "Duplicate Retransmission",
+    "Timestamp Jitter",
+    "Missing Values"
+  ]
+}

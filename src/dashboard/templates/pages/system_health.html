@@ -1,0 +1,95 @@
+<!-- Page View: System Health -->
+<div id="page-system-health" class="page-view">
+    <div style="display: flex; justify-content: flex-end; margin-bottom: 16px;">
+        <button id="health-refresh-btn" class="btn btn-secondary btn-sm">🔄 Refresh Health Diagnostics</button>
+    </div>
+
+    <!-- System Metrics Strip -->
+    <div class="metric-grid">
+        <div class="metric-card normal">
+            <div class="metric-header"><span class="metric-label">Backend Subsystem</span><span>🖥️</span></div>
+            <div id="health-backend-status" class="metric-value" style="font-size: 20px;">HEALTHY</div>
+            <div class="metric-subtext">Flask 3.1.3 + SSE</div>
+        </div>
+
+        <div class="metric-card info">
+            <div class="metric-header"><span class="metric-label">Database Subsystem</span><span>🗄️</span></div>
+            <div id="health-db-status" class="metric-value" style="font-size: 16px;">CONNECTED</div>
+            <div class="metric-subtext">SQLite WAL Mode</div>
+        </div>
+
+        <div class="metric-card">
+            <div class="metric-header"><span class="metric-label">CPU Utilization</span><span>⚙️</span></div>
+            <div id="health-cpu-usage" class="metric-value">0.0%</div>
+            <div class="metric-subtext">Host processor load</div>
+        </div>
+
+        <div class="metric-card">
+            <div class="metric-header"><span class="metric-label">Memory RSS</span><span>💾</span></div>
+            <div id="health-mem-usage" class="metric-value">0.0 MB</div>
+            <div class="metric-subtext">Process resident set</div>
+        </div>
+
+        <div class="metric-card warning">
+            <div class="metric-header"><span class="metric-label">Queue Occupancy</span><span>📥</span></div>
+            <div id="health-queue-fill" class="metric-value">0.0%</div>
+            <div class="metric-subtext">Dropped: <span id="health-dropped-count">0</span></div>
+        </div>
+    </div>
+
+    <!-- Diagnostics Details Grid -->
+    <div class="grid-2col">
+        <!-- Hardware & Privilege Card -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">🔌 Hardware & Windows Driver State</div>
+                <span class="badge badge-info">Npcap Diagnostic</span>
+            </div>
+            <div class="card-body">
+                <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px;">
+                    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px;">
+                        <span>Physical Wi-Fi Adapter</span>
+                        <strong id="health-adapter-desc">Detecting...</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px;">
+                        <span>Operating System</span>
+                        <span id="health-os-build">Windows 11</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px;">
+                        <span>Administrator Privileges</span>
+                        <span id="health-admin-priv">Checking...</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px;">
+                        <span>Npcap Capture Access</span>
+                        <span id="health-npcap-access">Checking...</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px;">
+                        <span>Npcap Packet Driver</span>
+                        <span id="health-npcap-ver">Checking...</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px;">
+                        <span>Raw 802.11 Monitor Mode</span>
+                        <span id="health-monitor-support">UNSUPPORTED</span>
+                    </div>
+                </div>
+                <div style="margin-top: 14px; font-size: 12px; color: var(--text-muted); line-height: 1.5; border-top: 1px solid var(--border-subtle); padding-top: 10px;">
+                    Built-in adapter <strong>Intel(R) Wi-Fi 6E AX211 160MHz</strong> under Windows NDIS driver does not support raw 802.11 monitor mode. 
+                    <strong>Offline 802.11 PCAP replay</strong> and AWID3 dataset laboratory are fully active and operational.
+                </div>
+            </div>
+        </div>
+
+        <!-- Model Artifacts Verification Card -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">🧠 Serialized Machine Learning Models</div>
+                <span class="badge badge-normal">Frozen Weights</span>
+            </div>
+            <div class="card-body">
+                <div id="health-models-list">
+                    Loading model status...
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

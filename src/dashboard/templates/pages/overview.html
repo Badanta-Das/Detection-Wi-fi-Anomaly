@@ -1,0 +1,121 @@
+<!-- Page View: Overview -->
+<div id="page-overview" class="page-view">
+    <!-- Top Metric Grid -->
+    <div class="metric-grid">
+        <div class="metric-card info">
+            <div class="metric-header">
+                <span class="metric-label">Total Packets Processed</span>
+                <span class="metric-icon">📦</span>
+            </div>
+            <div class="metric-value" id="overview-total-packets">0</div>
+            <div class="metric-subtext">Cumulative line traffic</div>
+        </div>
+
+        <div class="metric-card normal">
+            <div class="metric-header">
+                <span class="metric-label">Current Packet Rate</span>
+                <span class="metric-icon">⚡</span>
+            </div>
+            <div class="metric-value" id="overview-packet-rate">0.0 pps</div>
+            <div class="metric-subtext">Real-time throughput</div>
+        </div>
+
+        <div class="metric-card warning">
+            <div class="metric-header">
+                <span class="metric-label">Detected Anomalies</span>
+                <span class="metric-icon">⚠️</span>
+            </div>
+            <div class="metric-value" id="overview-anomalies">0</div>
+            <div class="metric-subtext">Raw Level A outlier detections.</div>
+        </div>
+
+        <div class="metric-card critical">
+            <div class="metric-header">
+                <span class="metric-label">Corroborated Security Alerts</span>
+                <span class="metric-icon">🚨</span>
+            </div>
+            <div class="metric-value" id="overview-confirmed-alerts">0</div>
+            <div class="metric-subtext">Multi-tier detector and arbitration output; not independently verified attacks.</div>
+        </div>
+
+        <div class="metric-card info">
+            <div class="metric-header">
+                <span class="metric-label">Suppressed Channel Anomalies</span>
+                <span class="metric-icon">🛡️</span>
+            </div>
+            <div class="metric-value" id="overview-suppressed-alerts">0</div>
+            <div class="metric-subtext">Victim-degraded or uncorroborated observations.</div>
+        </div>
+
+        <div class="metric-card">
+            <div class="metric-header">
+                <span class="metric-label">Dropped / Loss</span>
+                <span class="metric-icon">📉</span>
+            </div>
+            <div class="metric-value" id="overview-dropped-packets">0</div>
+            <div class="metric-subtext">Queue drops: <span id="overview-queue-fill">0.0%</span> fill</div>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="grid-2col">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">📈 Real-Time Traffic Ingestion Rate</div>
+                <span class="badge badge-normal badge-pulse">1Hz Live Feed</span>
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="overview-traffic-chart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">🎯 Alert Severity Distribution</div>
+                <span class="badge badge-info">Multi-Detector</span>
+            </div>
+            <div class="card-body" style="display: flex; gap: 16px; align-items: center;">
+                <div class="chart-container-sm" style="flex: 1;">
+                    <canvas id="overview-severity-chart"></canvas>
+                </div>
+                <div class="chart-container-sm" style="flex: 1;">
+                    <canvas id="overview-protocol-chart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Security Alerts Table -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">🚨 Recent Security Alerts & Detections</div>
+            <a href="#/anomaly-investigation" class="btn btn-outline btn-sm">View All in Investigation</a>
+        </div>
+        <div class="card-body" style="padding: 0;">
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Event ID</th>
+                            <th>Time</th>
+                            <th>Source</th>
+                            <th>Severity</th>
+                            <th>Decision</th>
+                            <th>Score</th>
+                            <th>Forensic Reason</th>
+                        </tr>
+                    </thead>
+                    <tbody id="overview-recent-events-tbody">
+                        <tr>
+                            <td colspan="7" class="text-center" style="padding: 30px; color: var(--text-muted);">
+                                Waiting for telemetry stream...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

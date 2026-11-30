@@ -1,0 +1,265 @@
+{
+  "audit_timestamp": 1795594325.1945124,
+  "host_hardware": {
+    "adapter_name": "Wi-Fi",
+    "adapter_description": "Intel(R) Wi-Fi 6E AX211 160MHz",
+    "is_intel": true,
+    "operating_system": "Windows 11 (NT 10.0.26100)"
+  },
+  "driver_and_capture_stack": {
+    "npcap_installed": true,
+    "npcap_version": "1.88",
+    "npcap_dot11_support": false,
+    "npcap_admin_only": false,
+    "is_admin": false,
+    "overall_status": "NPCAP_RAW_80211_NOT_ENABLED",
+    "can_monitor_wireless_live": false,
+    "can_monitor_host_managed": true
+  },
+  "live_probe_sample": {
+    "duration_sec": 2.0,
+    "packets_captured": 0,
+    "protocol_distribution": {
+      "TCP": 0,
+      "UDP": 0,
+      "ICMP": 0,
+      "DNS": 0,
+      "OTHER": 0
+    },
+    "encapsulation_detected": "UNKNOWN"
+  },
+  "feature_availability_breakdown": {
+    "total_features": 45,
+    "available_features_count": 7,
+    "unavailable_features_count": 38,
+    "live_inference_eligibility": "INELIGIBLE_FOR_STAGE_5_MODEL",
+    "enforced_source_badge": "LIVE_CAPTURE_ETHERNET (or CAPTURE_UNAVAILABLE for 802.11)"
+  },
+  "feature_matrix": {
+    "frame_len": {
+      "available_in_live_ethernet": true,
+      "status": "APPROXIMABLE_FROM_ETHERNET",
+      "notes": "Metric relates to packet sizing or timing"
+    },
+    "time_delta": {
+      "available_in_live_ethernet": true,
+      "status": "APPROXIMABLE_FROM_ETHERNET",
+      "notes": "Metric relates to packet sizing or timing"
+    },
+    "is_mgmt": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "is_ctrl": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "is_data": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "is_deauth": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "is_disas": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "is_beacon": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "is_assoc_req": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "is_auth": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "is_retry": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "is_protected": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "duration": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "signal_dbm": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "datarate": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "reason_code": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "seq_delta": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "is_seq_discontinuity": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "is_duplicate_seq": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "is_anomalous_dup": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "is_out_of_order": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "rolling_seq_gap_mean": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "rolling_seq_discontinuity_rate": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "rolling_anomalous_dup_rate": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "win_s_mgmt_ratio": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "win_s_deauth_rate": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "win_s_disas_rate": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "win_s_retry_ratio": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "win_m_mgmt_ratio": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "win_m_deauth_count": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "win_m_disas_count": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "win_m_beacon_rate": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "win_m_len_mean": {
+      "available_in_live_ethernet": true,
+      "status": "APPROXIMABLE_FROM_ETHERNET",
+      "notes": "Metric relates to packet sizing or timing"
+    },
+    "win_m_len_std": {
+      "available_in_live_ethernet": true,
+      "status": "APPROXIMABLE_FROM_ETHERNET",
+      "notes": "Metric relates to packet sizing or timing"
+    },
+    "win_m_delta_mean": {
+      "available_in_live_ethernet": true,
+      "status": "APPROXIMABLE_FROM_ETHERNET",
+      "notes": "Metric relates to packet sizing or timing"
+    },
+    "win_m_delta_std": {
+      "available_in_live_ethernet": true,
+      "status": "APPROXIMABLE_FROM_ETHERNET",
+      "notes": "Metric relates to packet sizing or timing"
+    },
+    "win_l_mgmt_ratio": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "win_l_retry_ratio": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "win_m_pkt_rate": {
+      "available_in_live_ethernet": true,
+      "status": "APPROXIMABLE_FROM_ETHERNET",
+      "notes": "Metric relates to packet sizing or timing"
+    },
+    "time_1s_mgmt_cnt": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "time_1s_deauth_cnt": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "time_1s_disas_cnt": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "time_5s_mgmt_cnt": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "time_5s_deauth_cnt": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    },
+    "time_5s_mgmt_ratio": {
+      "available_in_live_ethernet": false,
+      "status": "UNAVAILABLE_MISSING",
+      "notes": "Requires 802.11 MAC / Radiotap frame headers which are stripped by Intel Windows driver"
+    }
+  }
+}

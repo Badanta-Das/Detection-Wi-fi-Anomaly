@@ -1,0 +1,52 @@
+{
+  "hardware": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_cores_physical": 8,
+    "cpu_cores_logical": 12,
+    "ram_total_gb": 15.68
+  },
+  "software": {
+    "python_version": "3.13.13 (tags/v3.13.13:01104ce, Apr  7 2026, 19:25:48) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scikit_learn": "1.6.0"
+  },
+  "batch_scaling": [
+    {
+      "batch_size": 1,
+      "avg_latency_per_pkt_us": 4256.04,
+      "throughput_pkts_per_sec": 235.0
+    },
+    {
+      "batch_size": 10,
+      "avg_latency_per_pkt_us": 409.56,
+      "throughput_pkts_per_sec": 2441.6
+    },
+    {
+      "batch_size": 100,
+      "avg_latency_per_pkt_us": 43.14,
+      "throughput_pkts_per_sec": 23179.1
+    },
+    {
+      "batch_size": 1000,
+      "avg_latency_per_pkt_us": 5.86,
+      "throughput_pkts_per_sec": 170526.2
+    },
+    {
+      "batch_size": 10000,
+      "avg_latency_per_pkt_us": 1.87,
+      "throughput_pkts_per_sec": 535323.3
+    },
+    {
+      "batch_size": 50000,
+      "avg_latency_per_pkt_us": 2.1,
+      "throughput_pkts_per_sec": 476917.7
+    },
+    {
+      "batch_size": 100000,
+      "avg_latency_per_pkt_us": 2.74,
+      "throughput_pkts_per_sec": 364601.7
+    }
+  ]
+}

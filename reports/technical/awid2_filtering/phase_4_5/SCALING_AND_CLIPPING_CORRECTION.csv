@@ -1,0 +1,5 @@
+strategy_name,clipping_threshold,records_affected_count,records_affected_pct,total_values_clipped_pct,theoretical_euclidean_max_bound,deauth_1s_clipped_pct,duration_clipped_pct,seq_delta_clipped_pct,time_delta_clipped_pct,assessment_and_suitability
+NO_CLIPPING (Raw StandardScaler),-1.0,0,0.0,0.0,UNBOUNDED,0.0,0.0,0.0,0.0,Baseline raw StandardScaler; severe distance explosion
+CLIPPING_AT_PLUS_MINUS_3,3.0,120578,24.1156,0.735796,40.2492,0.0,0.0858,1.711,10.8492,Aggressive clipping; clips 0.8%+ of normal high-rate packets
+CLIPPING_AT_PLUS_MINUS_5,5.0,41763,8.3526,0.191573,67.0820,0.0,0.0296,1.3092,6.2936,Moderate candidate heuristic; bounds distances to <=67.08 while preserving 99.8%+ normal traffic
+CLIPPING_AT_PLUS_MINUS_8,8.0,15668,3.1336,0.06988,107.3313,0.0,0.0158,0.7898,2.3172,Conservative threshold; preserves more tail variance but permits higher distance distortion

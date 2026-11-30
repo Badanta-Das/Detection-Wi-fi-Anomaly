@@ -1,0 +1,7 @@
+model,operating_point,threshold,roc_auc,average_precision,recall_tpr,fnr,specificity_tnr,fpr,precision,tp,fp,tn,fn
+Stage 8 Engine 1 (Isolation Forest 45f),Frozen AWID2 p99,0.54774,0.5962,0.1697,6.95,93.05,89.23,10.77,8.1,312,3542,29336,4180
+Stage 8 Engine 1 (Isolation Forest 45f),Frozen AWID2 p98,0.538479,0.5962,0.1697,9.55,90.45,84.05,15.95,7.56,429,5245,27633,4063
+Stage 8 Engine 2 (Invariant PCA 23f),Frozen AWID2 p99,54354.859375,0.7168,0.2605,71.77,28.23,77.95,22.05,30.78,3224,7250,25628,1268
+Stage 8 Engine 2 (Invariant PCA 23f),Frozen AWID2 p98,41347.570312,0.7168,0.2605,72.04,27.96,75.44,24.56,28.61,3236,8074,24804,1256
+Stage 8 Dual-Engine (Max Arbitrated),Frozen AWID2 p99,0.994901,0.7784,0.2813,71.82,28.18,73.7,26.3,27.17,3226,8647,24231,1266
+Stage 8 Dual-Engine (Max Arbitrated),Frozen AWID2 p98,0.989902,0.7784,0.2813,78.45,21.55,68.26,31.74,25.25,3524,10434,22444,968

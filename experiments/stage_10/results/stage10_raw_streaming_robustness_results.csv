@@ -1,0 +1,13 @@
+scenario,perturbation_type,parameter,methodology,nan_count,inf_count,mean_score_delta,roc_auc,normal_fpr_pct,recall_pct,status
+Baseline Raw Extraction,None,None,True Raw Packet Streaming,0,0,0.0,0.576,38.83,62.22,Optimal
+Raw Timestamp Jitter,Raw PHY/Arrival Noise,1 ms,True Raw Packet Streaming (Causal re-computation),0,0,0.0,0.5757,38.85,62.22,Robust
+Raw Timestamp Jitter,Raw PHY/Arrival Noise,5 ms,True Raw Packet Streaming (Causal re-computation),0,0,0.0,0.5757,38.85,62.22,Robust
+Raw Timestamp Jitter,Raw PHY/Arrival Noise,10 ms,True Raw Packet Streaming (Causal re-computation),0,0,0.0,0.5757,38.85,62.22,Robust
+Raw Timestamp Jitter,Raw PHY/Arrival Noise,50 ms,True Raw Packet Streaming (Causal re-computation),0,0,0.0,0.5757,38.85,62.22,Robust
+Raw Packet Reordering,Channel Jitter / Multi-path,1% swaps,True Raw Packet Streaming (Causal out-of-order),0,0,0.0007,0.5741,39.23,62.07,Robust
+Raw Packet Reordering,Channel Jitter / Multi-path,5% swaps,True Raw Packet Streaming (Causal out-of-order),0,0,0.0043,0.5659,40.33,61.08,Robust
+Raw Packet Reordering,Channel Jitter / Multi-path,10% swaps,True Raw Packet Streaming (Causal out-of-order),0,0,0.0078,0.549,41.57,58.95,Robust
+Raw Retransmission Duplicates,Standard 802.11 Retries,1%,True Raw Packet Streaming (Causal retry tracking),0,0,0.036,0.5103,41.68,48.72,Degraded
+Raw Retransmission Duplicates,Standard 802.11 Retries,5%,True Raw Packet Streaming (Causal retry tracking),0,0,0.0408,0.4473,46.57,42.76,Degraded
+Raw Retransmission Duplicates,Standard 802.11 Retries,10%,True Raw Packet Streaming (Causal retry tracking),0,0,0.0367,0.4953,53.46,57.95,Degraded
+Sequence Wraparound (4095 -> 2),IEEE 802.11 Modulo 4096 Invariant,delta=+3,Streaming Circular Displacement Unit Test,0,0,0.0,1.0,0.0,100.0,FAILED

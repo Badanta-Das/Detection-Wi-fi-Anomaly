@@ -1,0 +1,77 @@
+{
+  "seeds": [
+    {
+      "seed": 42,
+      "n_components": 2,
+      "p99_cutoff": 88762.734375,
+      "roc_auc": 0.8237207460018087,
+      "average_precision": 0.26294452619258557,
+      "fpr_normal": 0.11392560076113681,
+      "arp_recall": 0.7065376722368807,
+      "arp_detected": 9640,
+      "frag_recall": 0.0,
+      "frag_detected": 0,
+      "overall_precision": 0.2946377538522554
+    },
+    {
+      "seed": 101,
+      "n_components": 2,
+      "p99_cutoff": 83371.109375,
+      "roc_auc": 0.8237723407896126,
+      "average_precision": 0.26294345991833334,
+      "fpr_normal": 0.12020497941727819,
+      "arp_recall": 0.7303576663734975,
+      "arp_detected": 9965,
+      "frag_recall": 0.0,
+      "frag_detected": 0,
+      "overall_precision": 0.2926653511008625
+    },
+    {
+      "seed": 2024,
+      "n_components": 2,
+      "p99_cutoff": 82089.4765625,
+      "roc_auc": 0.8235017363765516,
+      "average_precision": 0.26284902763318807,
+      "fpr_normal": 0.12137682865943838,
+      "arp_recall": 0.7315303430079155,
+      "arp_detected": 9981,
+      "frag_recall": 0.0,
+      "frag_detected": 0,
+      "overall_precision": 0.29195515990768217
+    },
+    {
+      "seed": 777,
+      "n_components": 2,
+      "p99_cutoff": 87233.5625,
+      "roc_auc": 0.8226124335489201,
+      "average_precision": 0.26239641889753706,
+      "fpr_normal": 0.11374850457341484,
+      "arp_recall": 0.7058780416300205,
+      "arp_detected": 9631,
+      "frag_recall": 0.0,
+      "frag_detected": 0,
+      "overall_precision": 0.2945822477187489
+    },
+    {
+      "seed": 9999,
+      "n_components": 2,
+      "p99_cutoff": 85567.0390625,
+      "roc_auc": 0.8219365650521704,
+      "average_precision": 0.26197618447555593,
+      "fpr_normal": 0.11417428902474637,
+      "arp_recall": 0.707856933450601,
+      "arp_detected": 9658,
+      "frag_recall": 0.0,
+      "frag_detected": 0,
+      "overall_precision": 0.29423410623405966
+    }
+  ],
+  "summary": {
+    "mean_arp_recall": 0.716432131339783,
+    "std_arp_recall": 0.01187181259058865,
+    "min_arp_recall": 0.7058780416300205,
+    "max_arp_recall": 0.7315303430079155,
+    "ci95_low": 0.7060260287920549,
+    "ci95_high": 0.7268382338875111
+  }
+}

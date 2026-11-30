@@ -1,0 +1,582 @@
+{
+  "title": "AWID2 49-Feature Independent Expected Reference Cases",
+  "version": "2.0.1",
+  "total_features": 49,
+  "reference_cases": [
+    {
+      "order": 1,
+      "name": "frame_len",
+      "source_column": "Col 7 (frame.len)",
+      "formula": "clip(to_numeric(col[7], default=0.0), 0, 65535)",
+      "unit": "bytes",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "128", "expected": 128.0, "note": "Standard Beacon frame"},
+        {"input": "?", "expected": 0.0, "note": "Missing token default"},
+        {"input": "100000", "expected": 65535.0, "note": "Upper bound clipping"},
+        {"input": "-500", "expected": 0.0, "note": "Lower bound clipping"}
+      ]
+    },
+    {
+      "order": 2,
+      "name": "time_delta",
+      "source_column": "Col 4 (frame.time_delta)",
+      "formula": "clip(to_numeric(col[4], default=0.0001), 0.0, 3600.0)",
+      "unit": "seconds",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "0.005", "expected": 0.005, "note": "Standard delta"},
+        {"input": "?", "expected": 0.0001, "note": "Missing token default"},
+        {"input": "10000.0", "expected": 3600.0, "note": "Upper bound clipping"},
+        {"input": "-10.0", "expected": 0.0, "note": "Negative delta lower bound"}
+      ]
+    },
+    {
+      "order": 3,
+      "name": "is_mgmt",
+      "source_column": "Col 65 (wlan.fc.type)",
+      "formula": "float(col[65] == 0)",
+      "unit": "binary",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "0", "expected": 1.0, "note": "Management frame"},
+        {"input": "1", "expected": 0.0, "note": "Control frame"},
+        {"input": "2", "expected": 0.0, "note": "Data frame"}
+      ]
+    },
+    {
+      "order": 4,
+      "name": "is_ctrl",
+      "source_column": "Col 65 (wlan.fc.type)",
+      "formula": "float(col[65] == 1)",
+      "unit": "binary",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "1", "expected": 1.0, "note": "Control frame (ACK/CTS)"},
+        {"input": "0", "expected": 0.0, "note": "Non-control frame"}
+      ]
+    },
+    {
+      "order": 5,
+      "name": "is_data",
+      "source_column": "Col 65 (wlan.fc.type)",
+      "formula": "float(col[65] == 2)",
+      "unit": "binary",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "2", "expected": 1.0, "note": "Data frame"},
+        {"input": "0", "expected": 0.0, "note": "Non-data frame"}
+      ]
+    },
+    {
+      "order": 6,
+      "name": "is_deauth",
+      "source_column": "Col 65, Col 66",
+      "formula": "float(col[65] == 0 and col[66] == 12)",
+      "unit": "binary",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": {"type": "0", "subtype": "12"}, "expected": 1.0, "note": "Deauthentication frame"},
+        {"input": {"type": "0", "subtype": "8"}, "expected": 0.0, "note": "Beacon"}
+      ]
+    },
+    {
+      "order": 7,
+      "name": "is_disas",
+      "source_column": "Col 65, Col 66",
+      "formula": "float(col[65] == 0 and col[66] == 10)",
+      "unit": "binary",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": {"type": "0", "subtype": "10"}, "expected": 1.0, "note": "Disassociation frame"},
+        {"input": {"type": "0", "subtype": "12"}, "expected": 0.0, "note": "Deauth"}
+      ]
+    },
+    {
+      "order": 8,
+      "name": "is_beacon",
+      "source_column": "Col 65, Col 66",
+      "formula": "float(col[65] == 0 and col[66] == 8)",
+      "unit": "binary",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": {"type": "0", "subtype": "8"}, "expected": 1.0, "note": "Beacon advertisement"},
+        {"input": {"type": "0", "subtype": "0"}, "expected": 0.0, "note": "Assoc req"}
+      ]
+    },
+    {
+      "order": 9,
+      "name": "is_assoc_req",
+      "source_column": "Col 65, Col 66",
+      "formula": "float(col[65] == 0 and col[66] == 0)",
+      "unit": "binary",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": {"type": "0", "subtype": "0"}, "expected": 1.0, "note": "Association Request"},
+        {"input": {"type": "0", "subtype": "8"}, "expected": 0.0, "note": "Beacon"}
+      ]
+    },
+    {
+      "order": 10,
+      "name": "is_auth",
+      "source_column": "Col 65, Col 66",
+      "formula": "float(col[65] == 0 and col[66] == 11)",
+      "unit": "binary",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": {"type": "0", "subtype": "11"}, "expected": 1.0, "note": "Authentication frame"},
+        {"input": {"type": "0", "subtype": "8"}, "expected": 0.0, "note": "Beacon"}
+      ]
+    },
+    {
+      "order": 11,
+      "name": "is_retry",
+      "source_column": "Col 69 (wlan.fc.retry)",
+      "formula": "clip(to_numeric(col[69], default=0), 0, 1)",
+      "unit": "binary",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "1", "expected": 1.0, "note": "Retransmitted frame"},
+        {"input": "0", "expected": 0.0, "note": "Original transmission"},
+        {"input": "5", "expected": 1.0, "note": "Clipped upper"}
+      ]
+    },
+    {
+      "order": 12,
+      "name": "is_protected",
+      "source_column": "Col 72 (wlan.fc.protected)",
+      "formula": "clip(to_numeric(col[72], default=0), 0, 1)",
+      "unit": "binary",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "1", "expected": 1.0, "note": "Encrypted payload"},
+        {"input": "0", "expected": 0.0, "note": "Cleartext frame"}
+      ]
+    },
+    {
+      "order": 13,
+      "name": "duration",
+      "source_column": "Col 74 (wlan.duration)",
+      "formula": "clip(to_numeric(col[74], default=0.0), 0, 32767)",
+      "unit": "microseconds",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "30", "expected": 30.0, "note": "NAV duration"},
+        {"input": "100000", "expected": 32767.0, "note": "Clipped to 15-bit max"}
+      ]
+    },
+    {
+      "order": 14,
+      "name": "signal_dbm",
+      "source_column": "Col 60 (radiotap.dbm_antsignal)",
+      "formula": "clip(to_numeric(col[60], default=-65.0), -120.0, 0.0)",
+      "unit": "dBm",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "-50", "expected": -50.0, "note": "Strong Wi-Fi signal"},
+        {"input": "?", "expected": -65.0, "note": "Median default"},
+        {"input": "50", "expected": 0.0, "note": "Upper bound clipping"}
+      ]
+    },
+    {
+      "order": 15,
+      "name": "datarate",
+      "source_column": "Col 46 (radiotap.datarate)",
+      "formula": "clip(to_numeric(col[46], default=24.0), 0.0, 1000.0)",
+      "unit": "Mbps",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "54.0", "expected": 54.0, "note": "802.11g max rate"},
+        {"input": "?", "expected": 24.0, "note": "Default modal rate"}
+      ]
+    },
+    {
+      "order": 16,
+      "name": "reason_code",
+      "source_column": "Col 109 (wlan.fixed.reason_code)",
+      "formula": "clip(parse_hex_or_int(col[109], default=0), 0, 65535)",
+      "unit": "integer code",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "7", "expected": 7.0, "note": "Class 3 nonassociated STA"},
+        {"input": "0x0002", "expected": 2.0, "note": "Previous auth invalid"}
+      ]
+    },
+    {
+      "order": 17,
+      "name": "has_disconnect_reason",
+      "source_column": "Col 109 (wlan.fixed.reason_code)",
+      "formula": "float(reason_code > 0)",
+      "unit": "binary",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "7", "expected": 1.0, "note": "Reason present"},
+        {"input": "?", "expected": 0.0, "note": "Reason absent"}
+      ]
+    },
+    {
+      "order": 18,
+      "name": "is_reason_code_7",
+      "source_column": "Col 109 (wlan.fixed.reason_code)",
+      "formula": "float(reason_code == 7)",
+      "unit": "binary",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "7", "expected": 1.0, "note": "Reason 7 indicator"},
+        {"input": "2", "expected": 0.0, "note": "Other reason"}
+      ]
+    },
+    {
+      "order": 19,
+      "name": "has_valid_seq",
+      "source_column": "Col 81 (wlan.seq)",
+      "formula": "float(col[81] is not null and valid)",
+      "unit": "binary",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "100", "expected": 1.0, "note": "Sequence present"},
+        {"input": "?", "expected": 0.0, "note": "Control frame without sequence"}
+      ]
+    },
+    {
+      "order": 20,
+      "name": "seq_delta",
+      "source_column": "Col 81 modulo 4096",
+      "formula": "((curr_seq - prev_seq + 2048) % 4096) - 2048",
+      "unit": "sequence step",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": {"prev": 10, "curr": 11}, "expected": 1.0, "note": "Normal forward step"},
+        {"input": {"prev": 4095, "curr": 0}, "expected": 1.0, "note": "Wraparound transition"},
+        {"input": {"prev": 15, "curr": 12}, "expected": -3.0, "note": "Late arrival"}
+      ]
+    },
+    {
+      "order": 21,
+      "name": "is_seq_discontinuity",
+      "source_column": "Derived sequence stream",
+      "formula": "float(seq_delta > 1 or is_late or (seq_delta == 0 and retry == 0))",
+      "unit": "binary",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": {"delta": 5, "retry": 0}, "expected": 1.0, "note": "Forward gap > 1"},
+        {"input": {"delta": 1, "retry": 0}, "expected": 0.0, "note": "Continuous"}
+      ]
+    },
+    {
+      "order": 22,
+      "name": "is_duplicate_seq",
+      "source_column": "Derived sequence stream",
+      "formula": "float(seq_delta == 0)",
+      "unit": "binary",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": {"delta": 0}, "expected": 1.0, "note": "Duplicate sequence"},
+        {"input": {"delta": 1}, "expected": 0.0, "note": "Unique sequence"}
+      ]
+    },
+    {
+      "order": 23,
+      "name": "is_anomalous_dup",
+      "source_column": "Derived sequence stream + Col 69",
+      "formula": "float(seq_delta == 0 and retry == 0)",
+      "unit": "binary",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": {"delta": 0, "retry": 0}, "expected": 1.0, "note": "Duplicate without retry flag (injection)"},
+        {"input": {"delta": 0, "retry": 1}, "expected": 0.0, "note": "Legitimate retransmission"}
+      ]
+    },
+    {
+      "order": 24,
+      "name": "is_out_of_order",
+      "source_column": "Derived sequence stream",
+      "formula": "float(seq_delta < 0 and not is_wrap)",
+      "unit": "binary",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": {"delta": -3}, "expected": 1.0, "note": "Late arrival"},
+        {"input": {"delta": 1}, "expected": 0.0, "note": "Forward progression"}
+      ]
+    },
+    {
+      "order": 25,
+      "name": "rolling_seq_gap_mean",
+      "source_column": "Rolling window W=50 on abs(seq_delta)",
+      "formula": "mean(abs(seq_delta) in last 50 frames)",
+      "unit": "steps",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": [0, 1, 4], "expected": 1.66667, "note": "Mean gap of first 3 packets"}
+      ]
+    },
+    {
+      "order": 26,
+      "name": "rolling_seq_discontinuity_rate",
+      "source_column": "Rolling window W=50 on is_seq_discontinuity",
+      "formula": "mean(is_seq_discontinuity in last 50 frames)",
+      "unit": "ratio",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": [0, 0, 1], "expected": 0.33333, "note": "1 discontinuity in 3 frames"}
+      ]
+    },
+    {
+      "order": 27,
+      "name": "rolling_anomalous_dup_rate",
+      "source_column": "Rolling window W=50 on is_anomalous_dup",
+      "formula": "mean(is_anomalous_dup in last 50 frames)",
+      "unit": "ratio",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": [0, 0, 0, 0, 1], "expected": 0.20, "note": "1 injection in 5 frames"}
+      ]
+    },
+    {
+      "order": 28,
+      "name": "win_s_mgmt_ratio",
+      "source_column": "Rolling window W=30 on is_mgmt",
+      "formula": "mean(is_mgmt in last 30 frames)",
+      "unit": "ratio",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "30 mgmt frames", "expected": 1.0, "note": "Short window pure management"}
+      ]
+    },
+    {
+      "order": 29,
+      "name": "win_s_deauth_rate",
+      "source_column": "Rolling window W=30 on is_deauth",
+      "formula": "mean(is_deauth in last 30 frames)",
+      "unit": "ratio",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "10 deauth in 30 frames", "expected": 0.33333, "note": "Deauth burst frequency"}
+      ]
+    },
+    {
+      "order": 30,
+      "name": "win_s_disas_rate",
+      "source_column": "Rolling window W=30 on is_disas",
+      "formula": "mean(is_disas in last 30 frames)",
+      "unit": "ratio",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "10 disas in 30 frames", "expected": 0.33333, "note": "Disassociation frequency"}
+      ]
+    },
+    {
+      "order": 31,
+      "name": "win_s_retry_ratio",
+      "source_column": "Rolling window W=30 on is_retry",
+      "formula": "mean(is_retry in last 30 frames)",
+      "unit": "ratio",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "15 retries in 30 frames", "expected": 0.50, "note": "High retransmission environment"}
+      ]
+    },
+    {
+      "order": 32,
+      "name": "win_m_mgmt_ratio",
+      "source_column": "Rolling window W=100 on is_mgmt",
+      "formula": "mean(is_mgmt in last 100 frames)",
+      "unit": "ratio",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "100 mgmt frames", "expected": 1.0, "note": "Medium window mgmt ratio"}
+      ]
+    },
+    {
+      "order": 33,
+      "name": "win_m_deauth_count",
+      "source_column": "Rolling window W=100 on is_deauth",
+      "formula": "sum(is_deauth in last 100 frames)",
+      "unit": "count",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "10 deauths in 100 frames", "expected": 10.0, "note": "Medium window deauth count"}
+      ]
+    },
+    {
+      "order": 34,
+      "name": "win_m_disas_count",
+      "source_column": "Rolling window W=100 on is_disas",
+      "formula": "sum(is_disas in last 100 frames)",
+      "unit": "count",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "10 disas in 100 frames", "expected": 10.0, "note": "Medium window disas count"}
+      ]
+    },
+    {
+      "order": 35,
+      "name": "win_m_beacon_rate",
+      "source_column": "Rolling window W=100 on is_beacon",
+      "formula": "mean(is_beacon in last 100 frames)",
+      "unit": "ratio",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "80 beacons in 100 frames", "expected": 0.80, "note": "Beacon proportion"}
+      ]
+    },
+    {
+      "order": 36,
+      "name": "win_m_len_mean",
+      "source_column": "Rolling window W=100 on frame_len",
+      "formula": "mean(frame_len in last 100 frames)",
+      "unit": "bytes",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "10*64 + 10*68 + 80*128", "expected": 115.60, "note": "Mean frame size"}
+      ]
+    },
+    {
+      "order": 37,
+      "name": "win_m_len_std",
+      "source_column": "Rolling window W=100 on frame_len",
+      "formula": "std(frame_len in last 100 frames)",
+      "unit": "bytes",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "10*64 + 10*68 + 80*128", "expected": 24.9411, "note": "Sample standard deviation of size"}
+      ]
+    },
+    {
+      "order": 38,
+      "name": "win_m_delta_mean",
+      "source_column": "Rolling window W=100 on time_delta",
+      "formula": "mean(time_delta in last 100 frames)",
+      "unit": "seconds",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "constant 0.05", "expected": 0.05, "note": "Mean inter-arrival time"}
+      ]
+    },
+    {
+      "order": 39,
+      "name": "win_m_delta_std",
+      "source_column": "Rolling window W=100 on time_delta",
+      "formula": "std(time_delta in last 100 frames)",
+      "unit": "seconds",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "constant 0.05", "expected": 0.00, "note": "Zero standard deviation for constant rate"}
+      ]
+    },
+    {
+      "order": 40,
+      "name": "win_l_mgmt_ratio",
+      "source_column": "Rolling window W=300 on is_mgmt",
+      "formula": "mean(is_mgmt in last 300 frames)",
+      "unit": "ratio",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "100 mgmt in 300 frames", "expected": 0.33333, "note": "Long window baseline ratio"}
+      ]
+    },
+    {
+      "order": 41,
+      "name": "win_l_retry_ratio",
+      "source_column": "Rolling window W=300 on is_retry",
+      "formula": "mean(is_retry in last 300 frames)",
+      "unit": "ratio",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "100 retries in 300 frames", "expected": 0.33333, "note": "Long window retry baseline"}
+      ]
+    },
+    {
+      "order": 42,
+      "name": "win_m_pkt_rate",
+      "source_column": "Rolling window W=100 on 1/time_delta",
+      "formula": "mean(1 / clip(time_delta, 1e-6, inf))",
+      "unit": "packets/sec",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "delta = 0.05", "expected": 20.0, "note": "Packet arrival rate"}
+      ]
+    },
+    {
+      "order": 43,
+      "name": "time_1s_mgmt_cnt",
+      "source_column": "Time window [t - 1.0s, t]",
+      "formula": "count(is_mgmt in [t - 1.0s, t])",
+      "unit": "count",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "11 frames at dt=0.05 in 0.5s", "expected": 11.0, "note": "1-second sliding management count"}
+      ]
+    },
+    {
+      "order": 44,
+      "name": "time_1s_deauth_cnt",
+      "source_column": "Time window [t - 1.0s, t]",
+      "formula": "count(is_deauth in [t - 1.0s, t])",
+      "unit": "count",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "10 deauths within 0.5s", "expected": 10.0, "note": "Active deauth attack count"},
+        {"input": "2.0s after attack ended", "expected": 0.0, "note": "Expired time window"}
+      ]
+    },
+    {
+      "order": 45,
+      "name": "time_1s_disas_cnt",
+      "source_column": "Time window [t - 1.0s, t]",
+      "formula": "count(is_disas in [t - 1.0s, t])",
+      "unit": "count",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "10 disas within 0.5s", "expected": 10.0, "note": "Active disassociation attack count"},
+        {"input": "2.0s after attack ended", "expected": 0.0, "note": "Expired window"}
+      ]
+    },
+    {
+      "order": 46,
+      "name": "time_5s_mgmt_cnt",
+      "source_column": "Time window [t - 5.0s, t]",
+      "formula": "count(is_mgmt in [t - 5.0s, t])",
+      "unit": "count",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "100 mgmt frames in 5s", "expected": 100.0, "note": "5-second sliding window count"}
+      ]
+    },
+    {
+      "order": 47,
+      "name": "time_5s_deauth_cnt",
+      "source_column": "Time window [t - 5.0s, t]",
+      "formula": "count(is_deauth in [t - 5.0s, t])",
+      "unit": "count",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "10 deauths in 5s", "expected": 10.0, "note": "5-second deauth burst count"},
+        {"input": "7s after deauths", "expected": 0.0, "note": "Expired 5s window"}
+      ]
+    },
+    {
+      "order": 48,
+      "name": "time_5s_mgmt_ratio",
+      "source_column": "Time window [t - 5.0s, t]",
+      "formula": "count(is_mgmt) / count(all frames in [t - 5.0s, t])",
+      "unit": "ratio",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "100 mgmt / 100 total", "expected": 1.0, "note": "Pure management 5-second interval"}
+      ]
+    },
+    {
+      "order": 49,
+      "name": "time_10s_deauth_cnt",
+      "source_column": "Time window [t - 10.0s, t]",
+      "formula": "count(is_deauth in [t - 10.0s, t])",
+      "unit": "count",
+      "dtype": "float32",
+      "test_cases": [
+        {"input": "10 deauths at t=7.5s (within 10s)", "expected": 10.0, "note": "Persistent 10s memory"},
+        {"input": "12.5s after deauths", "expected": 0.0, "note": "Expired 10s window"}
+      ]
+    }
+  ]
+}

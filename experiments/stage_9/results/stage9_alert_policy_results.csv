@@ -1,0 +1,10 @@
+policy_name,episode_recall,detected_episodes,total_episodes,median_delay_sec,median_delay_pkts,normal_packet_fpr,normal_false_alert_events,false_events_per_hour
+Tier1_Only (p99.9),80.0,16,20,0.005,4.5,1.13,3547,10638.4
+Tier2_Only_K1 (PCA p98),95.0,19,20,0.2152,80.0,13.87,1186,3557.1
+Tier2_Only_K3 (PCA p98 sustained 3),95.0,19,20,0.2578,82.0,13.52,956,2867.3
+Tier2_Only_K5 (PCA p98 sustained 5),95.0,19,20,0.2644,84.0,13.23,837,2510.4
+Tier2_Only_K10 (PCA p98 sustained 10),95.0,19,20,0.4354,118.0,12.67,663,1988.5
+Combined_Tiered_K1,100.0,20,20,0.0209,6.0,14.63,3766,11295.3
+Combined_Tiered_K3,100.0,20,20,0.0214,6.0,14.29,3561,10680.4
+Combined_Tiered_K5,100.0,20,20,0.0228,6.0,14.01,3464,10389.5
+Combined_Tiered_K10,100.0,20,20,0.0228,6.0,13.46,3341,10020.6

@@ -1,0 +1,7 @@
+task_name,repetitions,mean_us,std_us,median_us,p95_us,p99_us,equivalent_pkts_per_sec
+1. Feature Extraction (Dict to Array),5000,4.85,3.87,4.6,5.0,6.5,217391.3
+2. Preprocessing (RobustScaler),5000,58.05,11.29,56.3,63.31,105.0,17762.0
+3. Model 1 Only (Isolation Forest),5000,3936.54,498.43,3901.7,4308.65,4870.5,256.3
+4. Model 2 Only (Invariant PCA),5000,113.55,25.07,109.4,133.81,235.91,9140.8
+5. Arbitration (Quantile + Max),5000,7.34,2.12,7.1,7.8,9.1,140845.1
+6. Full End-to-End Serial Pipeline,5000,4240.18,411.42,4191.55,4705.5,5472.6,238.6

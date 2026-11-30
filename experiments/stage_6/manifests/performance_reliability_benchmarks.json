@@ -1,0 +1,63 @@
+{
+  "batch_1": {
+    "batch_size": 1,
+    "iterations": 100,
+    "p50_latency_ms": 7.237550002173521,
+    "p95_latency_ms": 8.157114990171976,
+    "p99_latency_ms": 8.925555002642804,
+    "mean_batch_latency_ms": 7.391688001807779,
+    "per_record_latency_us": 7391.688001807779,
+    "throughput_rec_per_sec": 135.28709541791142,
+    "if_mean_ms": 7.203676000062842,
+    "pca_mean_ms": 0.18697500112466514,
+    "delta_rss_mb": 0.1484375
+  },
+  "batch_100": {
+    "batch_size": 100,
+    "iterations": 100,
+    "p50_latency_ms": 8.39420002012048,
+    "p95_latency_ms": 9.182914985285606,
+    "p99_latency_ms": 10.61808699334506,
+    "mean_batch_latency_ms": 8.559306001407094,
+    "per_record_latency_us": 85.59306001407094,
+    "throughput_rec_per_sec": 11683.19020064952,
+    "if_mean_ms": 8.348704001982696,
+    "pca_mean_ms": 0.20953400118742138,
+    "delta_rss_mb": 0.00390625
+  },
+  "batch_1000": {
+    "batch_size": 1000,
+    "iterations": 20,
+    "p50_latency_ms": 17.159650000394322,
+    "p95_latency_ms": 18.44702499511186,
+    "p99_latency_ms": 18.53404499415774,
+    "mean_batch_latency_ms": 17.34590999840293,
+    "per_record_latency_us": 17.34590999840293,
+    "throughput_rec_per_sec": 57650.47784129353,
+    "if_mean_ms": 16.777354999794625,
+    "pca_mean_ms": 0.5671049962984398,
+    "delta_rss_mb": 0.69921875
+  },
+  "batch_5000": {
+    "batch_size": 5000,
+    "iterations": 10,
+    "p50_latency_ms": 56.2684500036994,
+    "p95_latency_ms": 58.25834498973563,
+    "p99_latency_ms": 58.465668975841254,
+    "mean_batch_latency_ms": 56.49587000370957,
+    "per_record_latency_us": 11.299174000741914,
+    "throughput_rec_per_sec": 88502.04447991854,
+    "if_mean_ms": 53.82603000616655,
+    "pca_mean_ms": 2.667449999717064,
+    "delta_rss_mb": -2.31640625
+  },
+  "sustained_load_test": {
+    "packets_processed": 10000,
+    "duration_seconds": 2.2048115730285645,
+    "throughput_pkts_per_sec": 4535.534973750088,
+    "memory_start_mb": 165.16796875,
+    "memory_peak_mb": 166.92578125,
+    "memory_end_mb": 166.92578125,
+    "memory_leak_detected": false
+  }
+}

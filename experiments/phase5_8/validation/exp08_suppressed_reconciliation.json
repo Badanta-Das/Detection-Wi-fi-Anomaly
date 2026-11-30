@@ -1,0 +1,222 @@
+{
+  "total_suppressed_tps": 1687,
+  "breakdown": {
+    "12.Evil_Twin": 835,
+    "5.Krack": 823,
+    "7.SSH": 19,
+    "9.Malware": 10
+  },
+  "discrepancy_explanation": {
+    "dominant_categories_sum": 1658,
+    "minor_categories_sum": 29,
+    "reconciled_total": 1687,
+    "status": "RESOLVED (29 frames exactly accounted for by SSH=19 and Malware=10)"
+  },
+  "provenance_samples": {
+    "12.Evil_Twin": {
+      "total_count": 835,
+      "samples": [
+        {
+          "frame_index": 560567,
+          "category": "12.Evil_Twin",
+          "frame_len": 154.0,
+          "is_data": 1.0,
+          "is_mgmt": 0.0,
+          "is_seq_discontinuity": 1.0,
+          "rolling_seq_gap_mean": 91.62
+        },
+        {
+          "frame_index": 560568,
+          "category": "12.Evil_Twin",
+          "frame_len": 154.0,
+          "is_data": 1.0,
+          "is_mgmt": 0.0,
+          "is_seq_discontinuity": 1.0,
+          "rolling_seq_gap_mean": 91.64
+        },
+        {
+          "frame_index": 560576,
+          "category": "12.Evil_Twin",
+          "frame_len": 154.0,
+          "is_data": 1.0,
+          "is_mgmt": 0.0,
+          "is_seq_discontinuity": 1.0,
+          "rolling_seq_gap_mean": 91.78
+        },
+        {
+          "frame_index": 560603,
+          "category": "12.Evil_Twin",
+          "frame_len": 1602.0,
+          "is_data": 1.0,
+          "is_mgmt": 0.0,
+          "is_seq_discontinuity": 1.0,
+          "rolling_seq_gap_mean": 35.86
+        },
+        {
+          "frame_index": 560619,
+          "category": "12.Evil_Twin",
+          "frame_len": 154.0,
+          "is_data": 1.0,
+          "is_mgmt": 0.0,
+          "is_seq_discontinuity": 1.0,
+          "rolling_seq_gap_mean": 5.2
+        }
+      ]
+    },
+    "5.Krack": {
+      "total_count": 823,
+      "samples": [
+        {
+          "frame_index": 202110,
+          "category": "5.Krack",
+          "frame_len": 259.0,
+          "is_data": 1.0,
+          "is_mgmt": 0.0,
+          "is_seq_discontinuity": 0.0,
+          "rolling_seq_gap_mean": 44.54
+        },
+        {
+          "frame_index": 202111,
+          "category": "5.Krack",
+          "frame_len": 208.0,
+          "is_data": 1.0,
+          "is_mgmt": 0.0,
+          "is_seq_discontinuity": 0.0,
+          "rolling_seq_gap_mean": 44.54
+        },
+        {
+          "frame_index": 202112,
+          "category": "5.Krack",
+          "frame_len": 198.0,
+          "is_data": 1.0,
+          "is_mgmt": 0.0,
+          "is_seq_discontinuity": 0.0,
+          "rolling_seq_gap_mean": 44.56
+        },
+        {
+          "frame_index": 202113,
+          "category": "5.Krack",
+          "frame_len": 179.0,
+          "is_data": 1.0,
+          "is_mgmt": 0.0,
+          "is_seq_discontinuity": 0.0,
+          "rolling_seq_gap_mean": 44.54
+        },
+        {
+          "frame_index": 202114,
+          "category": "5.Krack",
+          "frame_len": 170.0,
+          "is_data": 1.0,
+          "is_mgmt": 0.0,
+          "is_seq_discontinuity": 0.0,
+          "rolling_seq_gap_mean": 44.54
+        }
+      ]
+    },
+    "7.SSH": {
+      "total_count": 19,
+      "samples": [
+        {
+          "frame_index": 313208,
+          "category": "7.SSH",
+          "frame_len": 170.0,
+          "is_data": 1.0,
+          "is_mgmt": 0.0,
+          "is_seq_discontinuity": 1.0,
+          "rolling_seq_gap_mean": 167.54
+        },
+        {
+          "frame_index": 313747,
+          "category": "7.SSH",
+          "frame_len": 1226.0,
+          "is_data": 1.0,
+          "is_mgmt": 0.0,
+          "is_seq_discontinuity": 1.0,
+          "rolling_seq_gap_mean": 187.08
+        },
+        {
+          "frame_index": 316929,
+          "category": "7.SSH",
+          "frame_len": 170.0,
+          "is_data": 1.0,
+          "is_mgmt": 0.0,
+          "is_seq_discontinuity": 1.0,
+          "rolling_seq_gap_mean": 188.9
+        },
+        {
+          "frame_index": 317221,
+          "category": "7.SSH",
+          "frame_len": 1274.0,
+          "is_data": 1.0,
+          "is_mgmt": 0.0,
+          "is_seq_discontinuity": 1.0,
+          "rolling_seq_gap_mean": 145.18
+        },
+        {
+          "frame_index": 317574,
+          "category": "7.SSH",
+          "frame_len": 450.0,
+          "is_data": 1.0,
+          "is_mgmt": 0.0,
+          "is_seq_discontinuity": 1.0,
+          "rolling_seq_gap_mean": 16.74
+        }
+      ]
+    },
+    "9.Malware": {
+      "total_count": 10,
+      "samples": [
+        {
+          "frame_index": 449562,
+          "category": "9.Malware",
+          "frame_len": 1618.0,
+          "is_data": 1.0,
+          "is_mgmt": 0.0,
+          "is_seq_discontinuity": 1.0,
+          "rolling_seq_gap_mean": 34.56
+        },
+        {
+          "frame_index": 449578,
+          "category": "9.Malware",
+          "frame_len": 1618.0,
+          "is_data": 1.0,
+          "is_mgmt": 0.0,
+          "is_seq_discontinuity": 1.0,
+          "rolling_seq_gap_mean": 34.92
+        },
+        {
+          "frame_index": 449631,
+          "category": "9.Malware",
+          "frame_len": 1618.0,
+          "is_data": 1.0,
+          "is_mgmt": 0.0,
+          "is_seq_discontinuity": 1.0,
+          "rolling_seq_gap_mean": 1.26
+        },
+        {
+          "frame_index": 449648,
+          "category": "9.Malware",
+          "frame_len": 1618.0,
+          "is_data": 1.0,
+          "is_mgmt": 0.0,
+          "is_seq_discontinuity": 1.0,
+          "rolling_seq_gap_mean": 1.46
+        },
+        {
+          "frame_index": 449675,
+          "category": "9.Malware",
+          "frame_len": 1618.0,
+          "is_data": 1.0,
+          "is_mgmt": 0.0,
+          "is_seq_discontinuity": 1.0,
+          "rolling_seq_gap_mean": 1.42
+        }
+      ]
+    }
+  },
+  "carveout_verification": {
+    "recovered_tps": 497,
+    "new_false_positives": 3484,
+    "false_positive_penalty_ratio": 7.01
+  }
+}

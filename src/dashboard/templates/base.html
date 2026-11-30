@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Wi-Fi SOC Anomaly Detection System{% endblock %}</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- CSS Modules -->
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="/static/css/components.css">
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+<body>
+    {% block body %}{% endblock %}
+
+    <!-- Core Charting Engine (Self-contained offline + CDN fallback) -->
+    <script src="/static/js/chart.min.js"></script>
+    <script src="/static/js/charts.js"></script>
+
+    <!-- Application Core Modules -->
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/components.js"></script>
+    <script src="/static/js/navigation.js"></script>
+
+    <!-- Page Modules -->
+    <script src="/static/js/pages/overview.js"></script>
+    <script src="/static/js/pages/alert_management.js"></script>
+    <script src="/static/js/pages/live_monitoring.js"></script>
+    <script src="/static/js/pages/pcap_analysis.js"></script>
+    <script src="/static/js/pages/dataset_laboratory.js"></script>
+    <script src="/static/js/pages/model_evaluation.js"></script>
+    <script src="/static/js/pages/anomaly_investigation.js"></script>
+    <script src="/static/js/pages/traffic_analytics.js"></script>
+    <script src="/static/js/pages/reports.js"></script>
+    <script src="/static/js/pages/system_health.js"></script>
+    <script src="/static/js/pages/settings.js"></script>
+
+    <!-- Application Entrypoint -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

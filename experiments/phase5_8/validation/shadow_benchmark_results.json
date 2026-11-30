@@ -1,0 +1,92 @@
+{
+  "timestamp": "2026-11-16 02:12:38",
+  "standalone_scaling": {
+    "1": {
+      "batch_size": 1,
+      "total_time_ms": 6.041,
+      "latency_per_sample_us": 6041.21,
+      "throughput_pps": 165.5
+    },
+    "16": {
+      "batch_size": 16,
+      "total_time_ms": 6.324,
+      "latency_per_sample_us": 395.28,
+      "throughput_pps": 2529.8
+    },
+    "64": {
+      "batch_size": 64,
+      "total_time_ms": 6.343,
+      "latency_per_sample_us": 99.11,
+      "throughput_pps": 10089.8
+    },
+    "256": {
+      "batch_size": 256,
+      "total_time_ms": 7.359,
+      "latency_per_sample_us": 28.74,
+      "throughput_pps": 34788.8
+    },
+    "1000": {
+      "batch_size": 1000,
+      "total_time_ms": 9.736,
+      "latency_per_sample_us": 9.74,
+      "throughput_pps": 102711.4
+    },
+    "5000": {
+      "batch_size": 5000,
+      "total_time_ms": 24.671,
+      "latency_per_sample_us": 4.93,
+      "throughput_pps": 202663.2
+    },
+    "10000": {
+      "batch_size": 10000,
+      "total_time_ms": 42.585,
+      "latency_per_sample_us": 4.26,
+      "throughput_pps": 234821.8
+    }
+  },
+  "application_pipeline": {
+    "packets_processed": 1000,
+    "production_only_pps": 104.6,
+    "production_only_latency_us": 9559.22,
+    "shadow_mode_pps": 64.0,
+    "shadow_mode_latency_us": 15626.95,
+    "shadow_added_overhead_us": 6067.73,
+    "shadow_overhead_pct": 63.48
+  },
+  "database_performance": {
+    "batch_size": 1000,
+    "insert_time_ms": 10.75,
+    "records_per_second": 93007.7,
+    "summary_query_latency_ms": 5.32,
+    "divergent_query_latency_ms": 2.27
+  },
+  "event_processor_concurrency": {
+    "sync_throughput_pps": 62.8,
+    "latency_p50_us": 0,
+    "latency_p95_us": 0,
+    "latency_p99_us": 0,
+    "queue_overflow_drops": 0
+  },
+  "empirical_divergence_awid3": {
+    "total_frames": 50000,
+    "agreement_rate_pct": 96.15,
+    "divergent_frames": 1924,
+    "divergent_pct": 3.85,
+    "production_only_alerts": 1582,
+    "exp04_only_alerts": 342,
+    "normal_false_positives": {
+      "production": 5314,
+      "exp04": 4285,
+      "reduction": 1029
+    },
+    "attack_true_positives": {
+      "production": 8846,
+      "exp04": 8635
+    }
+  },
+  "memory_profile_mb": {
+    "initial_rss": 144.35,
+    "final_rss": 217.74,
+    "rss_growth": 73.39
+  }
+}
