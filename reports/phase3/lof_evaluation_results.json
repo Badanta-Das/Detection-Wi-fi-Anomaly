@@ -1,0 +1,112 @@
+{
+  "model_name": "Local Outlier Factor (Baseline)",
+  "threshold": 6.296776074717993,
+  "total_packets_evaluated": 650000,
+  "total_unlabelled_excluded": 0,
+  "normal_packets": 480025,
+  "attack_packets": 169975,
+  "confusion_matrix": {
+    "true_positive": 37360,
+    "false_positive": 192803,
+    "true_negative": 287222,
+    "false_negative": 132615
+  },
+  "metrics": {
+    "precision": 0.1623,
+    "recall": 0.2198,
+    "f1_score": 0.1867,
+    "false_positive_rate": 0.4017,
+    "specificity": 0.5983,
+    "roc_auc": 0.4661,
+    "pr_auc": 0.2255
+  },
+  "score_statistics": {
+    "mean_normal_score": 187.0183,
+    "mean_attack_score": 68.0343
+  },
+  "per_attack_metrics": {
+    "(Re)Assoc": {
+      "total_packets": 759,
+      "detected_packets": 275,
+      "recall": 0.3623,
+      "mean_anomaly_score": 4.9053
+    },
+    "Botnet": {
+      "total_packets": 15883,
+      "detected_packets": 465,
+      "recall": 0.0293,
+      "mean_anomaly_score": 0.9164
+    },
+    "Deauth": {
+      "total_packets": 8940,
+      "detected_packets": 8771,
+      "recall": 0.9811,
+      "mean_anomaly_score": 573.168
+    },
+    "Disas": {
+      "total_packets": 10846,
+      "detected_packets": 10713,
+      "recall": 0.9877,
+      "mean_anomaly_score": 278.094
+    },
+    "Evil_Twin": {
+      "total_packets": 22201,
+      "detected_packets": 0,
+      "recall": 0.0,
+      "mean_anomaly_score": 0.7762
+    },
+    "Kr00k": {
+      "total_packets": 11425,
+      "detected_packets": 11297,
+      "recall": 0.9888,
+      "mean_anomaly_score": 271.5626
+    },
+    "Krack": {
+      "total_packets": 16342,
+      "detected_packets": 6,
+      "recall": 0.0004,
+      "mean_anomaly_score": -0.0026
+    },
+    "Malware": {
+      "total_packets": 19933,
+      "detected_packets": 1,
+      "recall": 0.0001,
+      "mean_anomaly_score": -0.3708
+    },
+    "RogueAP": {
+      "total_packets": 166,
+      "detected_packets": 163,
+      "recall": 0.9819,
+      "mean_anomaly_score": 601.0025
+    },
+    "SQL_Injection": {
+      "total_packets": 395,
+      "detected_packets": 0,
+      "recall": 0.0,
+      "mean_anomaly_score": -0.8051
+    },
+    "SSDP": {
+      "total_packets": 45855,
+      "detected_packets": 4502,
+      "recall": 0.0982,
+      "mean_anomaly_score": 3.7401
+    },
+    "SSH": {
+      "total_packets": 880,
+      "detected_packets": 2,
+      "recall": 0.0023,
+      "mean_anomaly_score": -0.0132
+    },
+    "Website_spoofing": {
+      "total_packets": 16350,
+      "detected_packets": 1165,
+      "recall": 0.0713,
+      "mean_anomaly_score": 1.3568
+    }
+  },
+  "execution_timings": {
+    "train_seconds": 0.32,
+    "inference_seconds": 9.85,
+    "inference_pkts_per_sec": 66008.7
+  }
+}

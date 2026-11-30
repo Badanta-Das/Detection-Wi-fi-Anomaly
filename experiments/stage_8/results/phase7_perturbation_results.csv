@@ -1,0 +1,18 @@
+scenario,parameter,roc_auc,normal_fpr,arp_recall,deauth_recall,delta_auc,delta_fpr,delta_arp,status
+Baseline (No Perturbation),None,0.8166,0.1482,0.6946,1.0,0.0,0.0,0.0,Operational
+Packet Loss,1%,0.8166,0.1482,0.6949,1.0,0.0,0.0,0.0003,Operational
+Packet Loss,5%,0.8149,0.1486,0.6936,1.0,-0.0017,0.0004,-0.001,Operational
+Packet Loss,10%,0.8102,0.1516,0.6884,1.0,-0.0064,0.0034,-0.0062,Operational
+Packet Loss,20%,0.7898,0.1691,0.6843,1.0,-0.0268,0.0209,-0.0103,Operational
+Packet Reordering,1%,0.8166,0.1485,0.6946,1.0,0.0,0.0003,0.0,Operational
+Packet Reordering,5%,0.8166,0.1502,0.6946,1.0,0.0,0.002,0.0,Operational
+Packet Reordering,10%,0.8166,0.1519,0.6946,1.0,0.0,0.0037,0.0,Operational
+Duplicate Packets (Benign Retry),1%,0.8166,0.1495,0.6946,1.0,0.0,0.0013,0.0,Operational
+Duplicate Packets (Benign Retry),5%,0.8166,0.1557,0.6949,1.0,0.0,0.0075,0.0003,Operational
+Duplicate Packets (Benign Retry),10%,0.8166,0.1643,0.6955,1.0,0.0,0.0161,0.0009,Operational
+Timestamp Jitter,1 ms,0.8166,0.1481,0.6946,1.0,0.0,-0.0001,0.0,Operational
+Timestamp Jitter,5 ms,0.8166,0.1474,0.6946,1.0,0.0,-0.0008,0.0,Operational
+Timestamp Jitter,10 ms,0.8166,0.1474,0.6946,0.999,0.0,-0.0008,0.0,Operational
+Timestamp Jitter,50 ms,0.8166,0.1651,0.6949,1.0,0.0,0.0169,0.0003,Operational
+Missing Feature Values (Zero-Filled),1%,0.8117,0.156,0.6978,0.992,-0.0049,0.0078,0.0032,Operational
+Missing Feature Values (Zero-Filled),5%,0.7941,0.185,0.7103,0.953,-0.0225,0.0368,0.0157,Operational

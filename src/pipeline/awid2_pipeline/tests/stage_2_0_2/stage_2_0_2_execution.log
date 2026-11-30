@@ -1,0 +1,138 @@
+================================================================================
+AWID2 STAGE 2.0.2 MASTER AUDIT EXECUTION LOG
+Timestamp: 2026-11-22 21:13:37
+Interpreter: d:\Study\Unsupervised Learning\Datasets for projects\AWID3 dataset\.venv\Scripts\python.exe
+================================================================================
+
+--------------------------------------------------------------------------------
+STARTING: Stage 2.0.2 Independent 49-Feature Audit
+Target: D:\Study\Unsupervised Learning\Datasets for projects\New dataset\pipeline\tests\stage_2_0_2\audit_49_features.py
+--------------------------------------------------------------------------------
+Exit Code: 0 (Elapsed: 2.20s)
+STDOUT:
+=== INDEPENDENT 49-FEATURE AUDIT: 49/49 PASSED ===
+Audit matrix written to scratch: C:\Users\ASUS\.gemini\antigravity\brain\c3a3f3fe-7761-443a-80b2-2b29165a6ca4\scratch\stage_2_0_2_feature_audit_matrix_49.csv
+RESULT: PASS [Stage 2.0.2 Independent 49-Feature Audit]
+
+--------------------------------------------------------------------------------
+STARTING: Stage 2.0.2 13 Quality Gates Corruption Audit
+Target: D:\Study\Unsupervised Learning\Datasets for projects\New dataset\pipeline\tests\stage_2_0_2\audit_gate_corruption.py
+--------------------------------------------------------------------------------
+Exit Code: 0 (Elapsed: 3.87s)
+STDOUT:
+=== GATE CORRUPTION AUDIT: 24/24 PASSED ===
+All gates fail-closed: True
+Results written to scratch: C:\Users\ASUS\.gemini\antigravity\brain\c3a3f3fe-7761-443a-80b2-2b29165a6ca4\scratch\gate_corruption_test_results.json
+RESULT: PASS [Stage 2.0.2 13 Quality Gates Corruption Audit]
+
+--------------------------------------------------------------------------------
+STARTING: Stage 2.0.2 Temporal & Sequence Logic Audit
+Target: D:\Study\Unsupervised Learning\Datasets for projects\New dataset\pipeline\tests\stage_2_0_2\audit_temporal_sequence.py
+--------------------------------------------------------------------------------
+Exit Code: 0 (Elapsed: 3.42s)
+STDOUT:
+=== TEMPORAL SEQUENCE AUDIT: 10/10 PASSED ===
+All temporal tests passed: True
+Results written to scratch: C:\Users\ASUS\.gemini\antigravity\brain\c3a3f3fe-7761-443a-80b2-2b29165a6ca4\scratch\temporal_sequence_test_results.json
+RESULT: PASS [Stage 2.0.2 Temporal & Sequence Logic Audit]
+
+--------------------------------------------------------------------------------
+STARTING: Stage 2.0.2 Source Compatibility & Path Resolution Audit
+Target: D:\Study\Unsupervised Learning\Datasets for projects\New dataset\pipeline\tests\stage_2_0_2\audit_source_compatibility.py
+--------------------------------------------------------------------------------
+Exit Code: 0 (Elapsed: 0.22s)
+STDOUT:
+=== SOURCE COMPATIBILITY AUDIT: PASS ===
+Total files checked: 220
+All 220 files exist: True
+Report written to scratch: C:\Users\ASUS\.gemini\antigravity\brain\c3a3f3fe-7761-443a-80b2-2b29165a6ca4\scratch\source_compatibility_report.json
+RESULT: PASS [Stage 2.0.2 Source Compatibility & Path Resolution Audit]
+
+--------------------------------------------------------------------------------
+STARTING: Stage 2.0.2 Memory Boundedness & Performance Telemetry
+Target: D:\Study\Unsupervised Learning\Datasets for projects\New dataset\pipeline\tests\stage_2_0_2\audit_memory_performance.py
+--------------------------------------------------------------------------------
+Exit Code: 0 (Elapsed: 8.36s)
+STDOUT:
+=== MEMORY PERFORMANCE AUDIT: PASS ===
+Baseline RSS: 131.14 MB
+Peak RSS: 143.25 MB (Budget: 2500.0 MB)
+Post-warmup Growth: 4.44 MB
+Measurements written to scratch: C:\Users\ASUS\.gemini\antigravity\brain\c3a3f3fe-7761-443a-80b2-2b29165a6ca4\scratch\memory_performance_measurements.json
+RESULT: PASS [Stage 2.0.2 Memory Boundedness & Performance Telemetry]
+
+--------------------------------------------------------------------------------
+STARTING: Stage 2.0.2 Reliability, Isolation & Checkpoint Audit
+Target: D:\Study\Unsupervised Learning\Datasets for projects\New dataset\pipeline\tests\stage_2_0_2\audit_reliability_checkpoint.py
+--------------------------------------------------------------------------------
+Exit Code: 0 (Elapsed: 2.35s)
+STDOUT:
+=== RELIABILITY CHECKPOINT AUDIT: 3/3 PASSED ===
+All reliability tests passed: True
+Results written to scratch: C:\Users\ASUS\.gemini\antigravity\brain\c3a3f3fe-7761-443a-80b2-2b29165a6ca4\scratch\reliability_checkpoint_results.json
+RESULT: PASS [Stage 2.0.2 Reliability, Isolation & Checkpoint Audit]
+
+--------------------------------------------------------------------------------
+STARTING: Baseline 49-Feature Engine Tests
+Target: D:\Study\Unsupervised Learning\Datasets for projects\New dataset\pipeline\tests\test_49_features.py
+--------------------------------------------------------------------------------
+Exit Code: 0 (Elapsed: 2.85s)
+STDOUT:
+=== 49-FEATURE TEST RESULTS: 49/49 PASSED (100.0%) ===
+Saved feature validation matrix to C:\Users\ASUS\.gemini\antigravity\brain\c3a3f3fe-7761-443a-80b2-2b29165a6ca4\scratch\feature_validation_matrix_49.csv
+RESULT: PASS [Baseline 49-Feature Engine Tests]
+
+--------------------------------------------------------------------------------
+STARTING: Baseline Validation Gates Tests
+Target: D:\Study\Unsupervised Learning\Datasets for projects\New dataset\pipeline\tests\test_validation_gates.py
+--------------------------------------------------------------------------------
+Exit Code: 0 (Elapsed: 0.86s)
+STDOUT:
+=== QUALITY GATE VALIDATOR TESTS: 13/13 PASSED ===
+  [PASS] GATE-01: Row Count Preservation
+  [PASS] GATE-02: Per-File Reconciliation
+  [PASS] GATE-03: Feature Schema Conformance
+  [PASS] GATE-04: Float32 Dtypes Lock
+  [PASS] GATE-05: Null & NaN Separation
+  [PASS] GATE-06: Infinity Detection
+  [PASS] GATE-07: Physical Feature Bounds
+  [PASS] GATE-08: Label Decoupling
+  [PASS] GATE-09: Unique & Continuous Row IDs
+  [PASS] GATE-10: Cross-File Correspondence
+  [PASS] GATE-11: Source Provenance Preservation
+  [PASS] GATE-12: Timestamp Session Validation
+  [PASS] GATE-13: Sentinel Truncation Rule
+RESULT: PASS [Baseline Validation Gates Tests]
+
+--------------------------------------------------------------------------------
+STARTING: Baseline Temporal Logic Tests
+Target: D:\Study\Unsupervised Learning\Datasets for projects\New dataset\pipeline\tests\test_temporal_logic.py
+--------------------------------------------------------------------------------
+Exit Code: 0 (Elapsed: 3.84s)
+STDOUT:
+=== TEMPORAL & SEQUENCE LOGIC TESTS: 6/6 PASSED ===
+  [PASS] Sequence Wraparound (4095 -> 0)
+  [PASS] Duplicate Sequences (Legit vs Anomalous)
+  [PASS] Out-of-Order & Discontinuities
+  [PASS] Multiple Transmitters Stream Isolation
+  [PASS] Session State Clean Reset
+  [PASS] Chunk-Size Invariance (1k, 5k, 20k)
+RESULT: PASS [Baseline Temporal Logic Tests]
+
+--------------------------------------------------------------------------------
+STARTING: Baseline Parallel & Reliability Tests
+Target: D:\Study\Unsupervised Learning\Datasets for projects\New dataset\pipeline\tests\test_parallel_reliability.py
+--------------------------------------------------------------------------------
+Exit Code: 0 (Elapsed: 7.52s)
+STDOUT:
+=== PARALLELISM & RELIABILITY TESTS: 4/4 PASSED ===
+  [PASS] Serial vs Parallel Deterministic Equivalence
+  [PASS] Worker Isolation & No Inter-Worker Bleed
+  [PASS] Process-Tree Memory Measurement
+  [PASS] Checkpoint & Interruption Recovery
+RESULT: PASS [Baseline Parallel & Reliability Tests]
+
+================================================================================
+MASTER AUDIT COMPLETED in 35.49s
+OVERALL STAGE 2.0.2 VERDICT: ALL SUITES PASSED
+================================================================================

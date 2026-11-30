@@ -1,0 +1,300 @@
+{
+  "evaluation_name": "AWID2_REPLAY_EVALUATION_575K",
+  "dataset_partition": "awid2_filtered/reduced_test",
+  "total_evaluated_records": 575643,
+  "population": {
+    "normal_records": 530785,
+    "attack_records": 44858,
+    "unknown_records": 0,
+    "attack_ratio": 0.077927
+  },
+  "performance": {
+    "isolation_forest": {
+      "roc_auc": 0.689623,
+      "average_precision": 0.240251,
+      "threshold_p90": {
+        "tp": 7085,
+        "fp": 15140,
+        "tn": 515645,
+        "fn": 37773,
+        "precision": 0.318785,
+        "recall": 0.157943,
+        "f1_score": 0.211231,
+        "specificity": 0.971476,
+        "false_positive_rate": 0.028524,
+        "flagged_count": 22225,
+        "flagged_percent": 3.86
+      },
+      "threshold_p95": {
+        "tp": 6102,
+        "fp": 11351,
+        "tn": 519434,
+        "fn": 38756,
+        "precision": 0.349625,
+        "recall": 0.136029,
+        "f1_score": 0.195856,
+        "specificity": 0.978615,
+        "false_positive_rate": 0.021385,
+        "flagged_count": 17453,
+        "flagged_percent": 3.03
+      },
+      "threshold_p99": {
+        "tp": 5388,
+        "fp": 6642,
+        "tn": 524143,
+        "fn": 39470,
+        "precision": 0.44788,
+        "recall": 0.120112,
+        "f1_score": 0.189425,
+        "specificity": 0.987486,
+        "false_positive_rate": 0.012514,
+        "flagged_count": 12030,
+        "flagged_percent": 2.09
+      },
+      "throughput_rec_per_sec": 137912.6,
+      "scoring_duration_sec": 4.17
+    },
+    "pca_detector": {
+      "roc_auc": 0.604519,
+      "average_precision": 0.212414,
+      "threshold_p90": {
+        "tp": 7155,
+        "fp": 12059,
+        "tn": 518726,
+        "fn": 37703,
+        "precision": 0.372385,
+        "recall": 0.159503,
+        "f1_score": 0.223342,
+        "specificity": 0.977281,
+        "false_positive_rate": 0.022719,
+        "flagged_count": 19214,
+        "flagged_percent": 3.34
+      },
+      "threshold_p95": {
+        "tp": 4471,
+        "fp": 7095,
+        "tn": 523690,
+        "fn": 40387,
+        "precision": 0.386564,
+        "recall": 0.09967,
+        "f1_score": 0.158479,
+        "specificity": 0.986633,
+        "false_positive_rate": 0.013367,
+        "flagged_count": 11566,
+        "flagged_percent": 2.01
+      },
+      "threshold_p99": {
+        "tp": 609,
+        "fp": 3450,
+        "tn": 527335,
+        "fn": 44249,
+        "precision": 0.150037,
+        "recall": 0.013576,
+        "f1_score": 0.024899,
+        "specificity": 0.9935,
+        "false_positive_rate": 0.0065,
+        "flagged_count": 4059,
+        "flagged_percent": 0.71
+      },
+      "throughput_rec_per_sec": 881214.4,
+      "scoring_duration_sec": 0.65
+    }
+  },
+  "attack_categories": {
+    "flooding": {
+      "support": 8097,
+      "isolation_forest": {
+        "recall_p90": 0.687786,
+        "recall_p95": 0.671607,
+        "recall_p99": 0.643942,
+        "score_mean": 0.084953,
+        "score_median": 0.14435,
+        "score_std": 0.10986
+      },
+      "pca_detector": {
+        "recall_p90": 0.235643,
+        "recall_p95": 0.137582,
+        "recall_p99": 0.067309,
+        "score_mean": 3.540771,
+        "score_median": 0.757321,
+        "score_std": 14.474907
+      }
+    },
+    "impersonation": {
+      "support": 20079,
+      "isolation_forest": {
+        "recall_p90": 0.07087,
+        "recall_p95": 0.030529,
+        "recall_p99": 0.008367,
+        "score_mean": 0.050824,
+        "score_median": 0.051069,
+        "score_std": 0.02434
+      },
+      "pca_detector": {
+        "recall_p90": 0.254644,
+        "recall_p95": 0.161014,
+        "recall_p99": 0.002938,
+        "score_mean": 1.057411,
+        "score_median": 0.849709,
+        "score_std": 0.665083
+      }
+    },
+    "injection": {
+      "support": 16682,
+      "isolation_forest": {
+        "recall_p90": 0.005575,
+        "recall_p95": 0.003057,
+        "recall_p99": 0.00036,
+        "score_mean": -0.070905,
+        "score_median": -0.089759,
+        "score_std": 0.038594
+      },
+      "pca_detector": {
+        "recall_p90": 0.008033,
+        "recall_p95": 0.007433,
+        "recall_p99": 0.0003,
+        "score_mean": 0.095708,
+        "score_median": 0.03848,
+        "score_std": 0.26135
+      }
+    }
+  },
+  "micro_attack_subtypes": {
+    "amok": {
+      "support": 477,
+      "category": "flooding",
+      "iforest_recall_p95": 1.0,
+      "pca_recall_p95": 0.979036,
+      "iforest_score_mean": 0.194375,
+      "pca_score_mean": 38.000006
+    },
+    "arp": {
+      "support": 13644,
+      "category": "injection",
+      "iforest_recall_p95": 0.0,
+      "pca_recall_p95": 7.3e-05,
+      "iforest_score_mean": -0.085385,
+      "pca_score_mean": 0.063639
+    },
+    "beacon": {
+      "support": 599,
+      "category": "flooding",
+      "iforest_recall_p95": 0.352254,
+      "pca_recall_p95": 0.115192,
+      "iforest_score_mean": 0.064401,
+      "pca_score_mean": 0.865768
+    },
+    "cafe_latte": {
+      "support": 379,
+      "category": "impersonation",
+      "iforest_recall_p95": 0.14248,
+      "pca_recall_p95": 0.124011,
+      "iforest_score_mean": 0.069713,
+      "pca_score_mean": 0.651295
+    },
+    "chop_chop": {
+      "support": 2871,
+      "category": "injection",
+      "iforest_recall_p95": 0.0,
+      "pca_recall_p95": 0.000697,
+      "iforest_score_mean": -0.01091,
+      "pca_score_mean": 0.123876
+    },
+    "cts": {
+      "support": 1759,
+      "category": "flooding",
+      "iforest_recall_p95": 0.0,
+      "pca_recall_p95": 0.0,
+      "iforest_score_mean": -0.105136,
+      "pca_score_mean": 0.131204
+    },
+    "deauthentication": {
+      "support": 4445,
+      "category": "flooding",
+      "iforest_recall_p95": 0.9964,
+      "pca_recall_p95": 0.011924,
+      "iforest_score_mean": 0.153033,
+      "pca_score_mean": 0.895995
+    },
+    "disassociation": {
+      "support": 84,
+      "category": "flooding",
+      "iforest_recall_p95": 0.892857,
+      "pca_recall_p95": 0.988095,
+      "iforest_score_mean": 0.141979,
+      "pca_score_mean": 53.205218
+    },
+    "evil_twin": {
+      "support": 611,
+      "category": "impersonation",
+      "iforest_recall_p95": 0.196399,
+      "pca_recall_p95": 0.094926,
+      "iforest_score_mean": 0.068087,
+      "pca_score_mean": 0.761686
+    },
+    "fragmentation": {
+      "support": 167,
+      "category": "injection",
+      "iforest_recall_p95": 0.305389,
+      "pca_recall_p95": 0.724551,
+      "iforest_score_mean": 0.08071,
+      "pca_score_mean": 2.231509
+    },
+    "hirte": {
+      "support": 19089,
+      "category": "impersonation",
+      "iforest_recall_p95": 0.022998,
+      "pca_recall_p95": 0.163864,
+      "iforest_score_mean": 0.049897,
+      "pca_score_mean": 1.074939
+    },
+    "power_saving": {
+      "support": 165,
+      "category": "flooding",
+      "iforest_recall_p95": 0.787879,
+      "pca_recall_p95": 0.460606,
+      "iforest_score_mean": 0.132969,
+      "pca_score_mean": 1.482771
+    },
+    "probe_request": {
+      "support": 369,
+      "category": "flooding",
+      "iforest_recall_p95": 0.314363,
+      "pca_recall_p95": 0.99187,
+      "iforest_score_mean": 0.095171,
+      "pca_score_mean": 2.902651
+    },
+    "rts": {
+      "support": 199,
+      "category": "flooding",
+      "iforest_recall_p95": 0.0,
+      "pca_recall_p95": 0.0,
+      "iforest_score_mean": -0.038761,
+      "pca_score_mean": 0.133492
+    }
+  },
+  "normal_score_distribution": {
+    "isolation_forest": {
+      "min": -0.158979,
+      "p25": -0.088928,
+      "median": -0.053088,
+      "mean": -0.04512,
+      "p75": -0.011739,
+      "p95": 0.065145,
+      "max": 0.240997
+    },
+    "pca_detector": {
+      "min": 0.009044,
+      "p25": 0.096786,
+      "median": 0.19688,
+      "mean": 0.493489,
+      "p75": 0.333059,
+      "p95": 0.909445,
+      "max": 285.950607
+    }
+  },
+  "hardware_telemetry": {
+    "peak_rss_mb": 961.29,
+    "total_eval_duration_sec": 6.3
+  }
+}

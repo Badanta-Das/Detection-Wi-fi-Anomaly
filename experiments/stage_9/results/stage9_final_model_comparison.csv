@@ -1,0 +1,14 @@
+dimension,stage5_baseline_iforest,stage8_engine1_iforest,stage8_engine2_pca,stage8_dual_engine_candidate,operational_impact
+Architecture Type,Single-Engine (16 tabular features),Single-Engine (45 harmonized features),Single-Engine (23 invariant Cat A features),Dual-Engine Arbitrated (45 IF + 23 PCA),Dual specialists cover both volumetric & structural anomalies
+AWID2 Full Corpus ROC-AUC,0.6896,0.6428,0.8160,0.8443,+0.1547 absolute (+22.4% relative gain)
+AWID2 Average Precision (Full Corpus),0.2403,0.2545,0.2458,0.2919,+0.0516 absolute (+21.5% relative gain)
+Attack Recall @ p99 Threshold,11.31%,28.30%,53.92%,55.88%,+44.57% absolute (+394% relative gain over baseline)
+Attack Recall @ p98 Threshold,25.10%,38.18%,61.93%,67.40%,+42.30% absolute gain in true positive detection
+Normal False Positive Rate (FPR @ p99),0.85%,3.77%,11.43%,11.24%,Requires Tiered Alert Policy & Event Deduplication
+ARP Request Replay Recall,0.00%,0.00%,69.84%,69.84%,Eliminates critical detection blindspot
+Fragmentation Injection Recall,0.00%,46.71%,0.00%,46.71%,Detects subtle fragmentation injection (100% episode recall)
+Deauthentication Flood Recall,94.94%,100.00%,32.87%,100.00%,"Instantaneous detection (0.0000s delay, frame 0)"
+AWID3 Zero-Shot Generalization ROC-AUC,0.5120,0.5962,0.7168,0.7784,Invariant PCA provides robust cross-generation transfer
+AWID3 Zero-Shot Attack Recall (@ p98),4.12%,9.55%,72.04%,78.45%,Cross-network generalization validated without retraining
+Peak Batched Throughput,"180,000 pkts/s","162,268 pkts/s","450,000 pkts/s","535,323 pkts/s",Exceeds multi-gigabit line-rate under batching
+Serial Single-Packet Latency,"1,850 us","3,901 us",109.4 us,"4,191 us",Requires 100-packet micro-batching buffer in production

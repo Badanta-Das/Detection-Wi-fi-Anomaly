@@ -1,0 +1,88 @@
+{
+  "partition": "reduced_test",
+  "overall_verdict": "PASSED",
+  "gates_evaluated": 13,
+  "gates_passed": 13,
+  "gates_failed": 0,
+  "gate_details": {
+    "GATE-01_row_count_preservation": {
+      "passed": true,
+      "expected_rows": 50000,
+      "measured_rows": {
+        "features": 50000,
+        "labels_cls": 50000,
+        "labels_atk": 50000
+      }
+    },
+    "GATE-02_per_file_reconciliation": {
+      "passed": true,
+      "files_evaluated": 1,
+      "file_details": {
+        "1": {
+          "expected": 50000,
+          "cls": 50000,
+          "atk": 50000,
+          "match": true
+        }
+      }
+    },
+    "GATE-03_feature_schema": {
+      "passed": true,
+      "expected_total_cols": 52,
+      "actual_total_cols": 52,
+      "exact_order_match": true
+    },
+    "GATE-04_float32_dtypes": {
+      "passed": true,
+      "non_float32_columns": []
+    },
+    "GATE-05_null_and_nan_separation": {
+      "passed": true,
+      "floating_point_nans": 0,
+      "null_or_none_objects": 0
+    },
+    "GATE-06_infinity_detection": {
+      "passed": true,
+      "positive_infinity_count": 0,
+      "negative_infinity_count": 0
+    },
+    "GATE-07_physical_feature_bounds": {
+      "passed": true,
+      "violations": {}
+    },
+    "GATE-08_feature_label_separation": {
+      "passed": true,
+      "leaked_columns": []
+    },
+    "GATE-09_unique_continuous_row_ids": {
+      "passed": true,
+      "row_id_start": 0,
+      "row_id_end": 49999
+    },
+    "GATE-10_cross_file_row_correspondence": {
+      "passed": true
+    },
+    "GATE-11_source_provenance": {
+      "passed": true,
+      "provenance_fields_cls": [
+        "source_file",
+        "source_row_index"
+      ],
+      "provenance_fields_atk": [
+        "source_file",
+        "source_row_index"
+      ]
+    },
+    "GATE-12_timestamp_session_validation": {
+      "passed": true,
+      "timestamp_regressions_detected": 0
+    },
+    "GATE-13_sentinel_truncation_rule": {
+      "passed": true,
+      "details": {
+        "cls_sentinel_leak": 0,
+        "sentinel_count_in_intact_partition": 0
+      }
+    }
+  }
+}

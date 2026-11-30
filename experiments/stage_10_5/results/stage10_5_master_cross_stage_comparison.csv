@@ -1,0 +1,14 @@
+metric,stage5_baseline,stage8_candidate,stage9_reproduced,stage10_validated,stage10_5_forensic,authoritative_population,verdict
+In-Domain ROC-AUC (AWID2),0.6896,0.8443,0.8443,0.8443,0.8443 (VERIFIED EXACT),"AWID2 reduced_test (575,643 frames: 44,858 atk, 530,785 norm)",PASS
+Average Precision (PR-AUC),0.2403,0.2919,0.2919,0.2919,0.2919 (VERIFIED EXACT),"AWID2 reduced_test (44,858 attack frames)",PASS
+Packet Recall (@ p99),11.31%,55.88%,55.88%,55.88%,"55.88% (25,067 / 44,858)","AWID2 reduced_test (44,858 attack frames)",PASS
+Packet False Positive Rate (@ p99),0.85%,11.24%,11.24%,11.24%,"11.24% (59,669 / 530,785)","AWID2 reduced_test (530,785 normal frames)",PASS (Reconciled Tail Inflation)
+Packet Recall (@ p98),25.10%,67.40%,67.40%,67.40%,"67.40% (30,234 / 44,858)","AWID2 reduced_test (44,858 attack frames)",PASS
+Packet Precision (@ p99),52.88%,29.58%,29.58%,29.58%,"29.58% (25,067 / 84,736 alerts)","AWID2 reduced_test (84,736 alerts)",PASS
+Packet Recall (@ p99.9),< 5.0%,N/A,N/A,32.14% (Reported Claim),"11.15% (5,003 / 44,858 - Refuted 32.14%)","AWID2 reduced_test (44,858 attack frames)",CONDITIONAL PASS (Actual empirical count established)
+Packet Precision (@ p99.9),N/A,N/A,N/A,70.61% (Reported Claim),"45.40% (5,003 / 11,019 - Refuted 70.61%)","AWID2 reduced_test (11,019 alerts)",CONDITIONAL PASS (Actual empirical count established)
+Event-Level Detection Rate,45.0% (9/20),100.0% (20/20),100.0% (20/20),100.0% (20/20),"100.0% (20/20, 95% CI: [83.16%, 100.0%])",20 Physical Attack Bursts in reduced_test_1,PASS (Preliminary / Sample-Size Limited)
+Median Detection Delay,0.000 s (partial),< 0.050 s,0.0229 s,0.0229 s,0.0231 s (23.1 ms),20 Physical Attack Bursts in reduced_test_1,PASS
+False Incidents / Hour (<1 inc/hr claim),12.5 inc/hr,< 5 inc/hr,83.3 inc/hr (p99),< 1 inc/hr (Claimed),38.7 to 154.7 inc/hr (REFUTED < 1 inc/hr claim),Contiguous Benign Normal Slice,FAIL on < 1 inc/hr claim; CONDITIONAL PASS on operation
+AWID3 Zero-Shot Layer 2 MAC Recall,4.12%,78.45%,78.45%,78.93%,78.93% (ROC-AUC: 0.7971),"AWID3 802.11ac MAC Attacks (30,458 frames)",PASS
+AWID3 Zero-Shot Layer 7 App Recall,0.00%,N/A,N/A,18.42%,18.09% (ROC-AUC: 0.7012),"AWID3 Layer 7 True Injections (15,000 frames)",CONDITIONAL PASS (Domain Blindspot Documented)

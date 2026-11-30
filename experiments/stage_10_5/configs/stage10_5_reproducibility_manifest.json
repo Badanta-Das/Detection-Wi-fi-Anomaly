@@ -1,0 +1,18 @@
+{
+  "stage": "10.5",
+  "title": "Stage 10.5 Final Forensic Metric & Two-Tier Alert Policy Audit",
+  "date": "2026-11-25",
+  "audit_verdict": "CONDITIONAL PASS \u2014 APPROVED FOR STAGING PILOT UNDER REVISED PARAMETERS",
+  "answers_to_ten_audit_questions": {
+    "Q1_dual_engine_genuinely_better": "YES. +0.1547 ROC-AUC gain, +394% recall gain at p99, 100% episode recall vs 45% baseline.",
+    "Q2_confusion_matrices_mathematically_correct": "YES. Clean-room scoring confirmed all identities and counts (TP=25,067, FP=59,669).",
+    "Q3_thirteen_labels_change_cause": "100% REPORTING ERROR. Parquet and raw benchmark CSV match 100% (44,858 attacks). Typo in Stage 10 text script.",
+    "Q4_attack_specific_recall_differences": "Operating threshold differences (p98 vs p99) and clerical typo in disassociation (98.81% mistyped as 99.82%).",
+    "Q5_twenty_episodes_independent": "Intra-session physical injection bursts from single capture run. Preliminary (N=20, Lower 95% CI is 83.16%).",
+    "Q6_tier1_achieves_purpose": "PARTIALLY. Achieves 1.13% FPR, but misses 4 of 20 episodes (80% recall). Cannot be used alone.",
+    "Q7_tier2_fewer_than_one_incident_hour": "NO (REFUTED). Real unconstrained traffic produces 38.7 to 154.7 inc/hr under 5s lease.",
+    "Q8_two_tier_preserves_attack_detection": "YES, Policy 3 (Tier 1 OR Tier 2 with Per-Stream Confirmation) preserves 100% episode recall (20/20).",
+    "Q9_awid3_zero_shot_acceptable": "YES for Layer 2 MAC attacks (78.9% recall). Must not be marketed as a Layer 7 payload IDS.",
+    "Q10_sufficient_evidence_for_pilot": "YES, under CONDITIONAL PASS with mandatory micro-batching, capture segregation, and per-stream confirmation."
+  }
+}

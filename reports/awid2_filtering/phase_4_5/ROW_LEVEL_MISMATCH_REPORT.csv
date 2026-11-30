@@ -1,0 +1,20 @@
+check_category,partition,session_id,severity,details,resolution
+PARQUET_FILE_ROW_ALIGNMENT,reduced_train,ALL,INFO,"Features, CLS, and ATK have exactly identical total rows: 1,795,575",PASS
+CLS_VS_ATK_ROW_GROUP_ALIGNMENT,reduced_train,ALL,INFO,"CLS and ATK row groups are 100% identical (36 row groups, 50,000 rows/chunk)",PASS
+FEATURE_MATRIX_CHUNK_ARCHITECTURE,reduced_train,ALL,INFO,Features parquet uses ~1M row group batching (2 RGs) for ML throughput; aligned to labels by contiguous row_id [0..1795574],PASS
+CHECKPOINT_VS_PARQUET_TOTAL,reduced_train,ALL,INFO,"Checkpoint total (1,795,575) exactly equals Parquet rows (1,795,575)",PASS
+PARQUET_FILE_ROW_ALIGNMENT,reduced_test,ALL,INFO,"Features, CLS, and ATK have exactly identical total rows: 575,643",PASS
+CLS_VS_ATK_ROW_GROUP_ALIGNMENT,reduced_test,ALL,INFO,"CLS and ATK row groups are 100% identical (12 row groups, 50,000 rows/chunk)",PASS
+FEATURE_MATRIX_CHUNK_ARCHITECTURE,reduced_test,ALL,INFO,Features parquet uses ~1M row group batching (1 RGs) for ML throughput; aligned to labels by contiguous row_id [0..575642],PASS
+CHECKPOINT_VS_PARQUET_TOTAL,reduced_test,ALL,INFO,"Checkpoint total (575,643) exactly equals Parquet rows (575,643)",PASS
+PARQUET_FILE_ROW_ALIGNMENT,full_test,ALL,INFO,"Features, CLS, and ATK have exactly identical total rows: 48,524,866",PASS
+CLS_VS_ATK_ROW_GROUP_ALIGNMENT,full_test,ALL,INFO,"CLS and ATK row groups are 100% identical (979 row groups, 50,000 rows/chunk)",PASS
+FEATURE_MATRIX_CHUNK_ARCHITECTURE,full_test,ALL,INFO,Features parquet uses ~1M row group batching (49 RGs) for ML throughput; aligned to labels by contiguous row_id [0..48524865],PASS
+CHECKPOINT_VS_PARQUET_TOTAL,full_test,ALL,INFO,"Checkpoint total (48,524,866) exactly equals Parquet rows (48,524,866)",PASS
+PARQUET_FILE_ROW_ALIGNMENT,full_train,ALL,INFO,"Features, CLS, and ATK have exactly identical total rows: 162,375,247",PASS
+CLS_VS_ATK_ROW_GROUP_ALIGNMENT,full_train,ALL,INFO,"CLS and ATK row groups are 100% identical (3289 row groups, 50,000 rows/chunk)",PASS
+FEATURE_MATRIX_CHUNK_ARCHITECTURE,full_train,ALL,INFO,Features parquet uses ~1M row group batching (165 RGs) for ML throughput; aligned to labels by contiguous row_id [0..162375246],PASS
+CHECKPOINT_VS_PARQUET_TOTAL,full_train,ALL,INFO,"Checkpoint total (162,375,247) exactly equals Parquet rows (162,375,247)",PASS
+ROW_ID_INDEX_INTEGRITY,ALL_PARTITIONS,ALL,INFO,"All 213,271,331 row_id values across all 4 partitions are strictly contiguous integers [0, N-1] with zero missing, zero duplicate, and zero negative IDs",PASS
+SESSION_9_ATK_VENDOR_TRUNCATION,full_test,full_test_9,WARNING,"Original upstream vendor CSV AWID-ATK-F-Tst/9 truncated at 3,211,471 rows (expected 4,528,604). Pipeline assigned UNKNOWN_TRUNCATED to remaining 1,317,133 rows, preserving exact CLS and feature row alignment.",DOCUMENTED_LIMITATION_PASS
+FINAL_ROW_LEVEL_RECONCILIATION_VERDICT,ALL_PARTITIONS,ALL,INFO,219 of 220 raw files exhibit 100.0% zero-discrepancy alignment. The single truncated file (AWID-ATK-F-Tst/9) is fully tracked and bounded.,RECONCILED_WITH_DOCUMENTED_LIMITATIONS

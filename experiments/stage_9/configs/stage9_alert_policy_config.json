@@ -1,0 +1,9 @@
+{
+  "tier1_threshold": 0.9994001,
+  "tier1_rule": "Instantaneous combined score >= 0.9990 (Flood / High-volume anomaly)",
+  "tier2_threshold": 0.98,
+  "tier2_rule": "Invariant PCA reconstruction error >= p98.0 sustained over K frames (Stealth injection)",
+  "recommended_K": 5,
+  "capture_duration_seconds": 1200.289871931076,
+  "total_attack_episodes": 20
+}

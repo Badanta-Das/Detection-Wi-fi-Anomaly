@@ -1,0 +1,36 @@
+=====================================================================================
+AWID3 PREPROCESSING AND FEATURE VALIDATION REPORT (REFINED)
+=====================================================================================
+
+1. Sequence Wraparound Handling: PASSED
+   Deltas on [4094 -> 4095 -> 0 -> 1]: [np.float32(0.0), np.float32(1.0), np.float32(1.0), np.float32(1.0)] (Correct forward step +1 modulo 4096)
+
+2. Signed Circular Displacement (101 -> 95): PASSED
+   Delta: -6.0 (Correct negative displacement -6, no 4090 spike)
+
+3. Retransmissions vs Anomalous Duplicates: PASSED
+   Correctly isolated standard retries (retry=1) from anomalous duplicate alerts (retry=0).
+
+4. Missing Sequence Handling: PASSED
+   Frames without sequence control handled without corrupting stream state.
+
+5. Time-Based Management Windows (1s, 5s, 10s): PASSED
+   Exact O(1) vectorized time interval calculations validated across duplicate timestamps.
+
+6. Chunk-Boundary Continuity: PASSED
+   Max absolute difference between chunked and single-batch: {'win_s_mgmt_ratio': 0.0, 'win_m_len_mean': 0.0, 'win_m_deauth_count': 0.0, 'seq_delta': 0.0, 'time_1s_mgmt_cnt': 0.0, 'time_5s_mgmt_cnt': 0.0, 'time_5s_mgmt_ratio': 0.0}
+
+7. File-Boundary State Isolation: PASSED
+   Transmitter states and rolling buffers successfully cleared between capture files.
+
+8. Data Leakage Check: PASSED
+   Ground truth 'Label' column strictly isolated; ZERO leakage into feature matrix.
+
+9. Performance & Memory Benchmark:
+   - Records Processed: 25,000
+   - Processing Time:   0.987 seconds
+   - Throughput:        25,319 packets/second
+   - Peak RAM Overhead: 77.32 MB
+   - Total Features:    49
+   - Missing Values:    0 (Zero NaN Leakage)
+   - Infinite Values:   0

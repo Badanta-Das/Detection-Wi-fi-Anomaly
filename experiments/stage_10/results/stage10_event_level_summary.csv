@@ -1,0 +1,16 @@
+dataset,attack_category,total_episodes,detected_episodes,missed_episodes,episode_recall_pct,ci95_low_pct,ci95_high_pct,median_delay_sec,mean_delay_sec,p95_delay_sec,statistical_status
+AWID2,amok,1,1,0,100.0,2.5,100.0,0.0049,0.0049,0.0049,PRELIMINARY (Limited Episodes)
+AWID2,arp,1,1,0,100.0,2.5,100.0,0.0489,0.0489,0.0489,PRELIMINARY (Limited Episodes)
+AWID2,beacon,1,1,0,100.0,2.5,100.0,0.0,0.0,0.0,PRELIMINARY (Limited Episodes)
+AWID2,cafe_latte,1,1,0,100.0,2.5,100.0,0.0052,0.0052,0.0052,PRELIMINARY (Limited Episodes)
+AWID2,chop_chop,1,1,0,100.0,2.5,100.0,0.46,0.46,0.46,PRELIMINARY (Limited Episodes)
+AWID2,cts,1,1,0,100.0,2.5,100.0,0.0581,0.0581,0.0581,PRELIMINARY (Limited Episodes)
+AWID2,deauthentication,5,5,0,100.0,47.82,100.0,0.0,0.0,0.0,VALIDATED
+AWID2,disassociation,1,1,0,100.0,2.5,100.0,0.0405,0.0405,0.0405,PRELIMINARY (Limited Episodes)
+AWID2,evil_twin,1,1,0,100.0,2.5,100.0,0.2644,0.2644,0.2644,PRELIMINARY (Limited Episodes)
+AWID2,fragmentation,2,2,0,100.0,15.81,100.0,3.5094,3.5094,6.5378,PRELIMINARY (Limited Episodes)
+AWID2,hirte,1,1,0,100.0,2.5,100.0,0.0031,0.0031,0.0031,PRELIMINARY (Limited Episodes)
+AWID2,power_saving,1,1,0,100.0,2.5,100.0,0.004,0.004,0.004,PRELIMINARY (Limited Episodes)
+AWID2,probe_request,2,2,0,100.0,15.81,100.0,0.1656,0.1656,0.1682,PRELIMINARY (Limited Episodes)
+AWID2,rts,1,1,0,100.0,2.5,100.0,0.562,0.562,0.562,PRELIMINARY (Limited Episodes)
+AWID2,OVERALL ALL ATTACKS,20,20,0,100.0,83.16,100.0,0.0229,0.4401,0.8776,VALIDATED (20 Episodes)

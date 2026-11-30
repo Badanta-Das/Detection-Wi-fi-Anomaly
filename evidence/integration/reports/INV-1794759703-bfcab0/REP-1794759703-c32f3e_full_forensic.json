@@ -1,0 +1,417 @@
+{
+  "report_metadata": {
+    "report_id": "REP-1794759703-c32f3e",
+    "title": "Incident Briefing Report - Deauth Flood Ch6",
+    "report_type": "FULL_FORENSIC",
+    "generated_at": 1794759703.6186607,
+    "generated_by": "Senior SOC Specialist",
+    "analyst_notes": "Automated forensic snapshot compiled for incident audit.",
+    "system": "Wi-Fi Anomaly Detection System (Cybersecurity SOC)"
+  },
+  "investigation": {
+    "investigation_id": "INV-1794759703-bfcab0",
+    "title": "Active 802.11 Deauth Flood Disruption on Channel 6",
+    "description": "Correlated multi-detector anomaly burst targeting AP BSSID 00:14:6c:7e:40:80. Level A frame score distortion verified alongside Level B macro flood status.",
+    "status": "IN_PROGRESS",
+    "severity": "HIGH",
+    "priority": "HIGH",
+    "lead_analyst": "Senior SOC Specialist",
+    "assigned_team": "Wi-Fi Threat Response",
+    "tags_json": "[\"AWID3\", \"Deauth Flood\", \"Channel 6\", \"DOS Attack\"]",
+    "created_at": 1794759703.4018512,
+    "updated_at": 1794759703.4373686,
+    "closed_at": null,
+    "summary": "",
+    "conclusion_verdict": "",
+    "recommendations_json": "[]",
+    "metadata_json": "{}",
+    "tags": [
+      "AWID3",
+      "Deauth Flood",
+      "Channel 6",
+      "DOS Attack"
+    ],
+    "metadata": {},
+    "recommendations": [],
+    "event_count": 3,
+    "evidence_count": 1,
+    "hypothesis_count": 1
+  },
+  "event_summary": {
+    "total_associated_events": 3,
+    "events_snapshot": [
+      {
+        "event_id": "EVT-AWID3-DEAUTH-001",
+        "session_id": "SESS-LIVE-DEMO",
+        "timestamp": 1794756103.3861992,
+        "capture_source": "WIFI_80211",
+        "detector_name": "Level_A_IsolationForest",
+        "anomaly_score": -0.04821,
+        "decision": "CONFIRMED_ALERT",
+        "severity": "HIGH",
+        "confidence": 0.94,
+        "forensic_reason": "High framing distortion: Delta sequence jump across management frames",
+        "transmitter": "00:14:6c:7e:40:80",
+        "src_ip": null,
+        "dst_ip": null,
+        "dst_port": null,
+        "protocol": "802.11",
+        "evidence_json": "{\"transmitter\": \"00:14:6c:7e:40:80\", \"top_feature\": \"seq_delta\", \"score\": -0.0482}",
+        "metadata_json": "{\"channel\": 6, \"signal_dbm\": -45, \"protocol\": \"802.11\"}",
+        "is_suppressed": false,
+        "associated_at": 1794759703.4202933,
+        "associated_by": "Security Orchestrator",
+        "association_reason": "Initial seed events linked during investigation creation",
+        "relevance_score": 1.0,
+        "evidence": {
+          "transmitter": "00:14:6c:7e:40:80",
+          "top_feature": "seq_delta",
+          "score": -0.0482
+        },
+        "capture_metadata": {
+          "channel": 6,
+          "signal_dbm": -45,
+          "protocol": "802.11"
+        }
+      },
+      {
+        "event_id": "EVT-AWID3-DEAUTH-002",
+        "session_id": "SESS-LIVE-DEMO",
+        "timestamp": 1794756113.3861992,
+        "capture_source": "WIFI_80211",
+        "detector_name": "Level_B_ChannelDetector",
+        "anomaly_score": -0.03541,
+        "decision": "CONFIRMED_ALERT",
+        "severity": "CRITICAL",
+        "confidence": 0.98,
+        "forensic_reason": "Macro spectrum disruption: Deauthentication frame rate exceeded 45 fps",
+        "transmitter": "00:14:6c:7e:40:80",
+        "src_ip": null,
+        "dst_ip": null,
+        "dst_port": null,
+        "protocol": "802.11",
+        "evidence_json": "{\"transmitter\": \"00:14:6c:7e:40:80\", \"channel_state\": \"DEAUTH_FLOOD\"}",
+        "metadata_json": "{\"channel\": 6, \"signal_dbm\": -42, \"protocol\": \"802.11\"}",
+        "is_suppressed": false,
+        "associated_at": 1794759703.4202933,
+        "associated_by": "Security Orchestrator",
+        "association_reason": "Initial seed events linked during investigation creation",
+        "relevance_score": 1.0,
+        "evidence": {
+          "transmitter": "00:14:6c:7e:40:80",
+          "channel_state": "DEAUTH_FLOOD"
+        },
+        "capture_metadata": {
+          "channel": 6,
+          "signal_dbm": -42,
+          "protocol": "802.11"
+        }
+      },
+      {
+        "event_id": "EVT-AWID3-DEAUTH-003",
+        "session_id": "SESS-LIVE-DEMO",
+        "timestamp": 1794756123.3861992,
+        "capture_source": "WIFI_80211",
+        "detector_name": "ContextualArbitrator",
+        "anomaly_score": -0.08912,
+        "decision": "VICTIM_DEGRADED",
+        "severity": "LOW",
+        "confidence": 0.88,
+        "forensic_reason": "Suppressed false alarm: Associated station degraded due to channel-wide flood",
+        "transmitter": "d0:17:6a:33:11:ff",
+        "src_ip": null,
+        "dst_ip": null,
+        "dst_port": null,
+        "protocol": "802.11",
+        "evidence_json": "{\"transmitter\": \"d0:17:6a:33:11:ff\", \"is_suppressed\": true}",
+        "metadata_json": "{\"channel\": 6, \"signal_dbm\": -68, \"protocol\": \"802.11\"}",
+        "is_suppressed": true,
+        "associated_at": 1794759703.4202933,
+        "associated_by": "Security Orchestrator",
+        "association_reason": "Initial seed events linked during investigation creation",
+        "relevance_score": 1.0,
+        "evidence": {
+          "transmitter": "d0:17:6a:33:11:ff",
+          "is_suppressed": true
+        },
+        "capture_metadata": {
+          "channel": 6,
+          "signal_dbm": -68,
+          "protocol": "802.11"
+        }
+      }
+    ]
+  },
+  "timeline_snapshot": [
+    {
+      "entry_id": "TL-1794759703-3b2885",
+      "investigation_id": "INV-1794759703-bfcab0",
+      "timestamp": 1794759703.4089098,
+      "entry_type": "STATUS_CHANGE",
+      "title": "Investigation Opened: Active 802.11 Deauth Flood Disruption on Channel 6",
+      "description": "Investigation initialized with severity 'HIGH' and priority 'HIGH'.",
+      "actor": "Security Orchestrator",
+      "source_ref": null,
+      "metadata_json": "{}",
+      "metadata": {}
+    },
+    {
+      "entry_id": "TL-1794759703-b34a61",
+      "investigation_id": "INV-1794759703-bfcab0",
+      "timestamp": 1794759703.4236104,
+      "entry_type": "EVENT_LINKED",
+      "title": "Linked 3 Security Event(s)",
+      "description": "Initial seed events linked during investigation creation",
+      "actor": "Security Orchestrator",
+      "source_ref": null,
+      "metadata_json": "{\"event_count\": 3, \"event_ids\": [\"EVT-AWID3-DEAUTH-001\", \"EVT-AWID3-DEAUTH-002\", \"EVT-AWID3-DEAUTH-003\"]}",
+      "metadata": {
+        "event_count": 3,
+        "event_ids": [
+          "EVT-AWID3-DEAUTH-001",
+          "EVT-AWID3-DEAUTH-002",
+          "EVT-AWID3-DEAUTH-003"
+        ]
+      }
+    },
+    {
+      "entry_id": "TL-1794759703-7c2603",
+      "investigation_id": "INV-1794759703-bfcab0",
+      "timestamp": 1794759703.442998,
+      "entry_type": "STATUS_CHANGE",
+      "title": "Status Changed: OPEN -> IN_PROGRESS",
+      "description": "Triaged and confirmed active channel disruption.",
+      "actor": "Senior SOC Specialist",
+      "source_ref": null,
+      "metadata_json": "{}",
+      "metadata": {}
+    },
+    {
+      "entry_id": "TL-1794759703-934fd9",
+      "investigation_id": "INV-1794759703-bfcab0",
+      "timestamp": 1794759703.466706,
+      "entry_type": "EVIDENCE_ADDED",
+      "title": "Evidence Added: Raw Packet Capture Extract (Frames 1-45)",
+      "description": "Registered 'deauth_burst_ch6.pcap' (PCAP_SAMPLE, 76 bytes, SHA-256: afb8bd7fdd78...).",
+      "actor": "Forensic Triage Engineer",
+      "source_ref": "EV-1794759703-6bd56e",
+      "metadata_json": "{\"evidence_id\": \"EV-1794759703-6bd56e\", \"sha256\": \"afb8bd7fdd7805c4e0d5555e968cd96a5e35f1f2aa5fb70e0acf7c60138a48a5\"}",
+      "metadata": {
+        "evidence_id": "EV-1794759703-6bd56e",
+        "sha256": "afb8bd7fdd7805c4e0d5555e968cd96a5e35f1f2aa5fb70e0acf7c60138a48a5"
+      }
+    },
+    {
+      "entry_id": "TL-1794759703-e9032e",
+      "investigation_id": "INV-1794759703-bfcab0",
+      "timestamp": 1794759703.489353,
+      "entry_type": "HYPOTHESIS_FORMED",
+      "title": "Hypothesis Formulated: Rogue Station Deauthentication Injection",
+      "description": "Hypothesis proposed for family 'DEAUTH_FLOOD' with initial confidence 'LOW'.",
+      "actor": "Senior SOC Specialist",
+      "source_ref": "HYP-1794759703-53a576",
+      "metadata_json": "{\"hypothesis_id\": \"HYP-1794759703-53a576\", \"attack_family\": \"DEAUTH_FLOOD\"}",
+      "metadata": {
+        "hypothesis_id": "HYP-1794759703-53a576",
+        "attack_family": "DEAUTH_FLOOD"
+      }
+    },
+    {
+      "entry_id": "TL-1794759703-c0bbaf",
+      "investigation_id": "INV-1794759703-bfcab0",
+      "timestamp": 1794759703.5912259,
+      "entry_type": "CONTAINMENT",
+      "title": "802.11w Protected Management Frames (PMF) Recommended",
+      "description": "Recommended activating 802.11w PMF on AP to cryptographically authenticate deauth/disas management frames.",
+      "actor": "Senior SOC Specialist",
+      "source_ref": null,
+      "metadata_json": "{}",
+      "metadata": {}
+    }
+  ],
+  "evidence_snapshot": [
+    {
+      "evidence_id": "EV-1794759703-6bd56e",
+      "investigation_id": "INV-1794759703-bfcab0",
+      "evidence_type": "PCAP_SAMPLE",
+      "title": "Raw Packet Capture Extract (Frames 1-45)",
+      "description": "AirPCAP capture containing burst of Reason Code 7 deauthentication frames targeting client stations.",
+      "source_filename": "deauth_burst_ch6.pcap",
+      "storage_path": "D:\\Study\\Unsupervised Learning\\Project anti 2\\data\\evidence\\INV-1794759703-bfcab0\\EV-1794759703-6bd56e_v1_deauth_burst_ch6.pcap",
+      "file_size_bytes": 76,
+      "sha256_hash": "afb8bd7fdd7805c4e0d5555e968cd96a5e35f1f2aa5fb70e0acf7c60138a48a5",
+      "uploaded_at": 1794759703.454621,
+      "uploaded_by": "Forensic Triage Engineer",
+      "is_verified": true,
+      "last_verified_at": 1794759703.454621,
+      "metadata_json": "{}",
+      "metadata": {},
+      "versions": [
+        {
+          "version_id": "VER-695a2ec0",
+          "evidence_id": "EV-1794759703-6bd56e",
+          "version_number": 1,
+          "storage_path": "D:\\Study\\Unsupervised Learning\\Project anti 2\\data\\evidence\\INV-1794759703-bfcab0\\EV-1794759703-6bd56e_v1_deauth_burst_ch6.pcap",
+          "file_size_bytes": 76,
+          "sha256_hash": "afb8bd7fdd7805c4e0d5555e968cd96a5e35f1f2aa5fb70e0acf7c60138a48a5",
+          "created_at": 1794759703.4600563,
+          "created_by": "Forensic Triage Engineer",
+          "change_summary": "Initial evidence ingestion"
+        }
+      ],
+      "custody_log": [
+        {
+          "custody_id": "CUS-18b9c0ad",
+          "evidence_id": "EV-1794759703-6bd56e",
+          "timestamp": 1794759703.4600563,
+          "action": "INGESTED",
+          "actor": "Forensic Triage Engineer",
+          "sha256_snapshot": "afb8bd7fdd7805c4e0d5555e968cd96a5e35f1f2aa5fb70e0acf7c60138a48a5",
+          "verification_status": "VERIFIED_MATCH",
+          "notes": "Ingested with verified SHA-256 integrity"
+        }
+      ]
+    }
+  ],
+  "hypotheses_snapshot": [
+    {
+      "hypothesis_id": "HYP-1794759703-53a576",
+      "investigation_id": "INV-1794759703-bfcab0",
+      "title": "Rogue Station Deauthentication Injection",
+      "attack_family": "DEAUTH_FLOOD",
+      "statement": "Adversary utilizing raw 802.11 injection to broadcast spoofed deauthentication frames with BSSID 00:14:6c:7e:40:80, disconnecting authorized stations.",
+      "status": "PROPOSED",
+      "confidence_level": "MODERATE",
+      "confidence_score": 0.778,
+      "created_at": 1794759703.4777482,
+      "created_by": "Senior SOC Specialist",
+      "updated_at": 1794759703.5736432,
+      "verdict_rationale": "Corroborating evidence present with minor contradictions or uncertainties (net support 3.5).",
+      "evidence_links": [
+        {
+          "link_id": "LNK-9315d2eb",
+          "hypothesis_id": "HYP-1794759703-53a576",
+          "evidence_id": "EV-1794759703-6bd56e",
+          "event_id": null,
+          "relation_type": "SUPPORTS",
+          "weight": 2.0,
+          "reasoning": "PCAP extract demonstrates repeated deauth subtype frames with spoofed sender address",
+          "evidence_title": "Raw Packet Capture Extract (Frames 1-45)",
+          "evidence_hash": "afb8bd7fdd7805c4e0d5555e968cd96a5e35f1f2aa5fb70e0acf7c60138a48a5",
+          "event_detector": null,
+          "event_decision": null
+        },
+        {
+          "link_id": "LNK-333469dd",
+          "hypothesis_id": "HYP-1794759703-53a576",
+          "evidence_id": null,
+          "event_id": "EVT-AWID3-DEAUTH-002",
+          "relation_type": "SUPPORTS",
+          "weight": 1.5,
+          "reasoning": "Level B multi-scale management detector confirmed macro flood status",
+          "evidence_title": null,
+          "evidence_hash": null,
+          "event_detector": "Level_B_ChannelDetector",
+          "event_decision": "CONFIRMED_ALERT"
+        }
+      ]
+    }
+  ],
+  "analyst_notes_snapshot": [
+    {
+      "note_id": "NOT-1794759703-753207",
+      "investigation_id": "INV-1794759703-bfcab0",
+      "author": "Senior SOC Specialist",
+      "title": "Initial Triage & Spectrum Analysis",
+      "content": "Observed rapid spike in management frames at t-3600s. Sequence numbering shows erratic jumps (delta > 200), indicating frame injection without sequence state synchronization.",
+      "is_pinned": true,
+      "created_at": 1794759703.584761,
+      "updated_at": 1794759703.584761,
+      "versions": [
+        {
+          "version_id": "NV-af59d7c5",
+          "note_id": "NOT-1794759703-753207",
+          "version_number": 1,
+          "content": "Observed rapid spike in management frames at t-3600s. Sequence numbering shows erratic jumps (delta > 200), indicating frame injection without sequence state synchronization.",
+          "edited_at": 1794759703.584761,
+          "edited_by": "Senior SOC Specialist"
+        }
+      ]
+    }
+  ],
+  "audit_trail_snapshot": [
+    {
+      "log_id": "LOG-5f4823f1",
+      "investigation_id": "INV-1794759703-bfcab0",
+      "timestamp": 1794759703.4146583,
+      "actor": "Security Orchestrator",
+      "action": "INVESTIGATION_CREATED",
+      "entity_type": "INVESTIGATION",
+      "entity_id": "INV-1794759703-bfcab0",
+      "details_json": "{\"title\": \"Active 802.11 Deauth Flood Disruption on Channel 6\", \"severity\": \"HIGH\", \"priority\": \"HIGH\"}",
+      "details": {
+        "title": "Active 802.11 Deauth Flood Disruption on Channel 6",
+        "severity": "HIGH",
+        "priority": "HIGH"
+      }
+    },
+    {
+      "log_id": "LOG-faf746b3",
+      "investigation_id": "INV-1794759703-bfcab0",
+      "timestamp": 1794759703.4300854,
+      "actor": "Security Orchestrator",
+      "action": "EVENTS_ASSOCIATED",
+      "entity_type": "EVENT_ASSOCIATION",
+      "entity_id": null,
+      "details_json": "{\"count\": 3, \"reason\": \"Initial seed events linked during investigation creation\"}",
+      "details": {
+        "count": 3,
+        "reason": "Initial seed events linked during investigation creation"
+      }
+    },
+    {
+      "log_id": "LOG-1a230e76",
+      "investigation_id": "INV-1794759703-bfcab0",
+      "timestamp": 1794759703.4486558,
+      "actor": "Senior SOC Specialist",
+      "action": "STATUS_TRANSITION",
+      "entity_type": "INVESTIGATION",
+      "entity_id": "INV-1794759703-bfcab0",
+      "details_json": "{\"from_status\": \"OPEN\", \"to_status\": \"IN_PROGRESS\", \"reason\": \"Triaged and confirmed active channel disruption.\"}",
+      "details": {
+        "from_status": "OPEN",
+        "to_status": "IN_PROGRESS",
+        "reason": "Triaged and confirmed active channel disruption."
+      }
+    },
+    {
+      "log_id": "LOG-1c6d7e1f",
+      "investigation_id": "INV-1794759703-bfcab0",
+      "timestamp": 1794759703.4721541,
+      "actor": "Forensic Triage Engineer",
+      "action": "EVIDENCE_INGESTED",
+      "entity_type": "EVIDENCE",
+      "entity_id": "EV-1794759703-6bd56e",
+      "details_json": "{\"title\": \"Raw Packet Capture Extract (Frames 1-45)\", \"sha256\": \"afb8bd7fdd7805c4e0d5555e968cd96a5e35f1f2aa5fb70e0acf7c60138a48a5\", \"size\": 76}",
+      "details": {
+        "title": "Raw Packet Capture Extract (Frames 1-45)",
+        "sha256": "afb8bd7fdd7805c4e0d5555e968cd96a5e35f1f2aa5fb70e0acf7c60138a48a5",
+        "size": 76
+      }
+    },
+    {
+      "log_id": "LOG-32ddb7af",
+      "investigation_id": "INV-1794759703-bfcab0",
+      "timestamp": 1794759703.494792,
+      "actor": "Senior SOC Specialist",
+      "action": "HYPOTHESIS_CREATED",
+      "entity_type": "HYPOTHESIS",
+      "entity_id": "HYP-1794759703-53a576",
+      "details_json": "{\"title\": \"Rogue Station Deauthentication Injection\", \"family\": \"DEAUTH_FLOOD\"}",
+      "details": {
+        "title": "Rogue Station Deauthentication Injection",
+        "family": "DEAUTH_FLOOD"
+      }
+    }
+  ]
+}

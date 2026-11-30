@@ -1,0 +1,7 @@
+attack_category,total_packets,detected_packets,missed_packets,packet_recall_pct,median_score,mean_score,p95_score,detected_by_engine1_if,detected_by_engine2_pca,detected_by_both_engines,primary_failure_mechanism
+fragmentation,167,78,89,46.71,0.9885,0.9694,0.9979,78,0,0,PCA lacks fragment offset tracking (0% PCA recall); IF detects 46.7% via length/timing variance.
+chop_chop,2871,212,2659,7.38,0.9343,0.8647,0.9928,0,212,0,"Stealth WEP injection uses low transmission rate with legitimate frame headers, evading volumetric thresholds."
+rts,199,33,166,16.58,0.9562,0.8342,0.9987,0,33,0,RTS frames are short control frames (20 bytes) with identical syntax to normal RTS/CTS handshakes.
+evil_twin,611,106,505,17.35,0.9506,0.9261,0.999,87,26,7,Rogue AP transmits standard 802.11 beacon frames; anomaly only manifests as BSSID conflict.
+cafe_latte,379,59,320,15.57,0.9553,0.9325,0.9986,53,9,3,WEP client probe response attack generates packets indistinguishable from normal client associations.
+arp,13644,9529,4115,69.84,0.9973,0.9364,0.9987,0,9529,0,Missed ARP packets (30.16%) occur during low-frequency injection pauses where sequence numbers blend into background.

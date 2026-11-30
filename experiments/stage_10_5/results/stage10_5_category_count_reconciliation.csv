@@ -1,0 +1,16 @@
+category,parquet_count,stage9_count,status
+normal,530785,530785,EXACT MATCH
+hirte,19089,19089,EXACT MATCH
+arp,13644,13644,EXACT MATCH
+deauthentication,4445,4445,EXACT MATCH
+chop_chop,2871,2871,EXACT MATCH
+cts,1759,1759,EXACT MATCH
+evil_twin,611,611,EXACT MATCH
+beacon,599,599,EXACT MATCH
+amok,477,477,EXACT MATCH
+cafe_latte,379,379,EXACT MATCH
+probe_request,369,369,EXACT MATCH
+rts,199,199,EXACT MATCH
+fragmentation,167,167,EXACT MATCH
+power_saving,165,165,EXACT MATCH
+disassociation,84,84,EXACT MATCH

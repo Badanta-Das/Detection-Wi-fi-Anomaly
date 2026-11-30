@@ -1,0 +1,134 @@
+{
+  "phase": "2.6",
+  "phase_name": "Advanced Wi-Fi Feature Engineering, Full Processing & Reconciliation",
+  "timestamp": "2026-11-15 01:18:10",
+  "overall_status": "PASSED",
+  "tests": {
+    "sequence_wraparound_test": {
+      "passed": true,
+      "deltas": [
+        0.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "signed_displacement_test": {
+      "passed": true,
+      "diagnostics": {
+        "deltas": [
+          0.0,
+          1.0,
+          -6.0
+        ],
+        "is_out_of_order": [
+          0,
+          0,
+          1
+        ],
+        "rolling_gap_mean": [
+          0.0,
+          0.5,
+          2.3333332538604736
+        ]
+      }
+    },
+    "retransmission_test": {
+      "passed": true,
+      "diagnostics": {
+        "is_duplicate": [
+          0,
+          1,
+          1
+        ],
+        "is_anomalous_dup": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "missing_sequence_test": {
+      "passed": true,
+      "diagnostics": {
+        "has_valid_seq": [
+          1,
+          0,
+          1
+        ],
+        "deltas": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    "time_based_windows_test": {
+      "passed": true,
+      "diagnostics": {
+        "at_100.9s": {
+          "time_1s_mgmt_cnt": 4.0,
+          "time_1s_deauth_cnt": 2.0
+        },
+        "at_102.0s": {
+          "time_1s_mgmt_cnt": 1.0,
+          "time_5s_mgmt_cnt": 5.0
+        }
+      }
+    },
+    "chunk_boundary_continuity_test": {
+      "passed": true,
+      "max_diffs": {
+        "win_s_mgmt_ratio": 0.0,
+        "win_m_len_mean": 0.0,
+        "win_m_deauth_count": 0.0,
+        "seq_delta": 0.0,
+        "time_1s_mgmt_cnt": 0.0,
+        "time_5s_mgmt_cnt": 0.0,
+        "time_5s_mgmt_ratio": 0.0
+      }
+    },
+    "file_boundary_reset_test": {
+      "passed": true
+    },
+    "data_leakage_test": {
+      "passed": true,
+      "prohibited_cols_found": []
+    },
+    "performance_benchmark": {
+      "packets_processed": 25000,
+      "elapsed_seconds": 0.987,
+      "throughput_packets_per_second": 25319.1,
+      "peak_memory_mb": 77.32,
+      "total_nulls": 0,
+      "total_infs": 0,
+      "total_features": 49
+    }
+  },
+  "full_dataset_processing": {
+    "status": "COMPLETED",
+    "total_files": 745,
+    "total_packets": 36962899,
+    "normal_packets": 30387099,
+    "attack_packets": 6575490,
+    "elapsed_seconds": 700.41,
+    "failures": 0,
+    "unlabelled_packets": 310
+  },
+  "full_dataset_reconciliation": {
+    "status": "PASSED_100%",
+    "total_files": 745,
+    "total_raw_packets": 36962899,
+    "total_feature_packets": 36962899,
+    "total_label_packets": 36962899,
+    "mismatched_files": 0,
+    "normal_packets": 30387099,
+    "attack_packets": 6575490,
+    "unlabelled_blank_packets": 310,
+    "total_nulls": 0,
+    "total_infs": 0,
+    "total_features": 49,
+    "discrepancy_32_resolved": true,
+    "discrepancy_350k_resolved": true
+  }
+}

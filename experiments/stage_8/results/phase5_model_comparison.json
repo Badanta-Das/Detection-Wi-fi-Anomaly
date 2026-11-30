@@ -1,0 +1,706 @@
+{
+  "summary": [
+    {
+      "strategy": "A_Engine1_Only",
+      "roc_auc": 0.6428,
+      "average_precision": 0.2536,
+      "precision": 0.3883,
+      "recall": 0.283,
+      "f1_score": 0.3274,
+      "specificity": 0.9623,
+      "fpr": 0.0377,
+      "fnr": 0.717,
+      "alert_rate": 0.0568,
+      "tp": 12697,
+      "fp": 20005,
+      "tn": 510780,
+      "fn": 32161,
+      "arp_recall": 0.0,
+      "deauth_recall": 1.0,
+      "disas_recall": 0.9881,
+      "evil_twin_recall": 0.1424,
+      "frag_recall": 0.4671,
+      "hirte_recall": 0.3594,
+      "chop_chop_recall": 0.0
+    },
+    {
+      "strategy": "B_Engine2_Only",
+      "roc_auc": 0.816,
+      "average_precision": 0.2444,
+      "precision": 0.285,
+      "recall": 0.5392,
+      "f1_score": 0.3729,
+      "specificity": 0.8857,
+      "fpr": 0.1143,
+      "fnr": 0.4608,
+      "alert_rate": 0.1474,
+      "tp": 24189,
+      "fp": 60680,
+      "tn": 470105,
+      "fn": 20669,
+      "arp_recall": 0.6984,
+      "deauth_recall": 0.3287,
+      "disas_recall": 0.0952,
+      "evil_twin_recall": 0.0426,
+      "frag_recall": 0.0,
+      "hirte_recall": 0.5628,
+      "chop_chop_recall": 0.0738
+    },
+    {
+      "strategy": "C_Max_Normalized",
+      "roc_auc": 0.8443,
+      "average_precision": 0.2919,
+      "precision": 0.2958,
+      "recall": 0.5588,
+      "f1_score": 0.3869,
+      "specificity": 0.8876,
+      "fpr": 0.1124,
+      "fnr": 0.4412,
+      "alert_rate": 0.1472,
+      "tp": 25067,
+      "fp": 59669,
+      "tn": 471116,
+      "fn": 19791,
+      "arp_recall": 0.5901,
+      "deauth_recall": 0.989,
+      "disas_recall": 0.9762,
+      "evil_twin_recall": 0.1162,
+      "frag_recall": 0.2754,
+      "hirte_recall": 0.5205,
+      "chop_chop_recall": 0.0334
+    },
+    {
+      "strategy": "D_Weighted_Score",
+      "roc_auc": 0.7663,
+      "average_precision": 0.3687,
+      "precision": 0.4748,
+      "recall": 0.4042,
+      "f1_score": 0.4366,
+      "specificity": 0.9622,
+      "fpr": 0.0378,
+      "fnr": 0.5958,
+      "alert_rate": 0.0663,
+      "tp": 18130,
+      "fp": 20057,
+      "tn": 510728,
+      "fn": 26728,
+      "arp_recall": 0.0023,
+      "deauth_recall": 0.7039,
+      "disas_recall": 0.3929,
+      "evil_twin_recall": 0.2062,
+      "frag_recall": 0.0659,
+      "hirte_recall": 0.7308,
+      "chop_chop_recall": 0.0014
+    },
+    {
+      "strategy": "E_OR_Rule",
+      "roc_auc": 0.8443,
+      "average_precision": 0.2919,
+      "precision": 0.2807,
+      "recall": 0.674,
+      "f1_score": 0.3963,
+      "specificity": 0.854,
+      "fpr": 0.146,
+      "fnr": 0.326,
+      "alert_rate": 0.1871,
+      "tp": 30234,
+      "fp": 77488,
+      "tn": 453297,
+      "fn": 14624,
+      "arp_recall": 0.6984,
+      "deauth_recall": 1.0,
+      "disas_recall": 0.9881,
+      "evil_twin_recall": 0.1735,
+      "frag_recall": 0.4671,
+      "hirte_recall": 0.6646,
+      "chop_chop_recall": 0.0738
+    },
+    {
+      "strategy": "F_AND_Rule",
+      "roc_auc": 0.6777,
+      "average_precision": 0.3477,
+      "precision": 0.6754,
+      "recall": 0.1483,
+      "f1_score": 0.2432,
+      "specificity": 0.994,
+      "fpr": 0.006,
+      "fnr": 0.8517,
+      "alert_rate": 0.0171,
+      "tp": 6652,
+      "fp": 3197,
+      "tn": 527588,
+      "fn": 38206,
+      "arp_recall": 0.0,
+      "deauth_recall": 0.3287,
+      "disas_recall": 0.0952,
+      "evil_twin_recall": 0.0115,
+      "frag_recall": 0.0,
+      "hirte_recall": 0.2575,
+      "chop_chop_recall": 0.0
+    },
+    {
+      "strategy": "G_TwoStage_Routing",
+      "roc_auc": 0.8443,
+      "average_precision": 0.2919,
+      "precision": 0.2807,
+      "recall": 0.674,
+      "f1_score": 0.3963,
+      "specificity": 0.854,
+      "fpr": 0.146,
+      "fnr": 0.326,
+      "alert_rate": 0.1871,
+      "tp": 30234,
+      "fp": 77488,
+      "tn": 453297,
+      "fn": 14624,
+      "arp_recall": 0.6984,
+      "deauth_recall": 1.0,
+      "disas_recall": 0.9881,
+      "evil_twin_recall": 0.1735,
+      "frag_recall": 0.4671,
+      "hirte_recall": 0.6646,
+      "chop_chop_recall": 0.0738
+    }
+  ],
+  "breakdown": {
+    "A_Engine1_Only": {
+      "amok": {
+        "total": 477,
+        "detected": 477,
+        "recall": 1.0
+      },
+      "arp": {
+        "total": 13644,
+        "detected": 0,
+        "recall": 0.0
+      },
+      "beacon": {
+        "total": 599,
+        "detected": 205,
+        "recall": 0.3422
+      },
+      "cafe_latte": {
+        "total": 379,
+        "detected": 53,
+        "recall": 0.1398
+      },
+      "chop_chop": {
+        "total": 2871,
+        "detected": 0,
+        "recall": 0.0
+      },
+      "cts": {
+        "total": 1759,
+        "detected": 0,
+        "recall": 0.0
+      },
+      "deauthentication": {
+        "total": 4445,
+        "detected": 4445,
+        "recall": 1.0
+      },
+      "disassociation": {
+        "total": 84,
+        "detected": 83,
+        "recall": 0.9881
+      },
+      "evil_twin": {
+        "total": 611,
+        "detected": 87,
+        "recall": 0.1424
+      },
+      "fragmentation": {
+        "total": 167,
+        "detected": 78,
+        "recall": 0.4671
+      },
+      "hirte": {
+        "total": 19089,
+        "detected": 6860,
+        "recall": 0.3594
+      },
+      "normal": {
+        "total": 530785,
+        "detected": 20005,
+        "recall": 0.0377
+      },
+      "power_saving": {
+        "total": 165,
+        "detected": 153,
+        "recall": 0.9273
+      },
+      "probe_request": {
+        "total": 369,
+        "detected": 256,
+        "recall": 0.6938
+      },
+      "rts": {
+        "total": 199,
+        "detected": 0,
+        "recall": 0.0
+      }
+    },
+    "B_Engine2_Only": {
+      "amok": {
+        "total": 477,
+        "detected": 60,
+        "recall": 0.1258
+      },
+      "arp": {
+        "total": 13644,
+        "detected": 9529,
+        "recall": 0.6984
+      },
+      "beacon": {
+        "total": 599,
+        "detected": 403,
+        "recall": 0.6728
+      },
+      "cafe_latte": {
+        "total": 379,
+        "detected": 9,
+        "recall": 0.0237
+      },
+      "chop_chop": {
+        "total": 2871,
+        "detected": 212,
+        "recall": 0.0738
+      },
+      "cts": {
+        "total": 1759,
+        "detected": 1573,
+        "recall": 0.8943
+      },
+      "deauthentication": {
+        "total": 4445,
+        "detected": 1461,
+        "recall": 0.3287
+      },
+      "disassociation": {
+        "total": 84,
+        "detected": 8,
+        "recall": 0.0952
+      },
+      "evil_twin": {
+        "total": 611,
+        "detected": 26,
+        "recall": 0.0426
+      },
+      "fragmentation": {
+        "total": 167,
+        "detected": 0,
+        "recall": 0.0
+      },
+      "hirte": {
+        "total": 19089,
+        "detected": 10743,
+        "recall": 0.5628
+      },
+      "normal": {
+        "total": 530785,
+        "detected": 60680,
+        "recall": 0.1143
+      },
+      "power_saving": {
+        "total": 165,
+        "detected": 16,
+        "recall": 0.097
+      },
+      "probe_request": {
+        "total": 369,
+        "detected": 116,
+        "recall": 0.3144
+      },
+      "rts": {
+        "total": 199,
+        "detected": 33,
+        "recall": 0.1658
+      }
+    },
+    "C_Max_Normalized": {
+      "amok": {
+        "total": 477,
+        "detected": 475,
+        "recall": 0.9958
+      },
+      "arp": {
+        "total": 13644,
+        "detected": 8052,
+        "recall": 0.5901
+      },
+      "beacon": {
+        "total": 599,
+        "detected": 253,
+        "recall": 0.4224
+      },
+      "cafe_latte": {
+        "total": 379,
+        "detected": 39,
+        "recall": 0.1029
+      },
+      "chop_chop": {
+        "total": 2871,
+        "detected": 96,
+        "recall": 0.0334
+      },
+      "cts": {
+        "total": 1759,
+        "detected": 1235,
+        "recall": 0.7021
+      },
+      "deauthentication": {
+        "total": 4445,
+        "detected": 4396,
+        "recall": 0.989
+      },
+      "disassociation": {
+        "total": 84,
+        "detected": 82,
+        "recall": 0.9762
+      },
+      "evil_twin": {
+        "total": 611,
+        "detected": 71,
+        "recall": 0.1162
+      },
+      "fragmentation": {
+        "total": 167,
+        "detected": 46,
+        "recall": 0.2754
+      },
+      "hirte": {
+        "total": 19089,
+        "detected": 9936,
+        "recall": 0.5205
+      },
+      "normal": {
+        "total": 530785,
+        "detected": 59669,
+        "recall": 0.1124
+      },
+      "power_saving": {
+        "total": 165,
+        "detected": 146,
+        "recall": 0.8848
+      },
+      "probe_request": {
+        "total": 369,
+        "detected": 213,
+        "recall": 0.5772
+      },
+      "rts": {
+        "total": 199,
+        "detected": 27,
+        "recall": 0.1357
+      }
+    },
+    "D_Weighted_Score": {
+      "amok": {
+        "total": 477,
+        "detected": 264,
+        "recall": 0.5535
+      },
+      "arp": {
+        "total": 13644,
+        "detected": 32,
+        "recall": 0.0023
+      },
+      "beacon": {
+        "total": 599,
+        "detected": 230,
+        "recall": 0.384
+      },
+      "cafe_latte": {
+        "total": 379,
+        "detected": 53,
+        "recall": 0.1398
+      },
+      "chop_chop": {
+        "total": 2871,
+        "detected": 4,
+        "recall": 0.0014
+      },
+      "cts": {
+        "total": 1759,
+        "detected": 0,
+        "recall": 0.0
+      },
+      "deauthentication": {
+        "total": 4445,
+        "detected": 3129,
+        "recall": 0.7039
+      },
+      "disassociation": {
+        "total": 84,
+        "detected": 33,
+        "recall": 0.3929
+      },
+      "evil_twin": {
+        "total": 611,
+        "detected": 126,
+        "recall": 0.2062
+      },
+      "fragmentation": {
+        "total": 167,
+        "detected": 11,
+        "recall": 0.0659
+      },
+      "hirte": {
+        "total": 19089,
+        "detected": 13951,
+        "recall": 0.7308
+      },
+      "normal": {
+        "total": 530785,
+        "detected": 20057,
+        "recall": 0.0378
+      },
+      "power_saving": {
+        "total": 165,
+        "detected": 67,
+        "recall": 0.4061
+      },
+      "probe_request": {
+        "total": 369,
+        "detected": 230,
+        "recall": 0.6233
+      },
+      "rts": {
+        "total": 199,
+        "detected": 0,
+        "recall": 0.0
+      }
+    },
+    "E_OR_Rule": {
+      "amok": {
+        "total": 477,
+        "detected": 477,
+        "recall": 1.0
+      },
+      "arp": {
+        "total": 13644,
+        "detected": 9529,
+        "recall": 0.6984
+      },
+      "beacon": {
+        "total": 599,
+        "detected": 501,
+        "recall": 0.8364
+      },
+      "cafe_latte": {
+        "total": 379,
+        "detected": 59,
+        "recall": 0.1557
+      },
+      "chop_chop": {
+        "total": 2871,
+        "detected": 212,
+        "recall": 0.0738
+      },
+      "cts": {
+        "total": 1759,
+        "detected": 1573,
+        "recall": 0.8943
+      },
+      "deauthentication": {
+        "total": 4445,
+        "detected": 4445,
+        "recall": 1.0
+      },
+      "disassociation": {
+        "total": 84,
+        "detected": 83,
+        "recall": 0.9881
+      },
+      "evil_twin": {
+        "total": 611,
+        "detected": 106,
+        "recall": 0.1735
+      },
+      "fragmentation": {
+        "total": 167,
+        "detected": 78,
+        "recall": 0.4671
+      },
+      "hirte": {
+        "total": 19089,
+        "detected": 12687,
+        "recall": 0.6646
+      },
+      "normal": {
+        "total": 530785,
+        "detected": 77488,
+        "recall": 0.146
+      },
+      "power_saving": {
+        "total": 165,
+        "detected": 153,
+        "recall": 0.9273
+      },
+      "probe_request": {
+        "total": 369,
+        "detected": 298,
+        "recall": 0.8076
+      },
+      "rts": {
+        "total": 199,
+        "detected": 33,
+        "recall": 0.1658
+      }
+    },
+    "F_AND_Rule": {
+      "amok": {
+        "total": 477,
+        "detected": 60,
+        "recall": 0.1258
+      },
+      "arp": {
+        "total": 13644,
+        "detected": 0,
+        "recall": 0.0
+      },
+      "beacon": {
+        "total": 599,
+        "detected": 107,
+        "recall": 0.1786
+      },
+      "cafe_latte": {
+        "total": 379,
+        "detected": 3,
+        "recall": 0.0079
+      },
+      "chop_chop": {
+        "total": 2871,
+        "detected": 0,
+        "recall": 0.0
+      },
+      "cts": {
+        "total": 1759,
+        "detected": 0,
+        "recall": 0.0
+      },
+      "deauthentication": {
+        "total": 4445,
+        "detected": 1461,
+        "recall": 0.3287
+      },
+      "disassociation": {
+        "total": 84,
+        "detected": 8,
+        "recall": 0.0952
+      },
+      "evil_twin": {
+        "total": 611,
+        "detected": 7,
+        "recall": 0.0115
+      },
+      "fragmentation": {
+        "total": 167,
+        "detected": 0,
+        "recall": 0.0
+      },
+      "hirte": {
+        "total": 19089,
+        "detected": 4916,
+        "recall": 0.2575
+      },
+      "normal": {
+        "total": 530785,
+        "detected": 3197,
+        "recall": 0.006
+      },
+      "power_saving": {
+        "total": 165,
+        "detected": 16,
+        "recall": 0.097
+      },
+      "probe_request": {
+        "total": 369,
+        "detected": 74,
+        "recall": 0.2005
+      },
+      "rts": {
+        "total": 199,
+        "detected": 0,
+        "recall": 0.0
+      }
+    },
+    "G_TwoStage_Routing": {
+      "amok": {
+        "total": 477,
+        "detected": 477,
+        "recall": 1.0
+      },
+      "arp": {
+        "total": 13644,
+        "detected": 9529,
+        "recall": 0.6984
+      },
+      "beacon": {
+        "total": 599,
+        "detected": 501,
+        "recall": 0.8364
+      },
+      "cafe_latte": {
+        "total": 379,
+        "detected": 59,
+        "recall": 0.1557
+      },
+      "chop_chop": {
+        "total": 2871,
+        "detected": 212,
+        "recall": 0.0738
+      },
+      "cts": {
+        "total": 1759,
+        "detected": 1573,
+        "recall": 0.8943
+      },
+      "deauthentication": {
+        "total": 4445,
+        "detected": 4445,
+        "recall": 1.0
+      },
+      "disassociation": {
+        "total": 84,
+        "detected": 83,
+        "recall": 0.9881
+      },
+      "evil_twin": {
+        "total": 611,
+        "detected": 106,
+        "recall": 0.1735
+      },
+      "fragmentation": {
+        "total": 167,
+        "detected": 78,
+        "recall": 0.4671
+      },
+      "hirte": {
+        "total": 19089,
+        "detected": 12687,
+        "recall": 0.6646
+      },
+      "normal": {
+        "total": 530785,
+        "detected": 77488,
+        "recall": 0.146
+      },
+      "power_saving": {
+        "total": 165,
+        "detected": 153,
+        "recall": 0.9273
+      },
+      "probe_request": {
+        "total": 369,
+        "detected": 298,
+        "recall": 0.8076
+      },
+      "rts": {
+        "total": 199,
+        "detected": 33,
+        "recall": 0.1658
+      }
+    }
+  }
+}

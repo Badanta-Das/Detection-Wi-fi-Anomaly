@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}AWID3 Cybersecurity SOC Dashboard{% endblock %}
+
+{% block body %}
+<div class="app-layout">
+    <!-- 1. SIDEBAR -->
+    <aside id="app-sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">🛡️</div>
+            <div class="sidebar-title">AWID3 SOC MONITOR</div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section-title">Core Operations</div>
+            <a class="nav-item active" data-page="overview" href="#/overview">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Overview</span>
+            </a>
+            <a class="nav-item" data-page="alert-management" href="#/alert-management">
+                <span class="nav-icon">🚨</span>
+                <span class="nav-text">Alert Management</span>
+            </a>
+            <a class="nav-item" data-page="live-monitoring" href="#/live-monitoring">
+                <span class="nav-icon">📡</span>
+                <span class="nav-text">Live Monitoring</span>
+            </a>
+            <a class="nav-item" data-page="pcap-analysis" href="#/pcap-analysis">
+                <span class="nav-icon">📁</span>
+                <span class="nav-text">PCAP Analysis</span>
+            </a>
+
+            <div class="nav-section-title">Machine Learning</div>
+            <a class="nav-item" data-page="dataset-laboratory" href="#/dataset-laboratory">
+                <span class="nav-icon">🧪</span>
+                <span class="nav-text">Dataset Laboratory</span>
+            </a>
+            <a class="nav-item" data-page="model-evaluation" href="#/model-evaluation">
+                <span class="nav-icon">📈</span>
+                <span class="nav-text">Model Evaluation</span>
+            </a>
+            <a class="nav-item" data-page="anomaly-investigation" href="#/anomaly-investigation">
+                <span class="nav-icon">🔍</span>
+                <span class="nav-text">Anomaly Investigation</span>
+            </a>
+
+            <div class="nav-section-title">Forensics & System</div>
+            <a class="nav-item" data-page="traffic-analytics" href="#/traffic-analytics">
+                <span class="nav-icon">📉</span>
+                <span class="nav-text">Traffic Analytics</span>
+            </a>
+            <a class="nav-item" data-page="reports" href="#/reports">
+                <span class="nav-icon">📜</span>
+                <span class="nav-text">Reports & History</span>
+            </a>
+            <a class="nav-item" data-page="system-health" href="#/system-health">
+                <span class="nav-icon">🖥️</span>
+                <span class="nav-text">System Health</span>
+            </a>
+            <a class="nav-item" data-page="settings" href="#/settings">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-text">Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div>v5.0-SOC (Windows 11)</div>
+            <div style="color: var(--accent-cyan); font-weight: 600;">Phase 5 Active</div>
+        </div>
+    </aside>
+
+    <!-- 2. MAIN CONTENT WRAPPER -->
+    <div class="main-wrapper">
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button id="sidebar-toggle" class="sidebar-toggle-btn" title="Toggle Sidebar">☰</button>
+                <div class="breadcrumb">
+                    <span>SOC</span> &nbsp;/&nbsp; <span id="breadcrumb-page-name" class="breadcrumb-active">Security Overview Dashboard</span>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div id="topbar-stream-indicator" class="status-pill">
+                    <span class="status-indicator"></span> CONNECTING...
+                </div>
+                <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">
+                    Source: <strong id="topbar-capture-source" style="color: var(--text-primary);">IDLE</strong>
+                </div>
+                <div id="topbar-monitor-status" class="status-pill stopped">STOPPED</div>
+                <div id="topbar-clock" class="topbar-clock">--:--:-- UTC</div>
+            </div>
+        </header>
+
+        <!-- CONTENT AREA (Single-Page View Container) -->
+        <main class="content-area">
+            <div class="page-header">
+                <div>
+                    <h1 id="page-title-text" class="page-title">Security Overview Dashboard</h1>
+                    <div class="page-subtitle">Unified Real-Time Wi-Fi & Host Anomaly Detection Architecture</div>
+                </div>
+            </div>
+
+            <!-- Page Sections -->
+            {% include "pages/overview.html" %}
+            {% include "pages/alert_management.html" %}
+            {% include "pages/live_monitoring.html" %}
+            {% include "pages/pcap_analysis.html" %}
+            {% include "pages/dataset_laboratory.html" %}
+            {% include "pages/model_evaluation.html" %}
+            {% include "pages/anomaly_investigation.html" %}
+            {% include "pages/traffic_analytics.html" %}
+            {% include "pages/reports.html" %}
+            {% include "pages/system_health.html" %}
+            {% include "pages/settings.html" %}
+        </main>
+    </div>
+</div>
+{% endblock %}

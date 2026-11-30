@@ -1,0 +1,16 @@
+{
+  "calibration_dataset": "AWID2 reduced_train rows 40,000:50,000 (10,000 normal frames)",
+  "evaluation_dataset": "AWID2 reduced_test (575,643 frames)",
+  "targets_evaluated": [
+    "p99.9",
+    "p99.5",
+    "p99.0",
+    "p98.0",
+    "p95.0"
+  ],
+  "detectors": [
+    "Engine1_IsolationForest",
+    "Engine2_InvariantPCA",
+    "DualEngine_MaxArbitrated"
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "total_files": 13,
+  "total_tests": 150,
+  "files": {
+    "test_elevated_capture_harness.py": {
+      "count": 8,
+      "tests": [
+        "TestElevatedCaptureHarness.test_01_streaming_host_flow_engine_constructor",
+        "TestElevatedCaptureHarness.test_02_physical_wifi_interface_selection",
+        "TestElevatedCaptureHarness.test_03_wifi_direct_exclusion",
+        "TestElevatedCaptureHarness.test_04_loopback_and_filter_driver_exclusion",
+        "TestElevatedCaptureHarness.test_05_no_active_interface_exception",
+        "TestElevatedCaptureHarness.test_06_multiple_active_physical_interfaces",
+        "TestElevatedCaptureHarness.test_07_capture_permission_failure",
+        "TestElevatedCaptureHarness.test_08_successful_packet_capture_and_flow_processing"
+      ]
+    },
+    "test_pcap_encapsulation_and_integrity.py": {
+      "count": 7,
+      "tests": [
+        "TestPcapEncapsulationAndIntegrity.test_01_pcap_replay_capture_rejects_ethernet_pcap",
+        "TestPcapEncapsulationAndIntegrity.test_02_pcap_host_capture_rejects_80211_pcap",
+        "TestPcapEncapsulationAndIntegrity.test_03_compatible_pcaps_open_successfully",
+        "TestPcapEncapsulationAndIntegrity.test_04_dataset_inspector_identifies_encapsulation",
+        "TestPcapEncapsulationAndIntegrity.test_05_feature_and_score_equivalence_replay_vs_streaming",
+        "TestPcapEncapsulationAndIntegrity.test_06_api_eval_rejects_ethernet_pcap_for_wifi_model",
+        "TestPcapEncapsulationAndIntegrity.test_07_model_invariance_and_threshold_integrity"
+      ]
+    },
+    "test_phase4_2_compatibility.py": {
+      "count": 12,
+      "tests": [
+        "TestPhase42Compatibility.test_01_windows_adapter_discovery",
+        "TestPhase42Compatibility.test_02_missing_npcap_handling",
+        "TestPhase42Compatibility.test_03_npcap_without_raw_80211",
+        "TestPhase42Compatibility.test_04_monitor_mode_unsupported",
+        "TestPhase42Compatibility.test_05_monitor_mode_supported_mock",
+        "TestPhase42Compatibility.test_06_missing_radiotap_metadata",
+        "TestPhase42Compatibility.test_07_host_traffic_capture",
+        "TestPhase42Compatibility.test_08_host_feature_extraction_and_detection",
+        "TestPhase42Compatibility.test_09_offline_pcap_replay_awid3",
+        "TestPhase42Compatibility.test_10_mode_switching_and_safety",
+        "TestPhase42Compatibility.test_11_event_source_separation",
+        "TestPhase42Compatibility.test_12_failure_handling_and_graceful_shutdown"
+      ]
+    },
+    "test_phase4_3_acceptance.py": {
+      "count": 10,
+      "tests": [
+        "TestPhase43Acceptance.test_01_malformed_pcap_handling",
+        "TestPhase43Acceptance.test_02_missing_metadata_handling",
+        "TestPhase43Acceptance.test_03_idle_traffic_handling",
+        "TestPhase43Acceptance.test_04_flood_traffic_handling",
+        "TestPhase43Acceptance.test_05_mixed_traffic_arbitration",
+        "TestPhase43Acceptance.test_06_queue_overload_and_overflow",
+        "TestPhase43Acceptance.test_07_graceful_shutdown",
+        "TestPhase43Acceptance.test_08_model_version_traceability",
+        "TestPhase43Acceptance.test_09_event_source_separation",
+        "TestPhase43Acceptance.test_10_real_hardware_distinction"
+      ]
+    },
+    "test_phase4_feature_equivalence.py": {
+      "count": 0,
+      "tests": []
+    },
+    "test_phase4_pipeline.py": {
+      "count": 13,
+      "tests": [
+        "TestPhase4Pipeline.test_01_offline_pcap_replay",
+        "TestPhase4Pipeline.test_02_empty_and_malformed_inputs",
+        "TestPhase4Pipeline.test_03_missing_radiotap_fields",
+        "TestPhase4Pipeline.test_04_sequence_wraparound",
+        "TestPhase4Pipeline.test_05_duplicate_and_retransmissions",
+        "TestPhase4Pipeline.test_06_out_of_order_packets",
+        "TestPhase4Pipeline.test_07_channel_window_expiration",
+        "TestPhase4Pipeline.test_08_long_idle_periods",
+        "TestPhase4Pipeline.test_09_flood_and_background_traffic",
+        "TestPhase4Pipeline.test_10_simultaneous_attack_and_benign",
+        "TestPhase4Pipeline.test_11_channel_detector_edge_cases",
+        "TestPhase4Pipeline.test_12_arbitration_suppression_logging",
+        "TestPhase4Pipeline.test_13_feature_equivalence"
+      ]
+    },
+    "test_phase5_1_backend.py": {
+      "count": 12,
+      "tests": [
+        "TestPhase51Database.test_01_db_initialization_and_wal",
+        "TestPhase51Database.test_02_session_lifecycle",
+        "TestPhase51Database.test_03_dataset_and_evaluations_cascading",
+        "TestPhase51Database.test_04_investigation_events_querying",
+        "TestPhase51Database.test_05_settings_storage",
+        "TestPhase51RestAPI.test_06_status_and_health_endpoints",
+        "TestPhase51RestAPI.test_07_mode_switching_safety_rules",
+        "TestPhase51RestAPI.test_08_sse_streaming_endpoint",
+        "TestPhase51RestAPI.test_09_dataset_upload_and_validation",
+        "TestPhase51RestAPI.test_10_unlabeled_dataset_evaluation_integrity",
+        "TestPhase51RestAPI.test_11_investigation_search_and_csv_export",
+        "TestPhase51RestAPI.test_12_upload_security_and_error_handling"
+      ]
+    },
+    "test_phase5_2_frontend.py": {
+      "count": 9,
+      "tests": [
+        "TestPhase52Frontend.test_01_root_renders_dashboard_html",
+        "TestPhase52Frontend.test_02_all_eleven_navigation_views_present",
+        "TestPhase52Frontend.test_03_all_static_assets_serve_successfully",
+        "TestPhase52Frontend.test_04_topbar_and_navigation_elements",
+        "TestPhase52Frontend.test_05_chart_canvases_exist",
+        "TestPhase52Frontend.test_06_hardware_limitation_truthfulness",
+        "TestPhase52Frontend.test_07_model_evaluation_sections",
+        "TestPhase52Frontend.test_08_dataset_laboratory_elements",
+        "TestPhase52Frontend.test_09_investigation_search_controls"
+      ]
+    },
+    "test_phase5_3_live_monitoring.py": {
+      "count": 14,
+      "tests": [
+        "TestPhase53LiveMonitoring.test_01_lifecycle_enum_values",
+        "TestPhase53LiveMonitoring.test_02_successful_host_ip_lifecycle",
+        "TestPhase53LiveMonitoring.test_03_capture_initialization_failure_to_error_state",
+        "TestPhase53LiveMonitoring.test_04_elevation_check_rejection",
+        "TestPhase53LiveMonitoring.test_05_builtin_ax211_wireless_monitor_rejection",
+        "TestPhase53LiveMonitoring.test_06_repeated_start_rejected_with_http_400",
+        "TestPhase53LiveMonitoring.test_07_repeated_stop_rejected_with_http_400",
+        "TestPhase53LiveMonitoring.test_08_candidate_interfaces_endpoint",
+        "TestPhase53LiveMonitoring.test_09_protocol_distribution_and_line_rates",
+        "TestPhase53LiveMonitoring.test_10_feature_separation_guarantee",
+        "TestPhase53LiveMonitoring.test_11_alert_conservation_and_suppression",
+        "TestPhase53LiveMonitoring.test_12_sse_event_subscription_and_broadcast",
+        "TestPhase53LiveMonitoring.test_13_dropped_packets_and_backpressure",
+        "TestPhase53LiveMonitoring.test_14_sse_endpoint_stream_and_keepalive"
+      ]
+    },
+    "test_phase5_4_pcap_dataset.py": {
+      "count": 23,
+      "tests": [
+        "TestPhase54PcapDataset.test_01_upload_valid_80211_pcap",
+        "TestPhase54PcapDataset.test_02_upload_corrupted_pcap_rejected",
+        "TestPhase54PcapDataset.test_03_upload_empty_pcap_rejected",
+        "TestPhase54PcapDataset.test_04_upload_oversized_file_rejected",
+        "TestPhase54PcapDataset.test_05_upload_invalid_extension_rejected",
+        "TestPhase54PcapDataset.test_06_path_traversal_sanitization",
+        "TestPhase54PcapDataset.test_07_reject_ethernet_pcap_for_wifi_replay",
+        "TestPhase54PcapDataset.test_08_start_pcap_replay_lifecycle",
+        "TestPhase54PcapDataset.test_09_pause_and_resume_replay",
+        "TestPhase54PcapDataset.test_10_speed_control_mapping",
+        "TestPhase54PcapDataset.test_11_session_isolation_and_state_reset",
+        "TestPhase54PcapDataset.test_12_no_concurrent_replay",
+        "TestPhase54PcapDataset.test_13_validate_valid_42_feature_csv",
+        "TestPhase54PcapDataset.test_14_validate_valid_7_feature_csv",
+        "TestPhase54PcapDataset.test_15_validate_valid_49_feature_csv",
+        "TestPhase54PcapDataset.test_16_validate_missing_columns_rejected",
+        "TestPhase54PcapDataset.test_17_validate_nan_and_inf_detection",
+        "TestPhase54PcapDataset.test_18_validate_data_leakage_detection",
+        "TestPhase54PcapDataset.test_19_host_ip_schema_separation",
+        "TestPhase54PcapDataset.test_20_labeled_dataset_evaluation",
+        "TestPhase54PcapDataset.test_21_unlabeled_dataset_no_fake_metrics",
+        "TestPhase54PcapDataset.test_22_level_b_channel_detector_evaluation",
+        "TestPhase54PcapDataset.test_23_provenance_and_model_invariance"
+      ]
+    },
+    "test_phase5_5_model_evaluation.py": {
+      "count": 21,
+      "tests": [
+        "TestPhase55ModelEvaluation.test_01_classification_metrics_exact_calculation",
+        "TestPhase55ModelEvaluation.test_02_zero_denominator_safe_handling",
+        "TestPhase55ModelEvaluation.test_03_single_class_roc_and_pr_curve_handling",
+        "TestPhase55ModelEvaluation.test_04_roc_auc_and_average_precision_valid",
+        "TestPhase55ModelEvaluation.test_05_label_normalization_and_unlabelled_masking",
+        "TestPhase55ModelEvaluation.test_06_ground_truth_labels_never_become_features",
+        "TestPhase55ModelEvaluation.test_07_level_a_pipeline_accepts_42_rejects_7_and_host",
+        "TestPhase55ModelEvaluation.test_08_level_b_pipeline_accepts_7_rejects_42",
+        "TestPhase55ModelEvaluation.test_09_host_ip_pipeline_isolation",
+        "TestPhase55ModelEvaluation.test_10_combined_dual_level_arbitration_evaluation",
+        "TestPhase55ModelEvaluation.test_11_per_attack_category_recall_metrics",
+        "TestPhase55ModelEvaluation.test_12_threshold_sensitivity_exploratory_sweep",
+        "TestPhase55ModelEvaluation.test_13_evaluations_overview_endpoint",
+        "TestPhase55ModelEvaluation.test_14_subresource_endpoints_retrieval",
+        "TestPhase55ModelEvaluation.test_15_comparison_engine_endpoint",
+        "TestPhase55ModelEvaluation.test_16_export_json_and_csv",
+        "TestPhase55ModelEvaluation.test_17_invalid_evaluation_id_returns_404",
+        "TestPhase55ModelEvaluation.test_18_model_and_preprocessor_hashes_unchanged",
+        "TestPhase55ModelEvaluation.test_19_continuous_scores_required_for_roc_and_pr",
+        "TestPhase55ModelEvaluation.test_20_curve_downsampling_preserves_underlying_auc_and_ap",
+        "TestPhase55ModelEvaluation.test_21_unlabeled_evaluation_no_fabricated_metrics"
+      ]
+    },
+    "test_phase5_6_adversarial_security.py": {
+      "count": 7,
+      "tests": [
+        "TestPhase56AdversarialSecurity.test_01_original_event_immutability_under_investigation_operations",
+        "TestPhase56AdversarialSecurity.test_02_multiple_investigations_concurrent_referencing",
+        "TestPhase56AdversarialSecurity.test_03_chain_of_custody_append_only_integrity",
+        "TestPhase56AdversarialSecurity.test_04_tamper_detection_and_replacement_prevention",
+        "TestPhase56AdversarialSecurity.test_05_report_snapshot_immutability",
+        "TestPhase56AdversarialSecurity.test_06_report_hash_reconciliation_json_and_csv",
+        "TestPhase56AdversarialSecurity.test_07_full_event_provenance_reconciliation"
+      ]
+    },
+    "test_phase5_6_investigation.py": {
+      "count": 14,
+      "tests": [
+        "TestPhase56Forensics.test_01_investigation_lifecycle_state_machine",
+        "TestPhase56Forensics.test_02_event_preservation_and_immutability",
+        "TestPhase56Forensics.test_03_multi_detector_and_suppression_distinction",
+        "TestPhase56Forensics.test_04_multi_dimensional_correlation_engine",
+        "TestPhase56Forensics.test_05_evidence_ingestion_and_post_storage_verification",
+        "TestPhase56Forensics.test_06_tamper_detection_and_download_safeguard",
+        "TestPhase56Forensics.test_07_evidence_versioning",
+        "TestPhase56Forensics.test_08_conservative_attribution_safeguards",
+        "TestPhase56Forensics.test_09_analyst_notes_version_history",
+        "TestPhase56Forensics.test_10_forensic_reports_json_and_csv",
+        "TestPhase56Forensics.test_11_rest_api_investigations_endpoints",
+        "TestPhase56Forensics.test_12_rest_api_correlation_and_event_linking",
+        "TestPhase56Forensics.test_13_rest_api_evidence_and_custody",
+        "TestPhase56Forensics.test_14_rest_api_reports_generation_and_download"
+      ]
+    }
+  }
+}

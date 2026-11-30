@@ -1,0 +1,5 @@
+partition,source_file_pairs,total_raw_files,total_cls_raw_bytes,total_atk_raw_bytes,total_cls_raw_rows,total_atk_raw_rows,processed_features_rows,processed_cls_rows,processed_atk_rows,unknown_truncated_rows,net_discrepancy,reconciliation_verdict
+reduced_train,1,2,886039551,885520384,1795575,1795575,1795575,1795575,1795575,0,0,FULLY_RECONCILED
+reduced_test,1,2,280706676,280494860,575643,575643,575643,575643,575643,0,0,FULLY_RECONCILED
+full_test,12,24,22598494758,21977030003,48524866,47207733,48524866,48524866,48524866,1317133,0,RECONCILED_WITH_DOCUMENTED_LIMITATIONS
+full_train,96,192,75532412478,75525722380,162375247,162375247,162375247,162375247,162375247,0,0,FULLY_RECONCILED

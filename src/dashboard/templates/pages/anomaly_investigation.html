@@ -1,0 +1,398 @@
+<!-- Page View: Anomaly Investigation & Forensic Reporting Centre (Phase 5.6) -->
+<div id="page-anomaly-investigation" class="page-view">
+    <!-- Top Incident Header & Workspace Toolbar -->
+    <div class="card" style="margin-bottom: 20px;">
+        <div class="card-body" style="padding: 16px 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+                <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+                    <div style="font-weight: 700; font-size: 16px; color: var(--text-bright); display: flex; align-items: center; gap: 8px;">
+                        <span>🛡️</span>
+                        <span>SOC Security Investigation Centre</span>
+                    </div>
+                    <div style="min-width: 260px;">
+                        <select id="inv-active-selector" class="form-select" style="font-weight: 600;">
+                            <option value="">Loading investigations...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                    <button id="inv-btn-new" class="btn btn-primary btn-sm">➕ New Investigation</button>
+                    <button id="inv-btn-correlate" class="btn btn-secondary btn-sm">⚡ Correlate Events</button>
+                    <div class="dropdown" style="display: inline-block;">
+                        <button id="inv-btn-export-menu" class="btn btn-secondary btn-sm">📥 Generate Report &#9662;</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Investigation Banner -->
+            <div id="inv-active-banner" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                <div style="display: flex; flex-direction: column; gap: 4px;">
+                    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                        <span id="inv-banner-id" style="font-family: monospace; font-size: 13px; color: var(--text-muted); font-weight: 600;">INV-SELECT</span>
+                        <h3 id="inv-banner-title" style="margin: 0; font-size: 16px; font-weight: 700; color: var(--text-bright);">Select or create an investigation</h3>
+                        <span id="inv-banner-status-badge" class="badge badge-info">OPEN</span>
+                        <span id="inv-banner-severity-badge" class="badge badge-medium">MEDIUM</span>
+                        <span id="inv-banner-priority-badge" class="badge badge-low">PRIORITY: MEDIUM</span>
+                    </div>
+                    <div style="font-size: 12px; color: var(--text-muted); display: flex; gap: 16px; flex-wrap: wrap;">
+                        <span>Lead: <strong id="inv-banner-analyst" style="color: var(--text-base);">SOC Analyst</strong></span>
+                        <span>Team: <strong id="inv-banner-team" style="color: var(--text-base);">SOC Tier 2</strong></span>
+                        <span>Opened: <strong id="inv-banner-created" style="color: var(--text-base);">-</strong></span>
+                        <span>Updated: <strong id="inv-banner-updated" style="color: var(--text-base);">-</strong></span>
+                    </div>
+                </div>
+
+                <!-- Lifecycle Quick Transition Controls -->
+                <div id="inv-lifecycle-controls" style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                    <!-- Injected dynamically via JS: e.g. Start Triage, Review, Conclude, Close, Reopen -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 8-Tab Workspace Navigation -->
+    <div style="margin-bottom: 20px; border-bottom: 1px solid var(--border-color); display: flex; gap: 4px; overflow-x: auto; background: rgba(15, 23, 42, 0.4); padding: 4px 6px; border-radius: 6px;">
+        <button class="btn btn-sm inv-tab-btn active" data-tab="overview">📊 Overview</button>
+        <button class="btn btn-sm inv-tab-btn" data-tab="timeline">⏱️ Timeline</button>
+        <button class="btn btn-sm inv-tab-btn" data-tab="events">📋 Events (<span id="inv-tab-event-count">0</span>)</button>
+        <button class="btn btn-sm inv-tab-btn" data-tab="evidence">🔒 Evidence (<span id="inv-tab-evidence-count">0</span>)</button>
+        <button class="btn btn-sm inv-tab-btn" data-tab="hypotheses">💡 Hypotheses (<span id="inv-tab-hyp-count">0</span>)</button>
+        <button class="btn btn-sm inv-tab-btn" data-tab="notes">📝 Analyst Notes (<span id="inv-tab-note-count">0</span>)</button>
+        <button class="btn btn-sm inv-tab-btn" data-tab="reports">📄 Reports (<span id="inv-tab-report-count">0</span>)</button>
+        <button class="btn btn-sm inv-tab-btn" data-tab="audit">📜 Audit History</button>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 1: OVERVIEW -->
+    <!-- ========================================== -->
+    <div id="inv-tab-pane-overview" class="inv-tab-pane" style="display: block;">
+        <!-- KPI Strip -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 20px;">
+            <div class="card" style="padding: 14px 18px; border-left: 4px solid var(--primary-color);">
+                <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; font-weight: 600;">Linked Events</div>
+                <div id="inv-overview-event-count" style="font-size: 24px; font-weight: 700; color: var(--text-bright); margin-top: 4px;">0</div>
+                <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Immutable records</div>
+            </div>
+            <div class="card" style="padding: 14px 18px; border-left: 4px solid #10b981;">
+                <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; font-weight: 600;">Verified Evidence</div>
+                <div id="inv-overview-evidence-count" style="font-size: 24px; font-weight: 700; color: #10b981; margin-top: 4px;">0</div>
+                <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">SHA-256 protected</div>
+            </div>
+            <div class="card" style="padding: 14px 18px; border-left: 4px solid #f59e0b;">
+                <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; font-weight: 600;">Active Hypotheses</div>
+                <div id="inv-overview-hyp-count" style="font-size: 24px; font-weight: 700; color: #f59e0b; margin-top: 4px;">0</div>
+                <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Conservative attribution</div>
+            </div>
+            <div class="card" style="padding: 14px 18px; border-left: 4px solid #8b5cf6;">
+                <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; font-weight: 600;">Analyst Notes</div>
+                <div id="inv-overview-note-count" style="font-size: 24px; font-weight: 700; color: #8b5cf6; margin-top: 4px;">0</div>
+                <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Version controlled</div>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px;">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">📝 Executive Summary & Findings</div>
+                    <button id="inv-btn-edit-summary" class="btn btn-secondary btn-sm">Edit</button>
+                </div>
+                <div class="card-body">
+                    <div id="inv-overview-summary-text" style="color: var(--text-base); font-size: 13px; line-height: 1.6; min-height: 80px; white-space: pre-wrap;">
+                        No summary provided yet.
+                    </div>
+
+                    <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border-color);">
+                        <strong style="font-size: 12px; color: var(--text-muted); text-transform: uppercase;">Conclusion Verdict:</strong>
+                        <div id="inv-overview-verdict-text" style="font-size: 14px; font-weight: 600; color: var(--text-bright); margin-top: 4px;">
+                            INSUFFICIENT EVIDENCE FOR ATTRIBUTION
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">⚙️ Metadata & Attribution</div>
+                </div>
+                <div class="card-body" style="font-size: 12px; display: flex; flex-direction: column; gap: 10px;">
+                    <div><strong>Assigned Team:</strong> <span id="inv-meta-team">SOC Tier 2</span></div>
+                    <div><strong>Lead Analyst:</strong> <span id="inv-meta-lead">SOC Analyst</span></div>
+                    <div><strong>Tags:</strong> <span id="inv-meta-tags">-</span></div>
+                    <div><strong>Created At:</strong> <span id="inv-meta-created">-</span></div>
+                    <div><strong>Last Updated:</strong> <span id="inv-meta-updated">-</span></div>
+                    <div><strong>Closed At:</strong> <span id="inv-meta-closed">-</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: TIMELINE -->
+    <!-- ========================================== -->
+    <div id="inv-tab-pane-timeline" class="inv-tab-pane" style="display: none;">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">⏱️ Unified Incident Chronology</div>
+                <button id="inv-btn-add-timeline" class="btn btn-secondary btn-sm">➕ Add Milestone</button>
+            </div>
+            <div class="card-body">
+                <div id="inv-timeline-list" style="display: flex; flex-direction: column; gap: 14px;">
+                    <div style="color: var(--text-muted); text-align: center; padding: 30px;">Loading timeline milestones...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: EVENTS (Preserving Existing Form/Table IDs) -->
+    <!-- ========================================== -->
+    <div id="inv-tab-pane-events" class="inv-tab-pane" style="display: none;">
+        <!-- Filter Card -->
+        <div class="card" style="margin-bottom: 20px;">
+            <div class="card-header">
+                <div class="card-title">🔍 Search & Filter Security Alerts</div>
+                <div style="display: flex; gap: 10px;">
+                    <button id="inv-btn-link-selected" class="btn btn-primary btn-sm" style="display: none;">Link Selected to Active Inv</button>
+                    <span class="badge badge-info">Indexed Event Store</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <form id="investigation-filter-form">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; align-items: flex-end;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label">Capture Source</label>
+                            <select id="inv-source-filter" class="form-select">
+                                <option value="">All Sources</option>
+                                <option value="HOST_IP">HOST_IP (Managed)</option>
+                                <option value="WIFI_80211">WIFI_80211 (Over-the-Air)</option>
+                                <option value="PCAP_REPLAY">PCAP_REPLAY</option>
+                                <option value="LIVE">LIVE</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label">Alert Severity</label>
+                            <select id="inv-severity-filter" class="form-select">
+                                <option value="">All Severities</option>
+                                <option value="CRITICAL">Critical</option>
+                                <option value="HIGH">High</option>
+                                <option value="MEDIUM">Medium</option>
+                                <option value="LOW">Low</option>
+                                <option value="INFO">Info</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label">Arbitration Decision</label>
+                            <select id="inv-decision-filter" class="form-select">
+                                <option value="">All Decisions</option>
+                                <option value="ATTACK_ALERT">Attack Vector (Alert)</option>
+                                <option value="CONFIRMED_ALERT">Confirmed Alert</option>
+                                <option value="VICTIM_DEGRADED">Victim Degraded (Suppressed)</option>
+                                <option value="SUSPICIOUS_FLOW">Suspicious Flow</option>
+                                <option value="NORMAL">Normal</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label">Min Anomaly Score</label>
+                            <input type="number" id="inv-score-filter" class="form-control" step="0.01" placeholder="e.g. -0.09">
+                        </div>
+
+                        <div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Filter Events</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Events Table Card -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">📋 Indexed Security Events Feed</div>
+                <div id="inv-pagination-info" style="font-size: 12px; color: var(--text-muted);">Showing 0 of 0 events</div>
+            </div>
+            <div class="card-body" style="padding: 0;">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 30px;"><input type="checkbox" id="inv-select-all-events"></th>
+                                <th>Event ID</th>
+                                <th>Timestamp</th>
+                                <th>Source</th>
+                                <th>Severity</th>
+                                <th>Decision</th>
+                                <th>Anomaly Score</th>
+                                <th>Suppression</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="investigation-events-tbody">
+                            <tr>
+                                <td colspan="9" class="text-center" style="padding: 30px; color: var(--text-muted);">
+                                    Loading security events...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination Bar -->
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; border-top: 1px solid var(--border-color); background: rgba(10, 17, 40, 0.3);">
+                    <button id="inv-prev-btn" class="btn btn-secondary btn-sm" disabled>&larr; Previous</button>
+                    <button id="inv-next-btn" class="btn btn-secondary btn-sm" disabled>Next &rarr;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 4: EVIDENCE & CHAIN OF CUSTODY -->
+    <!-- ========================================== -->
+    <div id="inv-tab-pane-evidence" class="inv-tab-pane" style="display: none;">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">🔒 Cryptographically Verified Evidence Registry</div>
+                <button id="inv-btn-upload-evidence" class="btn btn-primary btn-sm">➕ Ingest Evidence</button>
+            </div>
+            <div class="card-body" style="padding: 0;">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Evidence ID</th>
+                                <th>Title / Filename</th>
+                                <th>Type</th>
+                                <th>Size</th>
+                                <th>SHA-256 Hash</th>
+                                <th>Integrity Status</th>
+                                <th>Uploaded At</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inv-evidence-tbody">
+                            <tr>
+                                <td colspan="8" class="text-center" style="padding: 30px; color: var(--text-muted);">
+                                    No evidence items registered for this investigation.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 5: HYPOTHESES & ATTRIBUTION -->
+    <!-- ========================================== -->
+    <div id="inv-tab-pane-hypotheses" class="inv-tab-pane" style="display: none;">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">💡 Attack Hypotheses & Forensic Attribution</div>
+                <button id="inv-btn-new-hypothesis" class="btn btn-primary btn-sm">➕ Propose Hypothesis</button>
+            </div>
+            <div class="card-body">
+                <div style="background: rgba(30, 41, 59, 0.4); border-left: 4px solid var(--primary-color); padding: 12px 16px; margin-bottom: 20px; border-radius: 4px; font-size: 12px; color: var(--text-muted);">
+                    <strong>Forensic Attribution Principle:</strong> Unsupervised anomaly detection metrics identify deviations, not confirmed attack categories. 
+                    Hypotheses without direct frame/payload proof default to <code>INSUFFICIENT EVIDENCE FOR ATTRIBUTION</code>.
+                </div>
+                <div id="inv-hypotheses-container" style="display: flex; flex-direction: column; gap: 16px;">
+                    <div style="text-align: center; color: var(--text-muted); padding: 30px;">Loading hypotheses...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 6: ANALYST NOTES -->
+    <!-- ========================================== -->
+    <div id="inv-tab-pane-notes" class="inv-tab-pane" style="display: none;">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">📝 Version-Controlled Analyst Notes</div>
+                <button id="inv-btn-add-note" class="btn btn-primary btn-sm">➕ Add Note</button>
+            </div>
+            <div class="card-body">
+                <div id="inv-notes-container" style="display: flex; flex-direction: column; gap: 14px;">
+                    <div style="text-align: center; color: var(--text-muted); padding: 30px;">No notes recorded for this investigation.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 7: REPORTS (JSON & CSV IMMUTABLE SNAPSHOTS) -->
+    <!-- ========================================== -->
+    <div id="inv-tab-pane-reports" class="inv-tab-pane" style="display: none;">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">📄 Forensic Report Snapshots (JSON & CSV)</div>
+                <button id="inv-btn-generate-report" class="btn btn-primary btn-sm">⚡ Generate Report</button>
+            </div>
+            <div class="card-body" style="padding: 0;">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Report ID</th>
+                                <th>Title</th>
+                                <th>Type</th>
+                                <th>Format</th>
+                                <th>Generated At</th>
+                                <th>Author</th>
+                                <th>SHA-256 Digest</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inv-reports-tbody">
+                            <tr>
+                                <td colspan="8" class="text-center" style="padding: 30px; color: var(--text-muted);">
+                                    No reports generated yet for this investigation.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 8: AUDIT HISTORY -->
+    <!-- ========================================== -->
+    <div id="inv-tab-pane-audit" class="inv-tab-pane" style="display: none;">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">📜 Immutable Governance Audit Ledger</div>
+                <span class="badge badge-info">Append-Only Store</span>
+            </div>
+            <div class="card-body" style="padding: 0;">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Actor</th>
+                                <th>Action</th>
+                                <th>Entity Type</th>
+                                <th>Entity ID</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inv-audit-tbody">
+                            <tr>
+                                <td colspan="6" class="text-center" style="padding: 30px; color: var(--text-muted);">
+                                    Loading audit records...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

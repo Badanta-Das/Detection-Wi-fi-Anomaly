@@ -1,0 +1,81 @@
+{
+  "pipeline_stages": {
+    "stage_1_feature_ingestion": {
+      "status": "PASS",
+      "feature_count": 49,
+      "all_45_present": true
+    },
+    "stage_2_sanitization": {
+      "status": "PASS",
+      "nan_detected": true,
+      "inf_detected": true,
+      "rejection_enforced": true
+    },
+    "stage_3_model_scoring": {
+      "status": "PASS",
+      "isolation_forest_score": -0.20289418108484003,
+      "pca_reconstruction_error": 555.8634643554688,
+      "score_type": "continuous_anomaly_score"
+    },
+    "stage_4_threshold_decision": {
+      "status": "PASS",
+      "if_threshold_p95": 0.098488,
+      "pca_threshold_p95": 1.638549,
+      "if_alert": false,
+      "pca_alert": true
+    },
+    "stage_5_alert_deduplication": {
+      "status": "PASS",
+      "total_attack_frames": 100,
+      "emitted_alerts": 1,
+      "suppressed_alerts": 99,
+      "dampening_ratio": "99.0%"
+    }
+  },
+  "state_machine": {
+    "LIVE_CAPTURE_80211": {
+      "valid": true,
+      "hardware_eligibility": "REQUIRES_MONITOR_MODE",
+      "label_source": "hardware_capture",
+      "is_live": true
+    },
+    "LIVE_CAPTURE_ETHERNET": {
+      "valid": true,
+      "hardware_eligibility": "ETHERNET_PROMISCUOUS_ONLY",
+      "feature_status": "38_OF_45_MISSING",
+      "is_live": true
+    },
+    "PCAP_REPLAY": {
+      "valid": true,
+      "source": "pcap_file",
+      "is_live": false,
+      "requires_linktype": [
+        105,
+        127
+      ]
+    },
+    "AWID2_REPLAY": {
+      "valid": true,
+      "source": "parquet_file",
+      "is_live": false,
+      "feature_representation": "precomputed_45"
+    },
+    "SIMULATION": {
+      "valid": true,
+      "source": "synthetic_generator",
+      "is_live": false,
+      "label_source": "simulation"
+    },
+    "IDLE": {
+      "valid": true,
+      "source": "system_state",
+      "is_live": false
+    },
+    "CAPTURE_UNAVAILABLE": {
+      "valid": true,
+      "source": "system_state",
+      "is_live": false
+    }
+  },
+  "overall_status": "PASS"
+}

@@ -1,0 +1,64 @@
+{
+  "phase": "4.3",
+  "timestamp": "2026-11-15T15:07:28.951757",
+  "dataset_source": "D:\\Study\\Unsupervised Learning\\Datasets for projects\\AWID3 dataset\\CSV\\1.Deauth\\Deauth_0.csv",
+  "total_packets_evaluated": 10000,
+  "model_parameters": {
+    "level_a_model": "models/iforest_42feat.joblib",
+    "level_a_features_count": 42,
+    "level_a_calibrated_threshold": -0.08991366901484363,
+    "level_b_model": "models/channel_detector_7feat.joblib",
+    "level_b_features_count": 7,
+    "level_b_calibrated_threshold": -0.11230550004284434
+  },
+  "detection_counts": {
+    "raw_level_a_anomalies": 1490,
+    "raw_level_a_anomaly_rate_pct": 14.9,
+    "arbitrated_attack_alerts": 1283,
+    "arbitrated_attack_alert_rate_pct": 12.83,
+    "victim_degraded_total": 667,
+    "victim_degraded_without_level_a": 460,
+    "collateral_alarms_suppressed": 207,
+    "collateral_suppression_pct_of_raw": 13.89,
+    "nominal_pass_count": 8050
+  },
+  "conservation_audit": {
+    "raw_level_a_anomalies_logged": 1490,
+    "arbitrated_records_with_is_level_a_true": 1490,
+    "exact_conservation_verified": true,
+    "suppressed_records_persisted_in_raw_stream": true,
+    "suppressed_records_accessible_in_arbitrated_stream": true
+  },
+  "arbitration_rule_verification": {
+    "quiet_channel_rule": {
+      "rule": "When channel is quiet (is_channel_disrupted=False), Level A standalone governs.",
+      "verified": true
+    },
+    "disrupted_channel_vector_rule": {
+      "rule": "When channel is disrupted, frame confirmed as alert ONLY if genuine vector (Deauth/Disas/Reason 7/Seq Dup/Mgmt anomaly).",
+      "verified": true
+    },
+    "disrupted_channel_victim_rule": {
+      "rule": "Non-vector frames during disruption classified as VICTIM_DEGRADED, suppressing collateral false alarms.",
+      "verified": true
+    },
+    "victim_degradation_not_classified_as_attack": true
+  },
+  "sample_suppressed_event": {
+    "packet_id": 3,
+    "score_a": -0.009663088357789618,
+    "channel_state": "SUSPICIOUS_CHANNEL_DISRUPTION",
+    "decision": "VICTIM_DEGRADED",
+    "action": "SUPPRESSED_COLLATERAL",
+    "reason": "Packet tripped Level A threshold (Score=-0.0097), but contextual arbitration classified frame as degraded victim traffic collateral to active SUSPICIOUS_CHANNEL_DISRUPTION."
+  },
+  "sample_confirmed_alert": {
+    "packet_id": 1,
+    "score_a": 0.019503776111352455,
+    "channel_state": "SUSPICIOUS_CHANNEL_DISRUPTION",
+    "decision": "ATTACK_VECTOR",
+    "action": "CONFIRMED_ALERT",
+    "reason": "Attack vector confirmed during SUSPICIOUS_CHANNEL_DISRUPTION: Anomalous management frame."
+  },
+  "verdict": "PASS"
+}

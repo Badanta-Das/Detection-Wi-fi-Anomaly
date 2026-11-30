@@ -1,0 +1,4 @@
+evaluation_group,total_frames,attack_frames,normal_frames,roc_auc,average_precision,recall_p98_pct,fpr_p98_pct,precision_p98_pct
+Wi-Fi Layer 2 MAC Attacks,30458,394,30064,0.7971,0.0658,78.93,32.5,3.08
+Layer 7 Application Attacks,30000,7057,22943,0.8065,0.5214,75.53,28.81,44.64
+All Combined AWID3,60458,7451,53007,0.7678,0.2863,75.71,30.91,25.61

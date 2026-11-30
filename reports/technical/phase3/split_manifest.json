@@ -1,0 +1,104 @@
+{
+  "description": "AWID3 Controlled File-Based Splits for Unsupervised Anomaly Detection",
+  "train_splits_count": 5,
+  "validation_splits_count": 5,
+  "test_splits_count": 13,
+  "train_files": [
+    {
+      "category": "1.Deauth",
+      "split": "Deauth_0"
+    },
+    {
+      "category": "2.Disas",
+      "split": "Disas_0"
+    },
+    {
+      "category": "4.Rogue_AP",
+      "split": "RogueAP_0"
+    },
+    {
+      "category": "5.Krack",
+      "split": "Krack_0"
+    },
+    {
+      "category": "12.Evil_Twin",
+      "split": "Evil_Twin_0"
+    }
+  ],
+  "validation_files": [
+    {
+      "category": "1.Deauth",
+      "split": "Deauth_1"
+    },
+    {
+      "category": "2.Disas",
+      "split": "Disas_1"
+    },
+    {
+      "category": "4.Rogue_AP",
+      "split": "RogueAP_1"
+    },
+    {
+      "category": "5.Krack",
+      "split": "Krack_1"
+    },
+    {
+      "category": "12.Evil_Twin",
+      "split": "Evil_Twin_1"
+    }
+  ],
+  "test_files": [
+    {
+      "category": "1.Deauth",
+      "split": "Deauth_30"
+    },
+    {
+      "category": "2.Disas",
+      "split": "Disas_34"
+    },
+    {
+      "category": "3.(Re)Assoc",
+      "split": "(Re)Assoc_24"
+    },
+    {
+      "category": "4.Rogue_AP",
+      "split": "RogueAP_29"
+    },
+    {
+      "category": "5.Krack",
+      "split": "Krack_26"
+    },
+    {
+      "category": "6.Kr00k",
+      "split": "Kr00k_40"
+    },
+    {
+      "category": "7.SSH",
+      "split": "SSH_31"
+    },
+    {
+      "category": "8.Botnet",
+      "split": "Botnet_25"
+    },
+    {
+      "category": "9.Malware",
+      "split": "Malware_40"
+    },
+    {
+      "category": "10.SQL_Injection",
+      "split": "SQL_Injection_36"
+    },
+    {
+      "category": "11.SSDP",
+      "split": "SSDP_161"
+    },
+    {
+      "category": "12.Evil_Twin",
+      "split": "Evil_Twin_42"
+    },
+    {
+      "category": "13.Website_spoofing",
+      "split": "Website_spoofing_52"
+    }
+  ]
+}

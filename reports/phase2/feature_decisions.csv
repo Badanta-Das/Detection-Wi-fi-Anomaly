@@ -1,0 +1,42 @@
+original_column,functional_group,leakage_risk,decision,decision_reason
+frame.len,1_Frame,NONE - Standard 802.11 telemetry,Include,Core IEEE 802.11 protocol fields available across all captures
+frame.encap_type,1_Frame,LOW,Include,Valid protocol attribute
+frame.number,1_Frame,HIGH - Explicit target / file identifier,Exclude,Target or file metadata; causes direct data leakage
+data.len,1_Frame,LOW,Exclude,High missingness
+wlan.fc.type,2_Management,NONE - Standard 802.11 telemetry,Include,Core IEEE 802.11 protocol fields available across all captures
+wlan.fc.subtype,2_Management,NONE - Standard 802.11 telemetry,Include,Core IEEE 802.11 protocol fields available across all captures
+wlan.fixed.reason_code,2_Management,NONE - Protocol status code,Include,Explicit disconnection reason indicator; 0 on normal data frames
+wlan.fixed.capabilities.ess,2_Management,LOW,Exclude,High missingness
+wlan.fixed.capabilities.ibss,2_Management,LOW,Exclude,High missingness
+wlan.ssid,2_Management,MEDIUM - Device identifier / MAC specific,Include with caution,Do not use raw MAC strings directly in unsupervised model; use for transmitter grouping and stateful sequence tracking
+wlan.tag,2_Management,MEDIUM - Device identifier / MAC specific,Include with caution,Do not use raw MAC strings directly in unsupervised model; use for transmitter grouping and stateful sequence tracking
+wlan.tag.length,2_Management,MEDIUM - Device identifier / MAC specific,Include with caution,Do not use raw MAC strings directly in unsupervised model; use for transmitter grouping and stateful sequence tracking
+wlan.seq,3_Sequence_Retransmission,NONE - Standard 802.11 telemetry,Include,Core IEEE 802.11 protocol fields available across all captures
+wlan.fc.retry,3_Sequence_Retransmission,NONE - Standard 802.11 telemetry,Include,Core IEEE 802.11 protocol fields available across all captures
+wlan.fc.frag,3_Sequence_Retransmission,LOW,Include,Valid protocol attribute
+tcp.seq,3_Sequence_Retransmission,LOW - Layer 4 transport field,Exclude,High missingness in raw 802.11 captures; non-Wi-Fi layer
+tcp.seq_raw,3_Sequence_Retransmission,LOW - Layer 4 transport field,Exclude,High missingness in raw 802.11 captures; non-Wi-Fi layer
+frame.time_delta,4_Timing,NONE - Standard 802.11 telemetry,Include,Core IEEE 802.11 protocol fields available across all captures
+frame.time_relative,4_Timing,LOW,Include,Valid protocol attribute
+frame.time_epoch,4_Timing,LOW,Include,Valid protocol attribute
+wlan.duration,4_Timing,NONE - Standard 802.11 telemetry,Include,Core IEEE 802.11 protocol fields available across all captures
+wlan_radio.duration,4_Timing,LOW,Include,Valid protocol attribute
+wlan.fixed.timestamp,4_Timing,LOW,Exclude,High missingness
+radiotap.dbm_antsignal,5_Signal_Datarate,LOW - Sensor artifact,Include with caution,Unstandardized antenna string format in some files; wlan_radio.signal_dbm is preferred
+radiotap.datarate,5_Signal_Datarate,LOW - Radio telemetry,Include with caution,Missing in ~10-30% of frames; wlan_radio.data_rate is 100% complete
+wlan_radio.signal_dbm,5_Signal_Datarate,NONE - Pure physical layer observation,Include,"Standardized, 0% missing, reliable physical telemetry"
+wlan_radio.data_rate,5_Signal_Datarate,NONE - Pure physical layer observation,Include,"Standardized, 0% missing, reliable physical telemetry"
+wlan.fc.protected,6_Protocol_Flags,NONE - Standard 802.11 telemetry,Include,Core IEEE 802.11 protocol fields available across all captures
+wlan.fc.pwrmgt,6_Protocol_Flags,LOW,Include,Valid protocol attribute
+wlan.fc.moredata,6_Protocol_Flags,LOW,Include,Valid protocol attribute
+wlan.fc.order,6_Protocol_Flags,LOW,Include,Valid protocol attribute
+wlan.fcs.bad_checksum,6_Protocol_Flags,LOW,Exclude,High missingness
+wlan_rsna_eapol.keydes.msgnr,6_Protocol_Flags,LOW,Exclude,High missingness
+frame.time_delta_displayed,7_Traffic_Rate,LOW,Include,Valid protocol attribute
+tcp.time_delta,7_Traffic_Rate,LOW - Layer 4 transport field,Exclude,High missingness in raw 802.11 captures; non-Wi-Fi layer
+udp.time_delta,7_Traffic_Rate,LOW - Layer 4 transport field,Exclude,High missingness in raw 802.11 captures; non-Wi-Fi layer
+wlan.sa,8_Address_Communication,MEDIUM - Device identifier / MAC specific,Include with caution,Do not use raw MAC strings directly in unsupervised model; use for transmitter grouping and stateful sequence tracking
+wlan.da,8_Address_Communication,MEDIUM - Device identifier / MAC specific,Include with caution,Do not use raw MAC strings directly in unsupervised model; use for transmitter grouping and stateful sequence tracking
+wlan.ta,8_Address_Communication,MEDIUM - Device identifier / MAC specific,Include with caution,Do not use raw MAC strings directly in unsupervised model; use for transmitter grouping and stateful sequence tracking
+wlan.ra,8_Address_Communication,MEDIUM - Device identifier / MAC specific,Include with caution,Do not use raw MAC strings directly in unsupervised model; use for transmitter grouping and stateful sequence tracking
+wlan.bssid,8_Address_Communication,MEDIUM - Device identifier / MAC specific,Include with caution,Do not use raw MAC strings directly in unsupervised model; use for transmitter grouping and stateful sequence tracking

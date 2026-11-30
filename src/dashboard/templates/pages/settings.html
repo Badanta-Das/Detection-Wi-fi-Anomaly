@@ -1,0 +1,54 @@
+<!-- Page View: Settings -->
+<div id="page-settings" class="page-view">
+    <div class="card" style="max-width: 750px;">
+        <div class="card-header">
+            <div class="card-title">⚙️ Cybersecurity Monitoring Engine Configuration</div>
+            <span class="badge badge-info">Persistent State</span>
+        </div>
+        <div class="card-body">
+            <form id="settings-form">
+                <div class="form-group">
+                    <label class="form-label">Level A Wi-Fi Isolation Forest Cutoff Threshold</label>
+                    <input type="number" id="setting-level-a-thresh" class="form-control" step="0.000001" required>
+                    <small style="color: var(--text-muted);">Calibrated on AWID3 validation set (Default: -0.089914)</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Level B Channel Disruption Detector Cutoff Threshold</label>
+                    <input type="number" id="setting-level-b-thresh" class="form-control" step="0.000001" required>
+                    <small style="color: var(--text-muted);">Calibrated on channel sliding windows (Default: -0.112306)</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Host Flow Anomaly Cutoff Threshold</label>
+                    <input type="number" id="setting-host-thresh" class="form-control" step="0.000001" required>
+                    <small style="color: var(--text-muted);">Pipeline B host statistical baseline threshold (Default: -0.100000)</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Max File Upload Limit (MB)</label>
+                    <input type="number" id="setting-max-upload" class="form-control" min="10" max="1000" required>
+                    <small style="color: var(--text-muted);">Dataset laboratory maximum allowed file size</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Active Monitoring Interface Alias</label>
+                    <input type="text" id="setting-interface" class="form-control" required>
+                    <small style="color: var(--text-muted);">Physical adapter interface name on Windows (Default: Wi-Fi)</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Dashboard Visual Theme</label>
+                    <select id="setting-theme" class="form-select">
+                        <option value="dark_soc">Cybersecurity SOC Dark (Default)</option>
+                        <option value="midnight_navy">Midnight Navy</option>
+                    </select>
+                </div>
+
+                <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border-color); display: flex; justify-content: flex-end;">
+                    <button type="submit" class="btn btn-primary">💾 Save Configuration</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

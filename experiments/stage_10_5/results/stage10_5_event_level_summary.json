@@ -1,0 +1,19 @@
+{
+  "total_episodes_evaluated": 20,
+  "episodes_detected": 20,
+  "episodes_missed": 0,
+  "event_level_recall_pct": 100.0,
+  "exact_clopper_pearson_95_ci_pct": [
+    83.16,
+    100.0
+  ],
+  "median_detection_delay_sec": 0.0231,
+  "mean_detection_delay_sec": 0.5115,
+  "p95_detection_delay_sec": 3.2104,
+  "iqr_detection_delay_sec": [
+    0.0,
+    0.2392
+  ],
+  "session_independence_verdict": "Single Physical Session (reduced_test_1). Episodes are chronologically distinct injection bursts, NOT 20 independent capture networks.",
+  "statistical_maturity": "PRELIMINARY (N=20 sample size limits lower bound to 83.16%; cannot be deemed conclusive without multi-session cross-environment expansion)"
+}

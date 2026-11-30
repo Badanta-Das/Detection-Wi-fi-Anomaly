@@ -1,0 +1,7 @@
+target_load_pkts_s,processed_packets,effective_throughput_pkts_s,p50_latency_ms,p95_latency_ms,max_queue_depth,dropped_packets,stability_status
+100,144,96.6,71.87,131.05,8,0,STABLE
+500,710,473.5,147.31,252.18,86,0,STABLE
+1000,1416,915.4,287.14,599.56,571,0,STABLE
+5000,4000,3509.8,507.26,678.02,3400,0,STABLE
+10000,4000,4986.2,404.64,410.2,3894,0,STABLE
+20000,4000,7010.8,281.64,365.08,3663,0,STABLE

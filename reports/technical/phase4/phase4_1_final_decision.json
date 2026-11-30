@@ -1,0 +1,73 @@
+{
+  "phase": "4.1",
+  "phase_name": "Streaming Performance & Reliability Hardening",
+  "timestamp": "2026-11-15T14:15:00.000000",
+  "status": "COMPLETED",
+  "dashboard_integration_ready": true,
+  "recommended_batch_size": 64,
+  "max_sustainable_throughput_pps": 3295.0,
+  "baseline_throughput_pps": 93.8,
+  "throughput_speedup": 35.13,
+  "latency_metrics_us": {
+    "single_sample_mean_us": 10633.2,
+    "micro_batch_mean_us": 297.9,
+    "micro_batch_p50_us": 128.8,
+    "micro_batch_p95_us": 161.3,
+    "micro_batch_p99_us": 10418.3
+  },
+  "load_test_summary": {
+    "test_rates_pps": [100, 500, 1000, 2000, 5000],
+    "zero_loss_sustainable_rate_pps": 2000.0,
+    "peak_processing_rate_under_flood_pps": 3071.8,
+    "queue_capacity_packets": 10000,
+    "peak_memory_rss_mb": 210.55
+  },
+  "feature_equivalence_stress": {
+    "total_packets_evaluated": 120000,
+    "categories_evaluated": [
+      "1.Deauth",
+      "2.Disas",
+      "3.(Re)Assoc",
+      "4.Rogue_AP",
+      "11.SSDP",
+      "13.Website_spoofing"
+    ],
+    "schema_features_count": 49,
+    "bitwise_exact_features_count": 48,
+    "tolerated_float_precision_features_count": 1,
+    "mismatches_above_1e3_non_rate": 0,
+    "status": "PASSED"
+  },
+  "logging_integrity": {
+    "schema_completeness": "19/19 fields present in 100% of records",
+    "raw_anomaly_cross_reference_match": true,
+    "intra_run_timestamp_monotonicity": "100.0% verified",
+    "intra_run_packet_id_uniqueness": "100.0% verified",
+    "decision_reason_coverage": "100.0% non-empty across all arbitration actions",
+    "graceful_shutdown_flush_verified": true,
+    "lost_events_on_shutdown": 0
+  },
+  "critical_limitations": [
+    "Native Windows NDIS Wi-Fi drivers do not support raw IEEE 802.11 monitor mode without specialized Npcap/AirPcap drivers; production Windows deployment relies on PCAP replay or dedicated sensor appliances.",
+    "Hardware Radiotap PHY metadata (signal_dbm, datarate) is often omitted by standard consumer network adapters, triggering default fallback values (-65.0 dBm, 24.0 Mbps); MetadataQualityTracker must be monitored in production.",
+    "Single-sample inference mode is strictly limited to <= 94 pps; all production ingest pipelines must operate with micro-batching enabled (recommended B=64).",
+    "Traffic bursts exceeding 3,300 pps sustained for longer than 3 seconds will exhaust the 10,000-frame bounded queue and initiate deliberate backpressure frame shedding."
+  ],
+  "outstanding_risks": [
+    "Inter-run log file append: EventLogger opens files in append mode ('a'), meaning multiple re-runs append duplicate packet IDs unless log rotation or session UUID partitioning is configured.",
+    "Time-window feature responsiveness: Level B 10-second deauth count retains attack history for 10 seconds post-incident, temporarily maintaining victim degraded status after flood cessation.",
+    "Network jitter at ultra-low traffic rates (< 5 pps) can introduce minor latency in filling a batch of 64 frames unless a periodic time-based flush timer is active."
+  ],
+  "deliverables_manifest": [
+    "reports/phase4/phase4_1_performance_optimization.md",
+    "reports/phase4/phase4_1_load_test_results.md",
+    "reports/phase4/phase4_1_feature_equivalence_stress.md",
+    "reports/phase4/phase4_1_event_integrity.md",
+    "reports/phase4/phase4_1_final_decision.json",
+    "src/inference/batch_model_runner.py",
+    "scripts/run_batch_benchmark.py",
+    "scripts/run_load_test.py",
+    "scripts/run_feature_equivalence_stress.py",
+    "scripts/verify_event_integrity.py"
+  ]
+}

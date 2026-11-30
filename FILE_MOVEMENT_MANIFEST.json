@@ -1,0 +1,186 @@
+{
+  "metadata": {
+    "timestamp": 1795628817.6243973,
+    "date": "2026-11-25",
+    "project": "Unsupervised Wi-Fi Network Anomaly Detection SOC Platform",
+    "operation": "PROJECT_DIRECTORY_REORGANIZATION",
+    "total_movements": 25
+  },
+  "movements": [
+    {
+      "source": "analysis/02_feature_audit.py",
+      "destination": "analysis/feature_engineering/02_feature_audit.py",
+      "action": "MOVED",
+      "category": "analysis_feature_engineering",
+      "reason": "Consolidated into analysis/feature_engineering"
+    },
+    {
+      "source": "analysis/02_feature_engineering.py",
+      "destination": "analysis/feature_engineering/02_feature_engineering.py",
+      "action": "MOVED",
+      "category": "analysis_feature_engineering",
+      "reason": "Consolidated into analysis/feature_engineering"
+    },
+    {
+      "source": "analysis/02_preprocessing_validation.py",
+      "destination": "analysis/preprocessing/02_preprocessing_validation.py",
+      "action": "MOVED",
+      "category": "analysis_preprocessing",
+      "reason": "Consolidated into analysis/preprocessing"
+    },
+    {
+      "source": "analysis/audit_phase2_verification.py",
+      "destination": "analysis/validation/audit_phase2_verification.py",
+      "action": "MOVED",
+      "category": "analysis_validation",
+      "reason": "Consolidated into analysis/validation"
+    },
+    {
+      "source": "scripts/scratch_investigate.py",
+      "destination": "analysis/utilities/scratch_investigate.py",
+      "action": "MOVED",
+      "category": "analysis_utilities",
+      "reason": "Consolidated utility script"
+    },
+    {
+      "source": "scripts/check_discrepancies.py",
+      "destination": "analysis/utilities/check_discrepancies.py",
+      "action": "MOVED",
+      "category": "analysis_utilities",
+      "reason": "Consolidated utility script"
+    },
+    {
+      "source": "scripts/check_last_splits.py",
+      "destination": "analysis/utilities/check_last_splits.py",
+      "action": "MOVED",
+      "category": "analysis_utilities",
+      "reason": "Consolidated utility script"
+    },
+    {
+      "source": "scripts/check_non_50k.py",
+      "destination": "analysis/utilities/check_non_50k.py",
+      "action": "MOVED",
+      "category": "analysis_utilities",
+      "reason": "Consolidated utility script"
+    },
+    {
+      "source": "scripts/check_other_blanks.py",
+      "destination": "analysis/utilities/check_other_blanks.py",
+      "action": "MOVED",
+      "category": "analysis_utilities",
+      "reason": "Consolidated utility script"
+    },
+    {
+      "source": "scripts/print_actual_cols.py",
+      "destination": "analysis/utilities/print_actual_cols.py",
+      "action": "MOVED",
+      "category": "analysis_utilities",
+      "reason": "Consolidated utility script"
+    },
+    {
+      "source": "scripts/test_pool.py",
+      "destination": "analysis/utilities/test_pool.py",
+      "action": "MOVED",
+      "category": "analysis_utilities",
+      "reason": "Consolidated utility script"
+    },
+    {
+      "source": "scripts/test_full_file.py",
+      "destination": "analysis/utilities/test_full_file.py",
+      "action": "MOVED",
+      "category": "analysis_utilities",
+      "reason": "Consolidated utility script"
+    },
+    {
+      "source": "scripts/inspect_awid3.py",
+      "destination": "analysis/utilities/inspect_awid3.py",
+      "action": "MOVED",
+      "category": "analysis_utilities",
+      "reason": "Consolidated utility script"
+    },
+    {
+      "source": "scripts/inspect_verified_features.py",
+      "destination": "analysis/utilities/inspect_verified_features.py",
+      "action": "MOVED",
+      "category": "analysis_utilities",
+      "reason": "Consolidated utility script"
+    },
+    {
+      "source": "scripts/inspect_raw_nan_labels.py",
+      "destination": "analysis/utilities/inspect_raw_nan_labels.py",
+      "action": "MOVED",
+      "category": "analysis_utilities",
+      "reason": "Consolidated utility script"
+    },
+    {
+      "source": "scripts/inspect_attack_split_ranges.py",
+      "destination": "analysis/utilities/inspect_attack_split_ranges.py",
+      "action": "MOVED",
+      "category": "analysis_utilities",
+      "reason": "Consolidated utility script"
+    },
+    {
+      "source": "scripts/inspect_file_purity.py",
+      "destination": "analysis/utilities/inspect_file_purity.py",
+      "action": "MOVED",
+      "category": "analysis_utilities",
+      "reason": "Consolidated utility script"
+    },
+    {
+      "source": "scripts/inspect_score_distributions.py",
+      "destination": "analysis/utilities/inspect_score_distributions.py",
+      "action": "MOVED",
+      "category": "analysis_utilities",
+      "reason": "Consolidated utility script"
+    },
+    {
+      "source": "scripts/inspect_fp_features.py",
+      "destination": "analysis/utilities/inspect_fp_features.py",
+      "action": "MOVED",
+      "category": "analysis_utilities",
+      "reason": "Consolidated utility script"
+    },
+    {
+      "source": "scripts/investigate_distribution_shift.py",
+      "destination": "analysis/utilities/investigate_distribution_shift.py",
+      "action": "MOVED",
+      "category": "analysis_utilities",
+      "reason": "Consolidated utility script"
+    },
+    {
+      "source": "scripts/investigate_32_discrepancy.py",
+      "destination": "analysis/utilities/investigate_32_discrepancy.py",
+      "action": "MOVED",
+      "category": "analysis_utilities",
+      "reason": "Consolidated utility script"
+    },
+    {
+      "source": "data/processed/processing_manifest.json",
+      "destination": "data/manifests/processing_manifest.json",
+      "action": "COPIED_TO_CONSOLIDATED",
+      "category": "data_manifests",
+      "reason": "Preserved in data/processed while establishing clean target data/manifests"
+    },
+    {
+      "source": "data/evidence/INV-* (32 directories)",
+      "destination": "evidence/integration/INV-*",
+      "action": "CONSOLIDATED",
+      "category": "evidence_integration",
+      "reason": "Consolidated under target evidence/integration structure"
+    },
+    {
+      "source": "data/backups/phase5_7_baseline/*",
+      "destination": "backups/baseline/*",
+      "action": "CONSOLIDATED",
+      "category": "backups_baseline",
+      "reason": "Consolidated under target backups/baseline structure"
+    },
+    {
+      "source": "data/backups/dashboard_backup_*.db",
+      "destination": "backups/dashboard/*",
+      "action": "CONSOLIDATED",
+      "category": "backups_dashboard",
+      "reason": "Consolidated under target backups/dashboard structure"
+    }
+  ]
+}

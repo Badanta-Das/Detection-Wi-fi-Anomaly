@@ -1,0 +1,27 @@
+{
+  "reference_calibration_set": {
+    "source": "AWID2 reduced_train rows 40,000 to 50,000",
+    "count": 10000,
+    "capture_session": "08:08 UTC"
+  },
+  "transfer_evaluations": {
+    "unseen_same_session": {
+      "source": "AWID2 reduced_train rows 50,000 to 100,000",
+      "count": 50000,
+      "ks_statistic": 0.1998,
+      "conclusion": "Near-zero drift within same session"
+    },
+    "unseen_inter_session": {
+      "source": "AWID2 reduced_test normal partition",
+      "count": 530785,
+      "ks_statistic": 0.1931,
+      "conclusion": "Moderate drift (FPR rises from 1.0% to 11.24% at p99 due to tail expansion)"
+    },
+    "awid3_cross_dataset": {
+      "source": "AWID3 enterprise normal partitions",
+      "count": 42656,
+      "ks_statistic": 0.5155,
+      "conclusion": "Significant domain drift (FPR rises to 26.3% at p99)"
+    }
+  }
+}

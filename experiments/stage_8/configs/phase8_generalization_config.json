@@ -1,0 +1,10 @@
+{
+  "awid2_train_records": 40000,
+  "awid3_train_records": 39988,
+  "awid2_test_records": 60000,
+  "awid3_test_records": 37370,
+  "features_evaluated": [
+    "45 Harmonized Features",
+    "Category A Invariant Features"
+  ]
+}

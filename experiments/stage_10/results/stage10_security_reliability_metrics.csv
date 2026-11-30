@@ -1,0 +1,9 @@
+category,test_name,measured_value,unit,threshold_limit,status,notes
+Memory Stability,100k_Packet_RSS_Growth,1.87,MB,< 50.0 MB,PASS,"Initial: 196.7MB, Final: 198.6MB, Leak Rate: 19.58 B/pkt"
+Input Validation & Fuzzing,Malformed_Packet_Fuzzing_Suite,100.0,%,100.0%,PASS,"Tested 13 adversarial cases: negative lens, invalid MACs, seq overflow, negative deltas"
+Resource Bounding,20k_Unique_MAC_Exhaustion,6.73,MB,< 30.0 MB,PASS,"Evaluated state dictionary expansion under 20,000 distinct source addresses"
+Incident Cache Defense,Incident_Cache_Max_Size_Cap,500.0,entries,<= 500,PASS,"Tested 10,000 burst triggers across 2,000 keys; LRU eviction=9500"
+Queue Safety,Bounded_Queue_Overflow_Protection,5000.0,packets,<= 5000,PASS,Queue maxsize=5000 strictly enforced with non-blocking drop (5000 dropped under flood)
+Concurrency & Safety,MultiThread_Inference_Determinism,0.0,max abs diff,< 1e-6,PASS,Tested 4 concurrent worker threads on shared model instances; score divergence = 0.00e+00
+CPU Profiling,Pipeline_Latency_Per_Packet,163.09,microseconds,< 1000 us (1 ms),PASS,Total time for 5k packets = 815.5 ms
+CPU Profiling,Max_Single_Core_Throughput,6131.5,pkts/sec,> 2000 pkts/sec,PASS,"Component breakdown: Feat=98.1%, IF=1.6%, PCA=0.1%"

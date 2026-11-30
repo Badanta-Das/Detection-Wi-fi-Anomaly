@@ -1,0 +1,100 @@
+<!-- Page View: Nearby 802.11 Wi-Fi Monitoring -->
+<div id="page-wifi-monitoring" class="page-view">
+    <!-- Hardware Limitation Banner -->
+    <div class="alert-box warning">
+        <div style="font-size: 20px;">⚠️</div>
+        <div>
+            <strong>Hardware & Driver Boundary Notice:</strong>
+            <div id="wifi-hardware-explanation" style="margin-top: 4px; font-size: 13px;">
+                The built-in Intel(R) Wi-Fi 6E AX211 160MHz adapter operating under Windows 11 NDIS 6.x does not support raw 802.11 monitor mode. 
+                Live over-the-air monitoring requires an external compatible USB Wi-Fi adapter (e.g. MediaTek MT7612U / Realtek RTL8812AU). 
+                <strong>Offline 802.11 PCAP replay and AWID3 dataset laboratory are fully active and operational.</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pipeline Architecture Grid -->
+    <div class="grid-2col">
+        <!-- Level A Card -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">🔬 Level A: Packet-Level Isolation Forest</div>
+                <div id="wifi-level-a-status"><span class="badge badge-normal">LOADED</span></div>
+            </div>
+            <div class="card-body">
+                <p style="color: var(--text-secondary); margin-bottom: 14px; font-size: 13px;">
+                    Evaluates individual 802.11 MAC header fields, PHY attributes, sequence gap distributions, and sliding packet-count windows across <strong>42 engineered features</strong>.
+                </p>
+                <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px;">
+                    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 6px;">
+                        <span>Feature Dimension</span>
+                        <strong>42 Features</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 6px;">
+                        <span>Calibrated Threshold</span>
+                        <code id="wifi-level-a-thresh">-0.089914</code>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 6px;">
+                        <span>Baseline Model</span>
+                        <span>AWID3 Trained iForest</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level B Card -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">📡 Level B: Channel Disruption Detector</div>
+                <div id="wifi-level-b-status"><span class="badge badge-normal">LOADED</span></div>
+            </div>
+            <div class="card-body">
+                <p style="color: var(--text-secondary); margin-bottom: 14px; font-size: 13px;">
+                    Monitors multi-second sliding time windows (1s, 5s, 10s) across <strong>7 channel-level features</strong> to detect macroscopic channel flooding and deauthentication storms.
+                </p>
+                <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px;">
+                    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 6px;">
+                        <span>Feature Dimension</span>
+                        <strong>7 Features</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 6px;">
+                        <span>Calibrated Threshold</span>
+                        <code id="wifi-level-b-thresh">-0.112306</code>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 6px;">
+                        <span>Monitor Mode Status</span>
+                        <span id="wifi-monitor-mode-cap"><span class="badge badge-critical">UNSUPPORTED ON BUILT-IN NIC</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contextual Arbitration Architecture Card -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">⚖️ Contextual Arbitration & False-Positive Elimination</div>
+            <span class="badge badge-info">Phase 3.2 Dual Detector</span>
+        </div>
+        <div class="card-body">
+            <p style="color: var(--text-secondary); font-size: 13px; line-height: 1.6;">
+                During high-rate 802.11 denial-of-service attacks (e.g., Deauth/Disassoc flooding), legitimate background traffic suffers sequence gaps and timing delays caused by frame collisions. 
+                Conventional single-level detectors trip millions of false alarms on these benign frames.
+            </p>
+            <div style="margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+                <div style="background: rgba(10, 17, 40, 0.5); padding: 14px; border-radius: var(--border-radius-sm); border: 1px solid var(--border-color);">
+                    <div style="font-weight: 600; color: #f87171; margin-bottom: 6px;">ATTACK_VECTOR Alert</div>
+                    <div style="font-size: 12px; color: var(--text-secondary);">
+                        Emitted when a frame is confirmed as the root cause of disruption (e.g., spoofed Deauth/Disas management frames, anomalous duplicates).
+                    </div>
+                </div>
+                <div style="background: rgba(10, 17, 40, 0.5); padding: 14px; border-radius: var(--border-radius-sm); border: 1px solid var(--border-color);">
+                    <div style="font-weight: 600; color: #60a5fa; margin-bottom: 6px;">VICTIM_DEGRADED Suppression</div>
+                    <div style="font-size: 12px; color: var(--text-secondary);">
+                        Benign background frames (Data/Control) exhibiting sequence anomalies due to channel collateral degradation are classified as victim traffic, eliminating false-positive alarms!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

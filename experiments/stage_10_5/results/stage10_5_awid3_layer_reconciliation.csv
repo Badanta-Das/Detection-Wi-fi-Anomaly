@@ -1,0 +1,4 @@
+evaluation_stratum,total_frames,attack_frames,normal_frames,attack_prevalence_pct,roc_auc,recall_p98_pct,fpr_p98_pct,domain_transfer_verdict,mechanistic_explanation
+"Layer 2 Wi-Fi MAC Attacks (Deauth, Disas, Rogue AP, Krack)",30458,394,30064,1.29,0.7133,78.93,32.5,VALIDATED ZERO-SHOT GENERALIZATION,"Invariant Category A features (frame types, sequence delta mod 4096, retries) successfully transfer across 802.11 generations."
+"Layer 7 True Application Injections (SQLi, Malware, SSH Brute Force)",15000,1857,13143,12.38,0.7012,18.09,10.37,DOMAIN BLINDSPOT (Payload Encrypted),"WPA2 encryption conceals HTTP/SQL payloads. 802.11 MAC headers contain standard DATA frame flags, resulting in low detection (18.4%)."
+All Combined AWID3 Evaluation Set,60458,7451,53007,12.32,0.7678,75.71,30.91,PARTIAL ZERO-SHOT (Layer 2 Only),"Model must be scoped and labeled exclusively as a Wi-Fi Layer 2 Anomaly Detector, not an enterprise L7 IDS."

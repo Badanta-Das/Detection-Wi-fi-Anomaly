@@ -1,0 +1,218 @@
+{
+  "title": "Stage 2.0.2 Source Dataset Compatibility & Path Resolution Audit",
+  "source_base_dir": "D:\\Study\\Unsupervised Learning\\Datasets for projects\\DATASET",
+  "total_partitions_configured": 4,
+  "partitions_evaluated": {
+    "reduced_test": {
+      "cls_dir": "D:\\Study\\Unsupervised Learning\\Datasets for projects\\DATASET\\AWID-CLS-R-Tst\\AWID-CLS-R-Tst",
+      "atk_dir": "D:\\Study\\Unsupervised Learning\\Datasets for projects\\DATASET\\AWID-ATK-R-Tst\\AWID-ATK-R-Tst",
+      "cls_dir_exists": true,
+      "atk_dir_exists": true,
+      "expected_file_count": 1,
+      "cls_files_found": 1,
+      "atk_files_found": 1,
+      "sample_checks": [
+        {
+          "file_id": "1",
+          "cls_col_count": 155,
+          "atk_col_count": 155,
+          "expected_col_count": 155,
+          "cols_match_155": true,
+          "sample_col_46_datarate": "54",
+          "sample_col_60_signal_dbm": "-25",
+          "sample_col_154_label_cls": "normal",
+          "sample_col_154_label_atk": "normal"
+        }
+      ]
+    },
+    "reduced_train": {
+      "cls_dir": "D:\\Study\\Unsupervised Learning\\Datasets for projects\\DATASET\\AWID-CLS-R-Trn\\AWID-CLS-R-Trn",
+      "atk_dir": "D:\\Study\\Unsupervised Learning\\Datasets for projects\\DATASET\\AWID-ATK-R-Trn\\AWID-ATK-R-Trn",
+      "cls_dir_exists": true,
+      "atk_dir_exists": true,
+      "expected_file_count": 1,
+      "cls_files_found": 1,
+      "atk_files_found": 1,
+      "sample_checks": [
+        {
+          "file_id": "1",
+          "cls_col_count": 155,
+          "atk_col_count": 155,
+          "expected_col_count": 155,
+          "cols_match_155": true,
+          "sample_col_46_datarate": "1",
+          "sample_col_60_signal_dbm": "-47",
+          "sample_col_154_label_cls": "normal",
+          "sample_col_154_label_atk": "normal"
+        }
+      ]
+    },
+    "full_test": {
+      "cls_dir": "D:\\Study\\Unsupervised Learning\\Datasets for projects\\DATASET\\AWID-CLS-F-Tst\\AWID-CLS-F-Tst",
+      "atk_dir": "D:\\Study\\Unsupervised Learning\\Datasets for projects\\DATASET\\AWID-ATK-F-Tst\\AWID-ATK-F-Tst",
+      "cls_dir_exists": true,
+      "atk_dir_exists": true,
+      "expected_file_count": 12,
+      "cls_files_found": 12,
+      "atk_files_found": 12,
+      "sample_checks": [
+        {
+          "file_id": "1",
+          "cls_col_count": 155,
+          "atk_col_count": 155,
+          "expected_col_count": 155,
+          "cols_match_155": true,
+          "sample_col_46_datarate": "54",
+          "sample_col_60_signal_dbm": "-50",
+          "sample_col_154_label_cls": "normal",
+          "sample_col_154_label_atk": "normal"
+        }
+      ]
+    },
+    "full_train": {
+      "cls_dir": "D:\\Study\\Unsupervised Learning\\Datasets for projects\\DATASET\\AWID-CLS-F-Trn\\AWID-CLS-F-Trn",
+      "atk_dir": "D:\\Study\\Unsupervised Learning\\Datasets for projects\\DATASET\\AWID-ATK-F-Trn\\AWID-ATK-F-Trn",
+      "cls_dir_exists": true,
+      "atk_dir_exists": true,
+      "expected_file_count": 96,
+      "cls_files_found": 96,
+      "atk_files_found": 96,
+      "sample_checks": [
+        {
+          "file_id": "1",
+          "cls_col_count": 155,
+          "atk_col_count": 155,
+          "expected_col_count": 155,
+          "cols_match_155": true,
+          "sample_col_46_datarate": "24",
+          "sample_col_60_signal_dbm": "-67",
+          "sample_col_154_label_cls": "normal",
+          "sample_col_154_label_atk": "normal"
+        }
+      ]
+    }
+  },
+  "failed_command_investigation": {
+    "attempted_shallow_path": "D:\\Study\\Unsupervised Learning\\Datasets for projects\\DATASET\\AWID-CLS-R-Tst\\1",
+    "shallow_path_exists": false,
+    "actual_nested_path": "D:\\Study\\Unsupervised Learning\\Datasets for projects\\DATASET\\AWID-CLS-R-Tst\\AWID-CLS-R-Tst\\1",
+    "actual_nested_path_exists": true,
+    "root_cause_explanation": "The archive tar.gz was extracted creating a nested directory structure: 'AWID-CLS-R-Tst/AWID-CLS-R-Tst/1' instead of 'AWID-CLS-R-Tst/1'. When the earlier ad-hoc script attempted to open 'AWID-CLS-R-Tst/1', the OS threw FileNotFoundError [Errno 2]. This led to a temporary concern that Col 46 and Col 60 were missing. Upon resolving the correct nested path in config.py, all 110 file pairs (220 CSV files) were confirmed to exist and be 100% accessible. Inspection confirms Col 46 contains genuine IEEE 802.11 physical datarates in Mbps (e.g. '54', '24', '1') and Col 60 contains antenna dBm signal power (e.g. '-25', '-26', '-65').",
+    "remediation_status": "RESOLVED_IN_CONFIG_PY"
+  },
+  "column_semantics_sample": {
+    "file_inspected": "D:\\Study\\Unsupervised Learning\\Datasets for projects\\DATASET\\AWID-CLS-R-Tst\\AWID-CLS-R-Tst\\1",
+    "samples": [
+      {
+        "line_index": 0,
+        "frame_len_col_7": "1552",
+        "datarate_col_46": "54",
+        "signal_dbm_col_60": "-25",
+        "fc_type_col_65": "2",
+        "fc_subtype_col_66": "8",
+        "seq_col_81": "2313",
+        "label_col_154": "normal"
+      },
+      {
+        "line_index": 1,
+        "frame_len_col_7": "1552",
+        "datarate_col_46": "54",
+        "signal_dbm_col_60": "-25",
+        "fc_type_col_65": "2",
+        "fc_subtype_col_66": "8",
+        "seq_col_81": "2314",
+        "label_col_154": "normal"
+      },
+      {
+        "line_index": 2,
+        "frame_len_col_7": "40",
+        "datarate_col_46": "24",
+        "signal_dbm_col_60": "-26",
+        "fc_type_col_65": "1",
+        "fc_subtype_col_66": "13",
+        "seq_col_81": "?",
+        "label_col_154": "normal"
+      },
+      {
+        "line_index": 3,
+        "frame_len_col_7": "40",
+        "datarate_col_46": "24",
+        "signal_dbm_col_60": "-26",
+        "fc_type_col_65": "1",
+        "fc_subtype_col_66": "13",
+        "seq_col_81": "?",
+        "label_col_154": "normal"
+      },
+      {
+        "line_index": 4,
+        "frame_len_col_7": "1552",
+        "datarate_col_46": "54",
+        "signal_dbm_col_60": "-26",
+        "fc_type_col_65": "2",
+        "fc_subtype_col_66": "8",
+        "seq_col_81": "2318",
+        "label_col_154": "normal"
+      },
+      {
+        "line_index": 5,
+        "frame_len_col_7": "1552",
+        "datarate_col_46": "54",
+        "signal_dbm_col_60": "-25",
+        "fc_type_col_65": "2",
+        "fc_subtype_col_66": "8",
+        "seq_col_81": "2328",
+        "label_col_154": "normal"
+      },
+      {
+        "line_index": 6,
+        "frame_len_col_7": "1552",
+        "datarate_col_46": "54",
+        "signal_dbm_col_60": "-25",
+        "fc_type_col_65": "2",
+        "fc_subtype_col_66": "8",
+        "seq_col_81": "2330",
+        "label_col_154": "normal"
+      },
+      {
+        "line_index": 7,
+        "frame_len_col_7": "1552",
+        "datarate_col_46": "54",
+        "signal_dbm_col_60": "-26",
+        "fc_type_col_65": "2",
+        "fc_subtype_col_66": "8",
+        "seq_col_81": "2331",
+        "label_col_154": "normal"
+      },
+      {
+        "line_index": 8,
+        "frame_len_col_7": "40",
+        "datarate_col_46": "24",
+        "signal_dbm_col_60": "-24",
+        "fc_type_col_65": "1",
+        "fc_subtype_col_66": "13",
+        "seq_col_81": "?",
+        "label_col_154": "normal"
+      },
+      {
+        "line_index": 9,
+        "frame_len_col_7": "1552",
+        "datarate_col_46": "54",
+        "signal_dbm_col_60": "-26",
+        "fc_type_col_65": "2",
+        "fc_subtype_col_66": "8",
+        "seq_col_81": "2333",
+        "label_col_154": "normal"
+      }
+    ],
+    "physical_semantics_valid": true
+  },
+  "overall_compatibility_verdict": "PASS",
+  "target_and_protocol_isolation": {
+    "label_column_index": 154,
+    "label_separation_enforced": true,
+    "host_ip19_status": "ABSENT_IN_AWID2",
+    "notes": "AWID2 dataset captures link-layer IEEE 802.11 frames exclusively. Host-IP19 from AWID1 does not exist in AWID2."
+  },
+  "total_files_checked": 220,
+  "all_220_files_exist": true
+}

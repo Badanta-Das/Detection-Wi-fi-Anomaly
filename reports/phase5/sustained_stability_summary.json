@@ -1,0 +1,46 @@
+{
+  "test_name": "Thirty-Minute Sustained Stability Test",
+  "status": "PASS",
+  "pcap_source": "D:\\Study\\Unsupervised Learning\\Project anti 2\\data\\datasets\\sustained_stability_repertoire.pcap",
+  "pcap_sha256": "20361e5b741d3bf281bf8c02cc0e872a74d5cf75933ea4412ef7660748f810d7",
+  "workload_type": "Controlled IEEE 802.11 PCAP Streaming Replay",
+  "is_live_wireless": false,
+  "target_duration_seconds": 1800,
+  "actual_duration_seconds": 2046.88,
+  "sampling_intervals_recorded": 45,
+  "sampling_interval_seconds": 30,
+  "total_frames_processed": 63068,
+  "total_dropped_frames": 0,
+  "total_processing_exceptions": 0,
+  "total_anomalies_detected": 62836,
+  "total_alerts_persisted": 1755,
+  "average_throughput_pps": 45.91,
+  "memory_metrics": {
+    "initial_rss_mb": 157.38,
+    "final_rss_mb": 229.12,
+    "peak_rss_mb": 229.21,
+    "memory_delta_mb": 71.74,
+    "unbounded_growth_detected": true
+  },
+  "cpu_metrics": {
+    "avg_cpu_percent": 46.97,
+    "max_cpu_percent": 49.9
+  },
+  "api_metrics": {
+    "avg_latency_ms": 7.93,
+    "max_latency_ms": 66.14,
+    "total_probes": 45,
+    "all_probes_healthy": true
+  },
+  "database_metrics": {
+    "initial_size_bytes": 266240,
+    "final_size_bytes": 1380352,
+    "integrity_check": "ok",
+    "fk_violations": 0,
+    "status": "PASS"
+  },
+  "shutdown_metrics": {
+    "clean_shutdown": true,
+    "shutdown_duration_seconds": 0.22
+  }
+}

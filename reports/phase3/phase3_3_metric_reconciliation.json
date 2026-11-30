@@ -1,0 +1,382 @@
+{
+  "timestamp": "2026-11-15 03:39:13",
+  "dataset_summary": {
+    "total_test_packets": 650000,
+    "actual_attack_packets": 169975,
+    "actual_normal_packets": 480025
+  },
+  "model_reconciliation": {
+    "baseline_49_feature": {
+      "tp": 42924,
+      "fp": 185759,
+      "tn": 294266,
+      "fn": 127051,
+      "metrics": {
+        "precision": 0.1877,
+        "recall": 0.2525,
+        "f1_score": 0.2153,
+        "false_positive_rate": 0.387,
+        "specificity": 0.613,
+        "roc_auc": 0.5073,
+        "pr_auc": 0.286
+      }
+    },
+    "level_a_42_feature": {
+      "tp": 35722,
+      "fp": 58552,
+      "tn": 421473,
+      "fn": 134253,
+      "metrics": {
+        "precision": 0.3789,
+        "recall": 0.2102,
+        "f1_score": 0.2704,
+        "false_positive_rate": 0.122,
+        "specificity": 0.878,
+        "roc_auc": 0.6322,
+        "pr_auc": 0.325
+      }
+    },
+    "dual_level_system": {
+      "tp": 34146,
+      "fp": 43133,
+      "tn": 436892,
+      "fn": 135829,
+      "metrics": {
+        "precision": 0.4419,
+        "recall": 0.2009,
+        "f1_score": 0.2762,
+        "false_positive_rate": 0.0899,
+        "specificity": 0.9101,
+        "roc_auc": 0.6322,
+        "pr_auc": 0.325
+      }
+    }
+  },
+  "discrepancy_reconciliation": {
+    "baseline_fp_discrepancy_explained": {
+      "reported_in_design_report_text": 185781,
+      "actual_ground_truth_count": 185759,
+      "discrepancy_delta": 22,
+      "cause": "Minor typographical error (digit transposition/offset) in markdown table of design document; exact ground-truth FP is 185,759."
+    },
+    "claimed_shielded_frames_decomposition": {
+      "claimed_in_text": 244603,
+      "total_channel_flood_frames": 317320,
+      "total_frames_assigned_victim_degraded": 244603,
+      "breakdown_of_victim_degraded": {
+        "genuinely_normal_frames": 224462,
+        "actual_attack_frames_misattributed": 20141,
+        "benign_frames_tripping_level_a_and_saved_by_arbitration": 16212,
+        "benign_frames_already_normal_in_level_a": 208250,
+        "attack_frames_tripping_level_a_and_suppressed_by_arbitration": 1687,
+        "attack_frames_already_missed_by_level_a": 18454
+      },
+      "net_false_positive_reduction_level_a_to_dual": 15419,
+      "net_false_positive_reduction_baseline_to_dual": 142626,
+      "audit_verdict": "Clarification required in documentation: 244,603 represents the TOTAL frames classified as VICTIM_DEGRADED during disrupted channels, of which 16,212 were active false alarm suppressions of benign frames that tripped Level A. 20,141 frames were actually attack frames, of which 1,687 had tripped Level A and were suppressed."
+    }
+  },
+  "per_capture_breakdown": {
+    "1.Deauth/Deauth_30": {
+      "total_frames": 50000,
+      "attack_frames": 8940,
+      "normal_frames": 41060,
+      "channel_disrupted_frames": 49988,
+      "victim_degraded_assigned": 40291,
+      "level_a_42_tp": 8846,
+      "level_a_42_fp": 5314,
+      "level_a_42_recall": 0.9895,
+      "level_a_42_fpr": 0.1294,
+      "dual_tp": 8940,
+      "dual_fp": 757,
+      "dual_recall": 1.0,
+      "dual_fpr": 0.0184,
+      "fp_suppression_count": 4557
+    },
+    "2.Disas/Disas_34": {
+      "total_frames": 50000,
+      "attack_frames": 10846,
+      "normal_frames": 39154,
+      "channel_disrupted_frames": 50000,
+      "victim_degraded_assigned": 28617,
+      "level_a_42_tp": 10840,
+      "level_a_42_fp": 12758,
+      "level_a_42_recall": 0.9994,
+      "level_a_42_fpr": 0.3258,
+      "dual_tp": 10846,
+      "dual_fp": 10537,
+      "dual_recall": 1.0,
+      "dual_fpr": 0.2691,
+      "fp_suppression_count": 2221
+    },
+    "3.(Re)Assoc/(Re)Assoc_24": {
+      "total_frames": 50000,
+      "attack_frames": 759,
+      "normal_frames": 49241,
+      "channel_disrupted_frames": 47593,
+      "victim_degraded_assigned": 44631,
+      "level_a_42_tp": 668,
+      "level_a_42_fp": 3251,
+      "level_a_42_recall": 0.8801,
+      "level_a_42_fpr": 0.066,
+      "dual_tp": 668,
+      "dual_fp": 2311,
+      "dual_recall": 0.8801,
+      "dual_fpr": 0.0469,
+      "fp_suppression_count": 940
+    },
+    "4.Rogue_AP/RogueAP_29": {
+      "total_frames": 50000,
+      "attack_frames": 166,
+      "normal_frames": 49834,
+      "channel_disrupted_frames": 49999,
+      "victim_degraded_assigned": 33492,
+      "level_a_42_tp": 165,
+      "level_a_42_fp": 21110,
+      "level_a_42_recall": 0.994,
+      "level_a_42_fpr": 0.4236,
+      "dual_tp": 165,
+      "dual_fp": 16342,
+      "dual_recall": 0.994,
+      "dual_fpr": 0.3279,
+      "fp_suppression_count": 4768
+    },
+    "5.Krack/Krack_26": {
+      "total_frames": 50000,
+      "attack_frames": 16342,
+      "normal_frames": 33658,
+      "channel_disrupted_frames": 22300,
+      "victim_degraded_assigned": 22140,
+      "level_a_42_tp": 1769,
+      "level_a_42_fp": 1486,
+      "level_a_42_recall": 0.1082,
+      "level_a_42_fpr": 0.0441,
+      "dual_tp": 946,
+      "dual_fp": 915,
+      "dual_recall": 0.0579,
+      "dual_fpr": 0.0272,
+      "fp_suppression_count": 571
+    },
+    "6.Kr00k/Kr00k_40": {
+      "total_frames": 50000,
+      "attack_frames": 11425,
+      "normal_frames": 38575,
+      "channel_disrupted_frames": 50000,
+      "victim_degraded_assigned": 28206,
+      "level_a_42_tp": 11414,
+      "level_a_42_fp": 12594,
+      "level_a_42_recall": 0.999,
+      "level_a_42_fpr": 0.3265,
+      "dual_tp": 11425,
+      "dual_fp": 10369,
+      "dual_recall": 1.0,
+      "dual_fpr": 0.2688,
+      "fp_suppression_count": 2225
+    },
+    "7.SSH/SSH_31": {
+      "total_frames": 50000,
+      "attack_frames": 880,
+      "normal_frames": 49120,
+      "channel_disrupted_frames": 18420,
+      "victim_degraded_assigned": 18377,
+      "level_a_42_tp": 24,
+      "level_a_42_fp": 339,
+      "level_a_42_recall": 0.0273,
+      "level_a_42_fpr": 0.0069,
+      "dual_tp": 5,
+      "dual_fp": 272,
+      "dual_recall": 0.0057,
+      "dual_fpr": 0.0055,
+      "fp_suppression_count": 67
+    },
+    "8.Botnet/Botnet_25": {
+      "total_frames": 50000,
+      "attack_frames": 15883,
+      "normal_frames": 34117,
+      "channel_disrupted_frames": 0,
+      "victim_degraded_assigned": 0,
+      "level_a_42_tp": 158,
+      "level_a_42_fp": 341,
+      "level_a_42_recall": 0.0099,
+      "level_a_42_fpr": 0.01,
+      "dual_tp": 158,
+      "dual_fp": 341,
+      "dual_recall": 0.0099,
+      "dual_fpr": 0.01,
+      "fp_suppression_count": 0
+    },
+    "9.Malware/Malware_40": {
+      "total_frames": 50000,
+      "attack_frames": 19933,
+      "normal_frames": 30067,
+      "channel_disrupted_frames": 443,
+      "victim_degraded_assigned": 442,
+      "level_a_42_tp": 297,
+      "level_a_42_fp": 539,
+      "level_a_42_recall": 0.0149,
+      "level_a_42_fpr": 0.0179,
+      "dual_tp": 287,
+      "dual_fp": 539,
+      "dual_recall": 0.0144,
+      "dual_fpr": 0.0179,
+      "fp_suppression_count": 0
+    },
+    "10.SQL_Injection/SQL_Injection_36": {
+      "total_frames": 50000,
+      "attack_frames": 395,
+      "normal_frames": 49605,
+      "channel_disrupted_frames": 0,
+      "victim_degraded_assigned": 0,
+      "level_a_42_tp": 9,
+      "level_a_42_fp": 191,
+      "level_a_42_recall": 0.0228,
+      "level_a_42_fpr": 0.0039,
+      "dual_tp": 9,
+      "dual_fp": 191,
+      "dual_recall": 0.0228,
+      "dual_fpr": 0.0039,
+      "fp_suppression_count": 0
+    },
+    "11.SSDP/SSDP_161": {
+      "total_frames": 50000,
+      "attack_frames": 45855,
+      "normal_frames": 4145,
+      "channel_disrupted_frames": 0,
+      "victim_degraded_assigned": 0,
+      "level_a_42_tp": 14,
+      "level_a_42_fp": 34,
+      "level_a_42_recall": 0.0003,
+      "level_a_42_fpr": 0.0082,
+      "dual_tp": 14,
+      "dual_fp": 34,
+      "dual_recall": 0.0003,
+      "dual_fpr": 0.0082,
+      "fp_suppression_count": 0
+    },
+    "12.Evil_Twin/Evil_Twin_42": {
+      "total_frames": 50000,
+      "attack_frames": 22201,
+      "normal_frames": 27799,
+      "channel_disrupted_frames": 28577,
+      "victim_degraded_assigned": 28407,
+      "level_a_42_tp": 1373,
+      "level_a_42_fp": 390,
+      "level_a_42_recall": 0.0618,
+      "level_a_42_fpr": 0.014,
+      "dual_tp": 538,
+      "dual_fp": 320,
+      "dual_recall": 0.0242,
+      "dual_fpr": 0.0115,
+      "fp_suppression_count": 70
+    },
+    "13.Website_spoofing/Website_spoofing_52": {
+      "total_frames": 50000,
+      "attack_frames": 16350,
+      "normal_frames": 33650,
+      "channel_disrupted_frames": 0,
+      "victim_degraded_assigned": 0,
+      "level_a_42_tp": 145,
+      "level_a_42_fp": 205,
+      "level_a_42_recall": 0.0089,
+      "level_a_42_fpr": 0.0061,
+      "dual_tp": 145,
+      "dual_fp": 205,
+      "dual_recall": 0.0089,
+      "dual_fpr": 0.0061,
+      "fp_suppression_count": 0
+    }
+  },
+  "per_attack_recall_comparison": {
+    "(Re)Assoc": {
+      "total_packets": 759,
+      "baseline_recall": 0.9881,
+      "level_a_42_recall": 0.8801,
+      "dual_level_recall": 0.8801,
+      "arbitration_recall_delta": 0.0
+    },
+    "Botnet": {
+      "total_packets": 15883,
+      "baseline_recall": 0.0017,
+      "level_a_42_recall": 0.0099,
+      "dual_level_recall": 0.0099,
+      "arbitration_recall_delta": 0.0
+    },
+    "Deauth": {
+      "total_packets": 8940,
+      "baseline_recall": 1.0,
+      "level_a_42_recall": 0.9895,
+      "dual_level_recall": 1.0,
+      "arbitration_recall_delta": 0.0105
+    },
+    "Disas": {
+      "total_packets": 10846,
+      "baseline_recall": 1.0,
+      "level_a_42_recall": 0.9994,
+      "dual_level_recall": 1.0,
+      "arbitration_recall_delta": 0.0006
+    },
+    "Evil_Twin": {
+      "total_packets": 22201,
+      "baseline_recall": 0.1257,
+      "level_a_42_recall": 0.0618,
+      "dual_level_recall": 0.0242,
+      "arbitration_recall_delta": -0.0376
+    },
+    "Kr00k": {
+      "total_packets": 11425,
+      "baseline_recall": 1.0,
+      "level_a_42_recall": 0.999,
+      "dual_level_recall": 1.0,
+      "arbitration_recall_delta": 0.001
+    },
+    "Krack": {
+      "total_packets": 16342,
+      "baseline_recall": 0.4487,
+      "level_a_42_recall": 0.1082,
+      "dual_level_recall": 0.0579,
+      "arbitration_recall_delta": -0.0503
+    },
+    "Malware": {
+      "total_packets": 19933,
+      "baseline_recall": 0.0269,
+      "level_a_42_recall": 0.0149,
+      "dual_level_recall": 0.0144,
+      "arbitration_recall_delta": -0.0005
+    },
+    "RogueAP": {
+      "total_packets": 166,
+      "baseline_recall": 1.0,
+      "level_a_42_recall": 0.994,
+      "dual_level_recall": 0.994,
+      "arbitration_recall_delta": 0.0
+    },
+    "SQL_Injection": {
+      "total_packets": 395,
+      "baseline_recall": 0.0,
+      "level_a_42_recall": 0.0228,
+      "dual_level_recall": 0.0228,
+      "arbitration_recall_delta": 0.0
+    },
+    "SSDP": {
+      "total_packets": 45855,
+      "baseline_recall": 0.0001,
+      "level_a_42_recall": 0.0003,
+      "dual_level_recall": 0.0003,
+      "arbitration_recall_delta": 0.0
+    },
+    "SSH": {
+      "total_packets": 880,
+      "baseline_recall": 0.0648,
+      "level_a_42_recall": 0.0273,
+      "dual_level_recall": 0.0057,
+      "arbitration_recall_delta": -0.0216
+    },
+    "Website_spoofing": {
+      "total_packets": 16350,
+      "baseline_recall": 0.003,
+      "level_a_42_recall": 0.0089,
+      "dual_level_recall": 0.0089,
+      "arbitration_recall_delta": 0.0
+    }
+  }
+}

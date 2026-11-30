@@ -1,0 +1,418 @@
+{
+  "timestamp": 1795591497.058284,
+  "total_tests": 36,
+  "passed_tests": 36,
+  "failed_tests": 0,
+  "pass_rate_pct": 100.0,
+  "duration_seconds": 0.629,
+  "tests": [
+    {
+      "test_name": "Favicon Resolution",
+      "endpoint": "/favicon.ico",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "details": {
+        "content_type": "image/vnd.microsoft.icon",
+        "size_bytes": 1150
+      }
+    },
+    {
+      "test_name": "Base Template Favicon Link",
+      "endpoint": "/",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "details": {
+        "contains_favicon_link": true
+      }
+    },
+    {
+      "test_name": "API Info Endpoint",
+      "endpoint": "/api/info",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "details": {
+        "version": "5.0-SOC"
+      }
+    },
+    {
+      "test_name": "System Status (Overview with Stage 5 Status)",
+      "endpoint": "/api/status",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "details": {
+        "monitoring_state": "STOPPED",
+        "active_capture_source": "IDLE",
+        "stage_5_integrated": true
+      }
+    },
+    {
+      "test_name": "System Health (with Stage 5 Verification)",
+      "endpoint": "/api/health",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "details": {
+        "status": "HEALTHY",
+        "database_connected": true,
+        "stage_5_loaded": true
+      }
+    },
+    {
+      "test_name": "Hardware Discovery",
+      "endpoint": "/api/hardware",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "details": {
+        "adapter": "Intel(R) Wi-Fi 6E AX211 160MHz",
+        "npcap_installed": true,
+        "dot11_support": false,
+        "is_admin": false
+      }
+    },
+    {
+      "test_name": "Monitor Interfaces",
+      "endpoint": "/api/monitor/interfaces",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "details": {
+        "interface_count": 1
+      }
+    },
+    {
+      "test_name": "Telemetry History",
+      "endpoint": "/api/telemetry/history",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "details": {
+        "history_points": 1
+      }
+    },
+    {
+      "test_name": "Security Events Search",
+      "endpoint": "/api/events/search",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "details": {
+        "event_count": 50
+      }
+    },
+    {
+      "test_name": "Stage 5 Model Status API",
+      "endpoint": "/api/models/stage5/status",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "details": {
+        "is_loaded": true,
+        "models_dir": "D:\\Study\\Unsupervised Learning\\Datasets for projects\\New dataset\\experiments\\stage_5_baseline_50k\\models",
+        "models": [
+          "isolation_forest",
+          "pca_detector",
+          "pca_scaler"
+        ]
+      }
+    },
+    {
+      "test_name": "Stage 5 Inference (BOTH Models + Metadata Stripping)",
+      "endpoint": "/api/models/stage5/infer",
+      "method": "POST",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "details": {
+        "duration_ms": 17.61,
+        "iforest_score": {
+          "max": 0.051762,
+          "mean": 0.051762,
+          "min": 0.051762
+        },
+        "pca_score": {
+          "max": 30.751594,
+          "mean": 30.751594,
+          "min": 30.751594
+        }
+      }
+    },
+    {
+      "test_name": "Stage 5 Inference (Isolation Forest Only)",
+      "endpoint": "/api/models/stage5/infer",
+      "method": "POST",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "details": {
+        "models_returned": [
+          "duration_ms",
+          "isolation_forest",
+          "model_type",
+          "n_features",
+          "n_samples"
+        ]
+      }
+    },
+    {
+      "test_name": "Stage 5 Inference (PCA Reconstruction Only)",
+      "endpoint": "/api/models/stage5/infer",
+      "method": "POST",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "details": {
+        "models_returned": [
+          "duration_ms",
+          "model_type",
+          "n_features",
+          "n_samples",
+          "pca_reconstruction"
+        ]
+      }
+    },
+    {
+      "test_name": "Validation Gate: Missing Features Rejection",
+      "endpoint": "/api/models/stage5/infer",
+      "method": "POST",
+      "expected_status": 400,
+      "actual_status": 400,
+      "passed": true,
+      "details": {
+        "response": {
+          "detail": "Missing 44 required feature(s): ['time_delta', 'is_mgmt', 'is_ctrl', 'is_data', 'is_deauth']...",
+          "error": "Input Validation Error",
+          "success": false
+        }
+      }
+    },
+    {
+      "test_name": "Validation Gate: Non-Finite (NaN) Rejection",
+      "endpoint": "/api/models/stage5/infer",
+      "method": "POST",
+      "expected_status": 400,
+      "actual_status": 400,
+      "passed": true,
+      "details": {
+        "response": {
+          "detail": "Input features contain non-finite values. NaNs in: ['frame_len'], Infs in: []",
+          "error": "Input Validation Error",
+          "success": false
+        }
+      }
+    },
+    {
+      "test_name": "Validation Gate: Invalid Model Type Rejection",
+      "endpoint": "/api/models/stage5/infer",
+      "method": "POST",
+      "expected_status": 400,
+      "actual_status": 400,
+      "passed": true,
+      "details": {
+        "response": {
+          "error": "Invalid model_type 'NEURAL_NET'. Must be 'BOTH', 'ISOLATION_FOREST', or 'PCA'.",
+          "success": false
+        }
+      }
+    },
+    {
+      "test_name": "Validation Gate: Missing Payload Data Key",
+      "endpoint": "/api/models/stage5/infer",
+      "method": "POST",
+      "expected_status": 400,
+      "actual_status": 400,
+      "passed": true,
+      "details": {
+        "response": {
+          "error": "Missing 'data' field in request payload.",
+          "success": false
+        }
+      }
+    },
+    {
+      "test_name": "Alerts Overview",
+      "endpoint": "/api/alerts/overview",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "details": {}
+    },
+    {
+      "test_name": "Alerts Analysts List",
+      "endpoint": "/api/alerts/analysts",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "details": {}
+    },
+    {
+      "test_name": "Datasets List",
+      "endpoint": "/api/datasets",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "details": {}
+    },
+    {
+      "test_name": "Evaluations Overview",
+      "endpoint": "/api/evaluations/overview",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "details": {}
+    },
+    {
+      "test_name": "Evaluation Candidates",
+      "endpoint": "/api/evaluations/candidates",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "details": {}
+    },
+    {
+      "test_name": "Investigations List",
+      "endpoint": "/api/investigations",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "details": {}
+    },
+    {
+      "test_name": "Dashboard Settings",
+      "endpoint": "/api/settings",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "details": {}
+    },
+    {
+      "test_name": "PCAP Replay Sessions",
+      "endpoint": "/api/pcap/sessions",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "details": {}
+    },
+    {
+      "test_name": "Reports Sessions",
+      "endpoint": "/api/reports/sessions",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "details": {}
+    },
+    {
+      "test_name": "Static Asset: /static/css/main.css",
+      "endpoint": "/static/css/main.css",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "details": {}
+    },
+    {
+      "test_name": "Static Asset: /static/css/components.css",
+      "endpoint": "/static/css/components.css",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "details": {}
+    },
+    {
+      "test_name": "Static Asset: /static/css/dashboard.css",
+      "endpoint": "/static/css/dashboard.css",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "details": {}
+    },
+    {
+      "test_name": "Static Asset: /static/js/app.js",
+      "endpoint": "/static/js/app.js",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "details": {}
+    },
+    {
+      "test_name": "Static Asset: /static/js/api.js",
+      "endpoint": "/static/js/api.js",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "details": {}
+    },
+    {
+      "test_name": "Static Asset: /static/js/components.js",
+      "endpoint": "/static/js/components.js",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "details": {}
+    },
+    {
+      "test_name": "Static Asset: /static/js/pages/overview.js",
+      "endpoint": "/static/js/pages/overview.js",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "details": {}
+    },
+    {
+      "test_name": "Static Asset: /static/js/pages/system_health.js",
+      "endpoint": "/static/js/pages/system_health.js",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "details": {}
+    },
+    {
+      "test_name": "Static Asset: /static/js/pages/model_evaluation.js",
+      "endpoint": "/static/js/pages/model_evaluation.js",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "details": {}
+    },
+    {
+      "test_name": "Static Asset: /static/js/pages/dataset_laboratory.js",
+      "endpoint": "/static/js/pages/dataset_laboratory.js",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "details": {}
+    }
+  ]
+}

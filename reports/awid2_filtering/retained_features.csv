@@ -1,0 +1,46 @@
+feature,decision,category,mean,std,median,p01,p99,zero_percentage,bounds_valid,technical_justification
+frame_len,KEEP,Level A: Physical / Sequence Metric,264.0385,486.2391,58.0,52.0,1584.0,0.0,True,"Core continuous physical-layer metric (length, signal, rate, inter-arrival time) or sequence differential."
+time_delta,KEEP,Level C: Time-Window Count,0.0017,0.0063,0.0,0.0,0.0329,0.0,True,Multi-scale fixed time-window aggregation capturing burst or sustained frame activity.
+is_mgmt,KEEP,Level A: Frame Type / Protocol Flag,0.0846,0.2783,0.0,0.0,1.0,91.54,True,Standard IEEE 802.11 MAC header flag or sequence anomaly indicator with clear protocol semantics.
+is_ctrl,KEEP,Level A: Frame Type / Protocol Flag,0.649,0.4773,1.0,0.0,1.0,35.1,True,Standard IEEE 802.11 MAC header flag or sequence anomaly indicator with clear protocol semantics.
+is_data,KEEP,Level A: Frame Type / Protocol Flag,0.2664,0.4421,0.0,0.0,1.0,73.36,True,Standard IEEE 802.11 MAC header flag or sequence anomaly indicator with clear protocol semantics.
+is_deauth,KEEP,Level A: Frame Type / Protocol Flag,0.0119,0.1083,0.0,0.0,1.0,98.81,True,Standard IEEE 802.11 MAC header flag or sequence anomaly indicator with clear protocol semantics.
+is_disas,KEEP,Level A: Frame Type / Protocol Flag,0.0,0.0023,0.0,0.0,0.0,100.0,True,Standard IEEE 802.11 MAC header flag or sequence anomaly indicator with clear protocol semantics.
+is_beacon,KEEP,Level A: Frame Type / Protocol Flag,0.0622,0.2415,0.0,0.0,1.0,93.78,True,Standard IEEE 802.11 MAC header flag or sequence anomaly indicator with clear protocol semantics.
+is_assoc_req,KEEP,Level A: Frame Type / Protocol Flag,0.0,0.0036,0.0,0.0,0.0,100.0,True,Standard IEEE 802.11 MAC header flag or sequence anomaly indicator with clear protocol semantics.
+is_auth,KEEP,Level A: Frame Type / Protocol Flag,0.0001,0.0079,0.0,0.0,0.0,99.99,True,Standard IEEE 802.11 MAC header flag or sequence anomaly indicator with clear protocol semantics.
+is_retry,KEEP,Level A: Frame Type / Protocol Flag,0.0343,0.1821,0.0,0.0,1.0,96.57,True,Standard IEEE 802.11 MAC header flag or sequence anomaly indicator with clear protocol semantics.
+is_protected,KEEP,Level A: Frame Type / Protocol Flag,0.1859,0.389,0.0,0.0,1.0,81.41,True,Standard IEEE 802.11 MAC header flag or sequence anomaly indicator with clear protocol semantics.
+duration,KEEP,Level A: Physical / Sequence Metric,220.8359,885.1133,44.0,0.0,2052.0,45.0,True,"Core continuous physical-layer metric (length, signal, rate, inter-arrival time) or sequence differential."
+signal_dbm,KEEP,Level A: Physical / Sequence Metric,-59.4969,13.5861,-63.0,-81.0,-23.0,0.0,True,"Core continuous physical-layer metric (length, signal, rate, inter-arrival time) or sequence differential."
+datarate,KEEP,Level A: Physical / Sequence Metric,27.6953,19.1968,24.0,1.0,88.581,0.0,True,"Core continuous physical-layer metric (length, signal, rate, inter-arrival time) or sequence differential."
+reason_code,KEEP,Level A: Frame-Level,0.0843,0.7868,0.0,0.0,7.0,98.81,True,"Retained as the sole numeric reason-code representation. Bounded [0, 65535]. Captures multi-value IEEE 802.11 disconnection semantics (codes 1, 2, 3, 6, 7, 8, 39, and vendor extensions). Non-redundant once binary masks 'is_reason_code_7' and 'has_disconnect_reason' are removed."
+seq_delta,KEEP,Level A: Physical / Sequence Metric,0.6171,152.0562,0.0,-9.0,53.0,67.64,True,"Core continuous physical-layer metric (length, signal, rate, inter-arrival time) or sequence differential."
+is_seq_discontinuity,KEEP,Level A: Frame Type / Protocol Flag,0.0562,0.2303,0.0,0.0,1.0,94.38,True,Standard IEEE 802.11 MAC header flag or sequence anomaly indicator with clear protocol semantics.
+is_duplicate_seq,KEEP,Level A: Frame Type / Protocol Flag,0.0274,0.1633,0.0,0.0,1.0,97.26,True,Standard IEEE 802.11 MAC header flag or sequence anomaly indicator with clear protocol semantics.
+is_anomalous_dup,KEEP,Level A: Frame Type / Protocol Flag,0.0006,0.0245,0.0,0.0,0.0,99.94,True,Standard IEEE 802.11 MAC header flag or sequence anomaly indicator with clear protocol semantics.
+is_out_of_order,KEEP,Level A: Frame Type / Protocol Flag,0.0114,0.1061,0.0,0.0,1.0,98.86,True,Standard IEEE 802.11 MAC header flag or sequence anomaly indicator with clear protocol semantics.
+rolling_seq_gap_mean,KEEP,Level B: Sliding-Window Dynamics,18.1519,46.1447,0.5,0.0,212.58,10.03,True,"Non-redundant sliding-window temporal aggregation capturing packet rate, length variance, or sequence dynamics."
+rolling_seq_discontinuity_rate,KEEP,Level B: Sliding-Window Dynamics,0.0562,0.1031,0.02,0.0,0.6,39.71,True,"Non-redundant sliding-window temporal aggregation capturing packet rate, length variance, or sequence dynamics."
+rolling_anomalous_dup_rate,KEEP,Level B: Sliding-Window Dynamics,0.0006,0.0064,0.0,0.0,0.02,98.08,True,"Non-redundant sliding-window temporal aggregation capturing packet rate, length variance, or sequence dynamics."
+win_s_mgmt_ratio,KEEP,Level B: Sliding-Window Dynamics,0.0846,0.1689,0.0,0.0,0.7667,51.14,True,"Non-redundant sliding-window temporal aggregation capturing packet rate, length variance, or sequence dynamics."
+win_s_deauth_rate,KEEP,Level B: Sliding-Window Dynamics,0.0119,0.0707,0.0,0.0,0.4333,96.21,True,"Non-redundant sliding-window temporal aggregation capturing packet rate, length variance, or sequence dynamics."
+win_s_disas_rate,KEEP,Level B: Count-Window,0.0,0.0005,0.0,0.0,0.0,99.99,True,"Near-zero variance in legitimate baseline traffic (variance = 6.6e-7, zero rate = 99.98%), but represents a critical rare-event attack indicator for Disassociation DoS bursts. Per guidelines, rare-event indicators are preserved for unsupervised anomaly detection."
+win_s_retry_ratio,KEEP,Level B: Sliding-Window Dynamics,0.0343,0.0736,0.0,0.0,0.3667,66.28,True,"Non-redundant sliding-window temporal aggregation capturing packet rate, length variance, or sequence dynamics."
+win_m_mgmt_ratio,KEEP,Level B: Sliding-Window Dynamics,0.0846,0.1534,0.02,0.0,0.7,19.59,True,"Non-redundant sliding-window temporal aggregation capturing packet rate, length variance, or sequence dynamics."
+win_m_deauth_count,KEEP,Level B: Sliding-Window Dynamics,1.1872,6.8663,0.0,0.0,41.0,95.98,True,"Non-redundant sliding-window temporal aggregation capturing packet rate, length variance, or sequence dynamics."
+win_m_disas_count,KEEP,Level B: Sliding-Window Dynamics,0.0005,0.03,0.0,0.0,0.0,99.96,True,"Non-redundant sliding-window temporal aggregation capturing packet rate, length variance, or sequence dynamics."
+win_m_beacon_rate,KEEP,Level B: Sliding-Window Dynamics,0.0622,0.1174,0.02,0.0,0.56,20.13,True,"Non-redundant sliding-window temporal aggregation capturing packet rate, length variance, or sequence dynamics."
+win_m_len_mean,KEEP,Level B: Sliding-Window Dynamics,264.0316,255.2293,113.45,54.56,929.34,0.0,True,"Non-redundant sliding-window temporal aggregation capturing packet rate, length variance, or sequence dynamics."
+win_m_len_std,KEEP,Level B: Sliding-Window Dynamics,288.8268,299.3197,103.5914,4.7453,764.5227,0.0,True,"Non-redundant sliding-window temporal aggregation capturing packet rate, length variance, or sequence dynamics."
+win_m_delta_mean,KEEP,Level B: Sliding-Window Dynamics,0.0017,0.0033,0.0005,0.0001,0.0173,0.0,True,"Non-redundant sliding-window temporal aggregation capturing packet rate, length variance, or sequence dynamics."
+win_m_delta_std,KEEP,Level B: Sliding-Window Dynamics,0.003,0.0045,0.0012,0.0003,0.0215,0.0,True,"Non-redundant sliding-window temporal aggregation capturing packet rate, length variance, or sequence dynamics."
+win_l_mgmt_ratio,KEEP,Level B: Sliding-Window Dynamics,0.0845,0.1414,0.02,0.0,0.6833,2.49,True,"Non-redundant sliding-window temporal aggregation capturing packet rate, length variance, or sequence dynamics."
+win_l_retry_ratio,KEEP,Level B: Sliding-Window Dynamics,0.0344,0.0478,0.0167,0.0,0.24,32.58,True,"Non-redundant sliding-window temporal aggregation capturing packet rate, length variance, or sequence dynamics."
+win_m_pkt_rate,KEEP,Level B: Sliding-Window Dynamics,56277.4922,19961.7676,58057.5703,9455.3496,88555.1797,0.0,True,"Non-redundant sliding-window temporal aggregation capturing packet rate, length variance, or sequence dynamics."
+time_1s_mgmt_cnt,KEEP,Level C: Time-Window Count,50.1279,58.0854,37.0,19.0,377.0,0.0,True,Multi-scale fixed time-window aggregation capturing burst or sustained frame activity.
+time_1s_deauth_cnt,KEEP,Level C: Time-Window Count,9.1208,44.3229,0.0,0.0,236.0,95.58,True,Multi-scale fixed time-window aggregation capturing burst or sustained frame activity.
+time_1s_disas_cnt,KEEP,Level C: Time-Window Count,0.0036,0.0735,0.0,0.0,0.0,99.73,True,Multi-scale fixed time-window aggregation capturing burst or sustained frame activity.
+time_5s_mgmt_cnt,KEEP,Level C: Time-Window Count,252.8541,282.9037,195.0,113.0,1899.0,0.0,True,Multi-scale fixed time-window aggregation capturing burst or sustained frame activity.
+time_5s_deauth_cnt,KEEP,Level C: Time-Window Count,45.3689,218.5428,0.0,0.0,1170.0,94.35,True,Multi-scale fixed time-window aggregation capturing burst or sustained frame activity.
+time_5s_mgmt_ratio,KEEP,Level C: Time-Window Count,0.0894,0.1312,0.0355,0.0046,0.6336,0.0,True,Multi-scale fixed time-window aggregation capturing burst or sustained frame activity.

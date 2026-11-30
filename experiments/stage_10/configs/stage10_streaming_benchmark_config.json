@@ -1,0 +1,13 @@
+{
+  "model_initialization_ms": 1355.05,
+  "initial_ram_mb": 88.45,
+  "peak_ram_mb": 455.65,
+  "ram_growth_mb": 367.2,
+  "cpu_utilization_pct": 0.0,
+  "recommended_production_configuration": {
+    "max_batch_size": 100,
+    "max_flush_timeout_ms": 20.0,
+    "sustainable_rate_pkts_s": 10000,
+    "queue_max_size": 50000
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "tables_reconciled": 17,
+  "indexes_reconciled": 22,
+  "triggers_reconciled": 0,
+  "pre_counts": {
+    "analyst_note_versions": 1,
+    "analyst_notes": 1,
+    "chain_of_custody": 1,
+    "datasets": 1,
+    "evaluations": 1,
+    "evidence_items": 1,
+    "evidence_versions": 1,
+    "forensic_reports": 1,
+    "hypothesis_evidence_links": 1,
+    "investigation_audit_log": 1,
+    "investigation_event_associations": 1,
+    "investigation_events": 1,
+    "investigation_hypotheses": 1,
+    "investigation_timeline": 1,
+    "investigations": 1,
+    "sessions": 1,
+    "system_settings": 7
+  },
+  "post_counts": {
+    "analyst_note_versions": 1,
+    "analyst_notes": 1,
+    "chain_of_custody": 1,
+    "datasets": 1,
+    "evaluations": 1,
+    "evidence_items": 1,
+    "evidence_versions": 1,
+    "forensic_reports": 1,
+    "hypothesis_evidence_links": 1,
+    "investigation_audit_log": 1,
+    "investigation_event_associations": 1,
+    "investigation_events": 1,
+    "investigation_hypotheses": 1,
+    "investigation_timeline": 1,
+    "investigations": 1,
+    "sessions": 1,
+    "system_settings": 7
+  },
+  "schema_mismatches": 0,
+  "pre_integrity": {
+    "integrity_check": "ok",
+    "is_intact": true,
+    "foreign_key_violations": 0,
+    "foreign_keys_ok": true,
+    "status": "PASS"
+  },
+  "post_integrity": {
+    "integrity_check": "ok",
+    "is_intact": true,
+    "foreign_key_violations": 0,
+    "foreign_keys_ok": true,
+    "status": "PASS"
+  },
+  "status": "PASS"
+}

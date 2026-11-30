@@ -1,0 +1,13 @@
+{
+  "evaluation_slice_size": 50000,
+  "normal_records": 40000,
+  "attack_records": 10000,
+  "scenarios_tested": [
+    "Packet Loss",
+    "Packet Reordering",
+    "Duplicate Packets (Retry)",
+    "Timestamp Jitter",
+    "Missing Values"
+  ],
+  "random_seed": 42
+}

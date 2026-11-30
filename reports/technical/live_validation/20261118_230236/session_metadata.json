@@ -1,0 +1,41 @@
+{
+  "session_id": "sess_1795023158_c35880",
+  "start_epoch": 1795023160.2399085,
+  "end_epoch": 1795023760.2426243,
+  "start_time_iso": "2026-11-18T23:02:40.239908",
+  "end_time_iso": "2026-11-18T23:12:40.242624",
+  "duration_seconds": 600.0,
+  "adapter_name": "Intel(R) Wi-Fi 6E AX211 160MHz",
+  "interface_alias": "Wi-Fi",
+  "interface_guid": "{5A93A1FB-5040-41B2-9E78-C9B5E1F917CC}",
+  "interface_pcap_device": "\\Device\\NPF_{5A93A1FB-5040-41B2-9E78-C9B5E1F917CC}",
+  "host_ip": "192.168.0.109",
+  "periods": [
+    {
+      "period": "Period A \u2014 Baseline traffic",
+      "start_epoch": 1795023160.2399108,
+      "end_epoch": 1795023340.2406838,
+      "duration": 180.0
+    },
+    {
+      "period": "Period B \u2014 Application traffic",
+      "start_epoch": 1795023340.2407105,
+      "end_epoch": 1795023520.2412028,
+      "duration": 180.0
+    },
+    {
+      "period": "Period C \u2014 Background and idle traffic",
+      "start_epoch": 1795023520.2412267,
+      "end_epoch": 1795023640.241813,
+      "duration": 120.0
+    },
+    {
+      "period": "Period D \u2014 Recovery and final observation",
+      "start_epoch": 1795023640.241841,
+      "end_epoch": 1795023760.242599,
+      "duration": 120.0
+    }
+  ],
+  "independent_tool": "Wireshark / TShark 4.4.0",
+  "soc_version": "5.0-SOC"
+}

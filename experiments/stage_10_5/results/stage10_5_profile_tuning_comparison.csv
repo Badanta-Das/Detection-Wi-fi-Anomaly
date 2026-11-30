@@ -1,0 +1,5 @@
+Profile,Packet FPR (%),False Packets,Packet Recall (%),Episode Recall,False Incidents / Hour,Median Delay (ms),Deduplication Lease
+Current Baseline (p99 raw),11.24,59669,55.88,140/165 (84.8%),476.9,0.0,5.0s
+"Current Policy 3 (Tier 1 p99.9 OR Tier 2 p98, K=5, lease=5s)",11.56,61334,61.63,147/165 (89.1%),314.9,0.0,5.0s
+"Balanced Profile (Tier 1 p99.9 OR Tier 2 p99, K=8, lease=15s)",8.35,44304,47.05,126/165 (76.4%),123.0,0.0,15.0s
+"Ultra-Quiet Profile (Tier 1 p99.9 OR Tier 2 p99.5, K=10, lease=30s)",6.11,32452,35.61,115/165 (69.7%),75.0,0.0,30.0s

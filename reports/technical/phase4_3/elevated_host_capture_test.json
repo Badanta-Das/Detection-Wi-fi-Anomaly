@@ -1,0 +1,50 @@
+{
+  "timestamp": "2026-11-15T16:00:57.847153",
+  "status": "SUCCESS_LIVE_PACKETS_CAPTURED",
+  "administrator_status": true,
+  "is_admin": true,
+  "capture_opened": true,
+  "os_version": "Windows 11 (Build 10.0.26300)",
+  "npcap_version": "1.88.504",
+  "npcap_loopback_support": true,
+  "selected_adapter_details": {
+    "name": "Wi-Fi",
+    "description": "Intel(R) Wi-Fi 6E AX211 160MHz",
+    "guid": "{5A93A1FB-5040-41B2-9E78-C9B5E1F917CC}",
+    "mac": "c4:3d:1a:e9:b1:e1",
+    "ipv4_address": [
+      "192.168.0.102"
+    ],
+    "operational_state": "UP / ACTIVE",
+    "selection_method": "Dynamic exclusion filtering (Excludes Wi-Fi Direct, Loopback, Bluetooth, WAN, WFP)"
+  },
+  "interface_selection_result": "PASS",
+  "capture_handle_result": "OPEN_SUCCESS",
+  "capture_duration_seconds": 10.0,
+  "bpf_filter": "ip",
+  "traffic_statistics": {
+    "packets_received": 20,
+    "packets_processed": 20,
+    "packets_ignored": 0,
+    "packets_dropped": 0
+  },
+  "flow_records_created": 20,
+  "detector_invocation_count": 20,
+  "payload_retention_audit_result": "PASS (Zero application payload persisted across all 20 records)",
+  "errors_and_warnings": [],
+  "final_status_per_requirement": {
+    "physical_intel_ax211_selected": "PASS",
+    "npcap_opens_interface": "PASS",
+    "real_packets_received_and_processed": "PASS",
+    "application_payload_not_retained": "PASS"
+  },
+  "overall_result": "PASS",
+  "verification_details": {
+    "test_type": "REAL_WORLD_ELEVATED_HARDWARE_CAPTURE",
+    "adapter_identity": "Physical Intel(R) Wi-Fi 6E AX211 160MHz",
+    "elevation_verified": true,
+    "live_traffic_source": "Intel AX211 physical managed interface (192.168.0.102)",
+    "pipeline_b_flow_engine_verified": true,
+    "zero_payload_confirmed": true
+  }
+}

@@ -1,0 +1,18 @@
+scenario,parameter,methodology,auc_calibrated_max,auc_stage8_raw_max,ap_calibrated,recall_p99,recall_p98,fpr_p99,fpr_p98,arp_recall_p99,arp_recall_p98,deauth_recall_p99
+Baseline (Unperturbed),None,Ground Truth,0.8426,0.8166,0.53,55.71,67.46,11.49,14.82,58.58,69.46,98.6
+Packet Loss,1%,Feature-level manipulation,0.8426,0.8166,0.53,55.72,67.47,11.49,14.82,58.61,69.49,98.6
+Packet Loss,5%,Feature-level manipulation,0.8421,0.8149,0.5283,55.66,67.34,11.51,14.86,58.58,69.36,98.5
+Packet Loss,10%,Feature-level manipulation,0.8382,0.8102,0.5176,55.43,66.98,11.79,15.16,58.58,68.84,98.5
+Packet Loss,20%,Feature-level manipulation,0.8233,0.7898,0.4696,55.12,66.58,13.38,16.91,58.51,68.43,98.6
+Packet Reordering,1%,Feature-level manipulation,0.8426,0.8166,0.5304,55.8,67.5,11.52,14.85,58.58,69.46,98.6
+Packet Reordering,5%,Feature-level manipulation,0.842,0.8166,0.5301,56.29,67.81,11.64,15.02,58.58,69.46,98.7
+Packet Reordering,10%,Feature-level manipulation,0.8415,0.8166,0.5324,57.05,68.25,11.79,15.19,58.58,69.46,98.9
+Duplicate Retransmission,1%,Feature-level manipulation,0.842,0.8166,0.5285,55.72,67.47,11.57,14.95,58.58,69.46,98.6
+Duplicate Retransmission,5%,Feature-level manipulation,0.8381,0.8166,0.5198,55.78,67.54,12.04,15.57,58.58,69.49,98.7
+Duplicate Retransmission,10%,Feature-level manipulation,0.8329,0.8166,0.5103,55.89,67.64,12.65,16.43,58.64,69.55,98.9
+Timestamp Jitter,1 ms,Feature-level manipulation,0.8429,0.8166,0.5312,55.89,67.52,11.46,14.81,58.58,69.46,98.9
+Timestamp Jitter,5 ms,Feature-level manipulation,0.8431,0.8166,0.5328,56.14,67.61,11.43,14.74,58.58,69.46,98.1
+Timestamp Jitter,10 ms,Feature-level manipulation,0.8441,0.8166,0.5386,57.6,68.7,11.43,14.74,58.58,69.46,98.3
+Timestamp Jitter,50 ms,Feature-level manipulation,0.8575,0.8166,0.5915,67.26,74.99,12.86,16.51,58.58,69.49,100.0
+Missing Value Zero-Imputation,1%,Feature-level manipulation,0.8383,0.8117,0.5195,56.07,67.73,12.19,15.6,58.96,69.78,96.8
+Missing Value Zero-Imputation,5%,Feature-level manipulation,0.8212,0.7941,0.4806,57.32,68.69,14.89,18.5,60.54,71.03,90.4

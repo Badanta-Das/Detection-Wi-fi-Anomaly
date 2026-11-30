@@ -1,0 +1,323 @@
+{
+  "audit_timestamp": 1795594325.1646369,
+  "encapsulation_compatibility": {
+    "LINKTYPE_IEEE802_11 (105)": {
+      "status": "SUPPORTED",
+      "description": "Raw 802.11 frames without Radiotap"
+    },
+    "LINKTYPE_IEEE802_11_RADIOTAP (127)": {
+      "status": "SUPPORTED",
+      "description": "802.11 frames with Radiotap PHY headers"
+    },
+    "LINKTYPE_PRISM_HEADER (119)": {
+      "status": "SUPPORTED",
+      "description": "802.11 with Prism monitoring header"
+    },
+    "LINKTYPE_ETHERNET (1)": {
+      "status": "REJECTED_INCOMPATIBLE",
+      "description": "Ethernet frames lack 802.11 headers (38/45 features missing)"
+    },
+    "LINKTYPE_LINUX_SLL (113)": {
+      "status": "REJECTED_INCOMPATIBLE",
+      "description": "Linux Cooked capture lacks 802.11 headers"
+    },
+    "LINKTYPE_RAW_IP (12)": {
+      "status": "REJECTED_INCOMPATIBLE",
+      "description": "Raw IPv4/IPv6 lacks link-layer 802.11 headers"
+    }
+  },
+  "test_results": {
+    "ethernet_rejection_test": {
+      "file": "independent_capture.pcapng",
+      "passed": true,
+      "rejection_message": "Unsupported PCAP encapsulation: Ethernet frames detected without IEEE 802.11 headers. Ethernet PCAP and raw 802.11 PCAP are not interchangeable. Rejecting incompatible capture format."
+    },
+    "dot11_radiotap_replay_test": {
+      "file": "wifi_deauth_stream_sample.pcap",
+      "total_packets": 1000,
+      "parsed_packets": 1000,
+      "parsing_rate": 1.0,
+      "processing_throughput_pps": 1478.2,
+      "duration_sec": 0.676,
+      "model_inference": {
+        "total_samples": 1000,
+        "iforest_flagged_p95": 1000,
+        "pca_flagged_p95": 1000,
+        "iforest_score_mean": 0.14771,
+        "pca_score_mean": 245794.693642
+      }
+    }
+  },
+  "feature_coverage_matrix": {
+    "frame_len": {
+      "tier": "DIRECT_HEADER_PARSING",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Directly extracted from 802.11 Frame Control and MAC header"
+    },
+    "time_delta": {
+      "tier": "SLIDING_TIME_WINDOW",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Computed across elapsed arrival time queues (1.0s, 5.0s, 10.0s)"
+    },
+    "is_mgmt": {
+      "tier": "DIRECT_HEADER_PARSING",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Directly extracted from 802.11 Frame Control and MAC header"
+    },
+    "is_ctrl": {
+      "tier": "DIRECT_HEADER_PARSING",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Directly extracted from 802.11 Frame Control and MAC header"
+    },
+    "is_data": {
+      "tier": "DIRECT_HEADER_PARSING",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Directly extracted from 802.11 Frame Control and MAC header"
+    },
+    "is_deauth": {
+      "tier": "DIRECT_HEADER_PARSING",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Directly extracted from 802.11 Frame Control and MAC header"
+    },
+    "is_disas": {
+      "tier": "DIRECT_HEADER_PARSING",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Directly extracted from 802.11 Frame Control and MAC header"
+    },
+    "is_beacon": {
+      "tier": "DIRECT_HEADER_PARSING",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Directly extracted from 802.11 Frame Control and MAC header"
+    },
+    "is_assoc_req": {
+      "tier": "DIRECT_HEADER_PARSING",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Directly extracted from 802.11 Frame Control and MAC header"
+    },
+    "is_auth": {
+      "tier": "DIRECT_HEADER_PARSING",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Directly extracted from 802.11 Frame Control and MAC header"
+    },
+    "is_retry": {
+      "tier": "DIRECT_HEADER_PARSING",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Directly extracted from 802.11 Frame Control and MAC header"
+    },
+    "is_protected": {
+      "tier": "DIRECT_HEADER_PARSING",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Directly extracted from 802.11 Frame Control and MAC header"
+    },
+    "duration": {
+      "tier": "DIRECT_HEADER_PARSING",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Directly extracted from 802.11 Frame Control and MAC header"
+    },
+    "signal_dbm": {
+      "tier": "RADIOTAP_PHY_HEADER",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Extracted from Radiotap header if present; defaults to -65 dBm / 24 Mbps if absent"
+    },
+    "datarate": {
+      "tier": "RADIOTAP_PHY_HEADER",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Extracted from Radiotap header if present; defaults to -65 dBm / 24 Mbps if absent"
+    },
+    "reason_code": {
+      "tier": "DIRECT_HEADER_PARSING",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Directly extracted from 802.11 Frame Control and MAC header"
+    },
+    "seq_delta": {
+      "tier": "SEQUENCE_CONTINUITY_ENGINE",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Computed incrementally via transmitter sequence tracking ring buffer"
+    },
+    "is_seq_discontinuity": {
+      "tier": "DIRECT_HEADER_PARSING",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Directly extracted from 802.11 Frame Control and MAC header"
+    },
+    "is_duplicate_seq": {
+      "tier": "DIRECT_HEADER_PARSING",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Directly extracted from 802.11 Frame Control and MAC header"
+    },
+    "is_anomalous_dup": {
+      "tier": "DIRECT_HEADER_PARSING",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Directly extracted from 802.11 Frame Control and MAC header"
+    },
+    "is_out_of_order": {
+      "tier": "DIRECT_HEADER_PARSING",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Directly extracted from 802.11 Frame Control and MAC header"
+    },
+    "rolling_seq_gap_mean": {
+      "tier": "SEQUENCE_CONTINUITY_ENGINE",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Computed incrementally via transmitter sequence tracking ring buffer"
+    },
+    "rolling_seq_discontinuity_rate": {
+      "tier": "SEQUENCE_CONTINUITY_ENGINE",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Computed incrementally via transmitter sequence tracking ring buffer"
+    },
+    "rolling_anomalous_dup_rate": {
+      "tier": "OTHER",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Fully supported"
+    },
+    "win_s_mgmt_ratio": {
+      "tier": "ROLLING_COUNT_WINDOW",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Computed across sliding packet-count windows (W=30, 100, 300)"
+    },
+    "win_s_deauth_rate": {
+      "tier": "ROLLING_COUNT_WINDOW",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Computed across sliding packet-count windows (W=30, 100, 300)"
+    },
+    "win_s_disas_rate": {
+      "tier": "ROLLING_COUNT_WINDOW",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Computed across sliding packet-count windows (W=30, 100, 300)"
+    },
+    "win_s_retry_ratio": {
+      "tier": "ROLLING_COUNT_WINDOW",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Computed across sliding packet-count windows (W=30, 100, 300)"
+    },
+    "win_m_mgmt_ratio": {
+      "tier": "ROLLING_COUNT_WINDOW",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Computed across sliding packet-count windows (W=30, 100, 300)"
+    },
+    "win_m_deauth_count": {
+      "tier": "ROLLING_COUNT_WINDOW",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Computed across sliding packet-count windows (W=30, 100, 300)"
+    },
+    "win_m_disas_count": {
+      "tier": "ROLLING_COUNT_WINDOW",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Computed across sliding packet-count windows (W=30, 100, 300)"
+    },
+    "win_m_beacon_rate": {
+      "tier": "ROLLING_COUNT_WINDOW",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Computed across sliding packet-count windows (W=30, 100, 300)"
+    },
+    "win_m_len_mean": {
+      "tier": "ROLLING_COUNT_WINDOW",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Computed across sliding packet-count windows (W=30, 100, 300)"
+    },
+    "win_m_len_std": {
+      "tier": "ROLLING_COUNT_WINDOW",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Computed across sliding packet-count windows (W=30, 100, 300)"
+    },
+    "win_m_delta_mean": {
+      "tier": "ROLLING_COUNT_WINDOW",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Computed across sliding packet-count windows (W=30, 100, 300)"
+    },
+    "win_m_delta_std": {
+      "tier": "ROLLING_COUNT_WINDOW",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Computed across sliding packet-count windows (W=30, 100, 300)"
+    },
+    "win_l_mgmt_ratio": {
+      "tier": "ROLLING_COUNT_WINDOW",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Computed across sliding packet-count windows (W=30, 100, 300)"
+    },
+    "win_l_retry_ratio": {
+      "tier": "ROLLING_COUNT_WINDOW",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Computed across sliding packet-count windows (W=30, 100, 300)"
+    },
+    "win_m_pkt_rate": {
+      "tier": "ROLLING_COUNT_WINDOW",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Computed across sliding packet-count windows (W=30, 100, 300)"
+    },
+    "time_1s_mgmt_cnt": {
+      "tier": "SLIDING_TIME_WINDOW",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Computed across elapsed arrival time queues (1.0s, 5.0s, 10.0s)"
+    },
+    "time_1s_deauth_cnt": {
+      "tier": "SLIDING_TIME_WINDOW",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Computed across elapsed arrival time queues (1.0s, 5.0s, 10.0s)"
+    },
+    "time_1s_disas_cnt": {
+      "tier": "SLIDING_TIME_WINDOW",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Computed across elapsed arrival time queues (1.0s, 5.0s, 10.0s)"
+    },
+    "time_5s_mgmt_cnt": {
+      "tier": "SLIDING_TIME_WINDOW",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Computed across elapsed arrival time queues (1.0s, 5.0s, 10.0s)"
+    },
+    "time_5s_deauth_cnt": {
+      "tier": "SLIDING_TIME_WINDOW",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Computed across elapsed arrival time queues (1.0s, 5.0s, 10.0s)"
+    },
+    "time_5s_mgmt_ratio": {
+      "tier": "SLIDING_TIME_WINDOW",
+      "supported_in_dot11_pcap": true,
+      "supported_in_ethernet_pcap": false,
+      "notes": "Computed across elapsed arrival time queues (1.0s, 5.0s, 10.0s)"
+    }
+  }
+}

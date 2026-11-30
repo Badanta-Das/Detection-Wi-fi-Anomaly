@@ -1,0 +1,6 @@
+partition,raw_file_pairs,raw_total_files,raw_cls_bytes,raw_cls_decimal_gb,raw_cls_binary_gib,raw_atk_bytes,raw_atk_decimal_gb,raw_atk_binary_gib,raw_cls_rows,raw_atk_rows,processed_parquet_rows,parquet_total_cols,retained_feature_cols,metadata_cols,unknown_truncated_count,effective_atk_alignment_diff,cls_alignment_diff,reconciliation_status
+reduced_train,1,2,886039551,0.886,0.8252,885520384,0.8855,0.8247,1795575,1795575,1795575,48,45,3,0,0,0,VERIFIED
+reduced_test,1,2,280706676,0.2807,0.2614,280494860,0.2805,0.2612,575643,575643,575643,48,45,3,0,0,0,VERIFIED
+full_test,12,24,22598494758,22.5985,21.0465,21977030003,21.977,20.4677,48524866,47207733,48524866,48,45,3,1317133,0,0,VERIFIED_WITH_LIMITATIONS
+full_train,96,192,75532412478,75.5324,70.345,75525722380,75.5257,70.3388,162375247,162375247,162375247,48,45,3,0,0,0,VERIFIED
+TOTAL_DATASET,110,220,99297653463,99.2977,92.4781,98668767627,98.6688,91.8925,213271331,211954198,213271331,48,45,3,1317133,0,0,VERIFIED_WITH_LIMITATIONS

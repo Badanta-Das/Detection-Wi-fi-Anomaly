@@ -1,0 +1,102 @@
+{
+  "timestamp": "2026-11-16 02:28:29",
+  "packet_count": 1000,
+  "production_mean_us": 35385.84,
+  "production_capacity_pps": 28.3,
+  "shadow_mean_us": 21503.75,
+  "shadow_overhead_pct": 60.77,
+  "total_combined_mean_us": 56889.59,
+  "combined_pps": 17.6,
+  "memory": {
+    "rss_start_mb": 150.98,
+    "rss_end_mb": 156.89,
+    "rss_delta_mb": 5.91,
+    "tracemalloc_peak_mb": 2.75
+  },
+  "components": {
+    "feature_extraction_us": {
+      "mean_us": 643.3,
+      "median_us": 609.4,
+      "p95_us": 788.6,
+      "p99_us": 1041.15,
+      "pct_of_total": 1.13
+    },
+    "prod_level_a_prep_us": {
+      "mean_us": 326.19,
+      "median_us": 299.85,
+      "p95_us": 407.33,
+      "p99_us": 528.38,
+      "pct_of_total": 0.57
+    },
+    "prod_level_a_infer_us": {
+      "mean_us": 19688.18,
+      "median_us": 19106.3,
+      "p95_us": 22474.85,
+      "p99_us": 27704.46,
+      "pct_of_total": 34.61
+    },
+    "prod_level_b_prep_us": {
+      "mean_us": 646.56,
+      "median_us": 623.6,
+      "p95_us": 808.03,
+      "p99_us": 1013.08,
+      "pct_of_total": 1.14
+    },
+    "prod_level_b_infer_us": {
+      "mean_us": 13955.17,
+      "median_us": 13380.0,
+      "p95_us": 15596.47,
+      "p99_us": 20849.45,
+      "pct_of_total": 24.53
+    },
+    "prod_arbitration_us": {
+      "mean_us": 25.07,
+      "median_us": 23.2,
+      "p95_us": 29.6,
+      "p99_us": 63.81,
+      "pct_of_total": 0.04
+    },
+    "prod_logging_us": {
+      "mean_us": 101.36,
+      "median_us": 91.7,
+      "p95_us": 121.61,
+      "p99_us": 190.81,
+      "pct_of_total": 0.18
+    },
+    "shadow_dict_extraction_us": {
+      "mean_us": 169.9,
+      "median_us": 162.0,
+      "p95_us": 202.91,
+      "p99_us": 270.89,
+      "pct_of_total": 0.3
+    },
+    "shadow_dataframe_creation_us": {
+      "mean_us": 258.78,
+      "median_us": 244.8,
+      "p95_us": 328.73,
+      "p99_us": 498.13,
+      "pct_of_total": 0.45
+    },
+    "shadow_scaling_us": {
+      "mean_us": 1543.29,
+      "median_us": 1435.3,
+      "p95_us": 1945.54,
+      "p99_us": 2324.62,
+      "pct_of_total": 2.71
+    },
+    "shadow_inference_us": {
+      "mean_us": 19529.75,
+      "median_us": 18876.85,
+      "p95_us": 22204.59,
+      "p99_us": 27055.21,
+      "pct_of_total": 34.33
+    },
+    "shadow_divergence_logic_us": {
+      "mean_us": 2.03,
+      "median_us": 1.9,
+      "p95_us": 2.4,
+      "p99_us": 2.8,
+      "pct_of_total": 0.0
+    }
+  }
+}

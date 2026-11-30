@@ -1,0 +1,81 @@
+{
+  "project_name": "Unsupervised Wi-Fi Anomaly Detection (AWID2)",
+  "stage": 6,
+  "stage_title": "End-to-End Evaluation, Traffic Source Validation & Model Performance Investigation",
+  "random_seed": 42,
+  "paths": {
+    "project_root": "D:\\Study\\Unsupervised Learning\\Project anti 2",
+    "dataset_root": "D:\\Study\\Unsupervised Learning\\Datasets for projects\\New dataset",
+    "stage_5_experiments": "D:\\Study\\Unsupervised Learning\\Datasets for projects\\New dataset\\experiments\\stage_5_baseline_50k",
+    "stage_5_models_dir": "D:\\Study\\Unsupervised Learning\\Datasets for projects\\New dataset\\experiments\\stage_5_baseline_50k\\models",
+    "stage_6_output_dir": "D:\\Study\\Unsupervised Learning\\Project anti 2\\experiments\\stage_6",
+    "stage_6_reports_dir": "D:\\Study\\Unsupervised Learning\\Project anti 2\\reports\\stage_6"
+  },
+  "baseline_models": {
+    "isolation_forest": {
+      "filename": "isolation_forest.joblib",
+      "path": "D:\\Study\\Unsupervised Learning\\Datasets for projects\\New dataset\\experiments\\stage_5_baseline_50k\\models\\isolation_forest.joblib",
+      "sha256": "ef6532f362ed68f52a7918d8bbd1eb25af5a65e2f11b0558a0d36839d45d8a3b",
+      "n_features": 45,
+      "n_estimators": 200,
+      "max_samples": 1024,
+      "contamination": "auto",
+      "random_state": 42,
+      "training_thresholds": {
+        "default_zero": 0.0,
+        "train_p90": 0.088647,
+        "train_p95": 0.098488,
+        "train_p99": 0.117282,
+        "train_p99_5": 0.125672
+      }
+    },
+    "pca_detector": {
+      "filename": "pca_model.joblib",
+      "path": "D:\\Study\\Unsupervised Learning\\Datasets for projects\\New dataset\\experiments\\stage_5_baseline_50k\\models\\pca_model.joblib",
+      "sha256": "e39a300de460ec91104bae6f9a6512b3453f86b757568abe3cd93675365237ee",
+      "n_features": 45,
+      "variance_criterion": "cumulative_variance >= 0.90",
+      "selected_components": 20,
+      "actual_cumulative_variance": 0.904314,
+      "training_thresholds": {
+        "train_p90": 1.155709,
+        "train_p95": 1.638549,
+        "train_p99": 3.424424,
+        "train_p99_5": 4.542261
+      }
+    },
+    "pca_scaler": {
+      "filename": "pca_scaler.joblib",
+      "path": "D:\\Study\\Unsupervised Learning\\Datasets for projects\\New dataset\\experiments\\stage_5_baseline_50k\\models\\pca_scaler.joblib",
+      "sha256": "a84b0adec7fadb5cc4311373a08c176efa768aae76f82eec6f4d7a10855221b0",
+      "scaler_type": "StandardScaler",
+      "n_features_in": 45
+    }
+  },
+  "schema": {
+    "n_features": 45,
+    "features": [
+      "frame_len", "time_delta", "is_mgmt", "is_ctrl", "is_data", "is_deauth",
+      "is_disas", "is_beacon", "is_assoc_req", "is_auth", "is_retry", "is_protected",
+      "duration", "signal_dbm", "datarate", "reason_code", "seq_delta",
+      "is_seq_discontinuity", "is_duplicate_seq", "is_anomalous_dup", "is_out_of_order",
+      "rolling_seq_gap_mean", "rolling_seq_discontinuity_rate", "rolling_anomalous_dup_rate",
+      "win_s_mgmt_ratio", "win_s_deauth_rate", "win_s_disas_rate", "win_s_retry_ratio",
+      "win_m_mgmt_ratio", "win_m_deauth_count", "win_m_disas_count", "win_m_beacon_rate",
+      "win_m_len_mean", "win_m_len_std", "win_m_delta_mean", "win_m_delta_std",
+      "win_l_mgmt_ratio", "win_l_retry_ratio", "win_m_pkt_rate", "time_1s_mgmt_cnt",
+      "time_1s_deauth_cnt", "time_1s_disas_cnt", "time_5s_mgmt_cnt", "time_5s_deauth_cnt",
+      "time_5s_mgmt_ratio"
+    ],
+    "metadata_columns": ["row_id", "session_id", "timestamp"]
+  },
+  "traffic_sources": [
+    "LIVE_CAPTURE_80211",
+    "LIVE_CAPTURE_ETHERNET",
+    "PCAP_REPLAY",
+    "AWID2_REPLAY",
+    "SIMULATION",
+    "IDLE",
+    "CAPTURE_UNAVAILABLE"
+  ]
+}

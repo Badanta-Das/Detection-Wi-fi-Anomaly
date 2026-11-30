@@ -1,0 +1,20 @@
+{
+  "alerts": [],
+  "overview": {
+    "data": {
+      "acknowledged_count": 4,
+      "critical_count": 0,
+      "dismissed_count": 0,
+      "high_count": 1,
+      "informational_count": 0,
+      "investigating_count": 2,
+      "low_count": 2,
+      "medium_count": 37,
+      "new_count": 32,
+      "resolved_count": 2,
+      "total_alerts": 40,
+      "unassigned_count": 35
+    },
+    "success": true
+  }
+}

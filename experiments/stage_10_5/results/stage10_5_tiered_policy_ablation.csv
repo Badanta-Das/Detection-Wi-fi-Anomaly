@@ -1,0 +1,9 @@
+policy_name,packet_precision_pct,packet_recall_pct,packet_fpr_pct,episode_recall_pct,episodes_detected,episodes_missed,total_packet_alerts,total_dedup_incidents,false_incidents_norm_slice,false_incidents_per_hr,rate_ci_95_low,rate_ci_95_high,median_delay_sec,p95_delay_sec,target_less_than_1_inc_hr
+"1. Tier 1 Only (p99.9, s >= 0.9994)",45.4,11.15,1.13,80.0,16,4,11019,80,4,77.35,21.08,198.04,0.005,5.8381,UNMET
+2. Tier 2 Only (Interp A: Global 5-Consecutive p98),29.74,56.69,11.32,95.0,19,1,85518,92,7,135.36,54.42,278.9,0.0595,2.0259,UNMET
+3. Tier 2 Only (Interp B: Per-Stream 5-Consecutive p98),31.29,59.73,11.09,100.0,20,0,85641,96,7,135.36,54.42,278.9,0.0516,2.2732,UNMET
+4. Tier 2 Only (Interp C: 5-Anomalies in 1.0s Window),13.39,92.72,50.7,100.0,20,0,310679,171,19,367.41,221.2,573.75,0.0086,0.3304,UNMET
+5. Tier 1 OR Tier 2 (Interp B Combined),31.07,61.63,11.56,100.0,20,0,88979,123,8,154.7,66.79,304.82,0.0228,1.8449,UNMET
+6. Tier 1 OR Tier 2 (Interp C Combined),13.39,92.75,50.7,100.0,20,0,310739,173,19,367.41,221.2,573.75,0.0044,0.3304,UNMET
+7. Tier 1 AND Tier 2 (Interp B Strict Both),54.04,9.25,0.67,75.0,15,5,7681,35,2,38.67,4.68,139.71,0.021,7.8363,UNMET
+8. Baseline Dual-Engine p99 (No Incident Filter),29.58,55.88,11.24,100.0,20,0,84736,176,24,464.1,297.35,690.54,0.0231,3.2104,UNMET

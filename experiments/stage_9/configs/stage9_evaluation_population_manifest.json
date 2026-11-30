@@ -1,0 +1,27 @@
+{
+  "population_1_stage5_sample": {
+    "source_parquet": "processed/awid2_filtered/reduced_test/features.parquet",
+    "row_ids_parquet": "experiments/stage_5_baseline_50k/samples/test_sample_row_ids.parquet",
+    "total_records": 50000,
+    "attack_records": 3911,
+    "normal_records": 46089,
+    "attack_prevalence_pct": 7.82,
+    "sampling_method": "Deterministic uniform random without replacement (seed 42)"
+  },
+  "population_2_stratified_sample": {
+    "source_parquet": "processed/reduced_test/features.parquet",
+    "total_records": 60000,
+    "attack_records": 44858,
+    "normal_records": 15142,
+    "attack_prevalence_pct": 74.76,
+    "sampling_method": "All 44,858 attacks + 15,142 sampled normal frames (seed 42)"
+  },
+  "population_3_full_corpus": {
+    "source_parquet": "processed/reduced_test/features.parquet",
+    "total_records": 575643,
+    "attack_records": 44858,
+    "normal_records": 530785,
+    "attack_prevalence_pct": 7.79,
+    "sampling_method": "100% complete partition, zero downsampling"
+  }
+}

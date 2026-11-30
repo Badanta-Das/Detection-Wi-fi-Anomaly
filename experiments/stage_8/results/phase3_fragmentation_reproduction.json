@@ -1,0 +1,65 @@
+{
+  "architecture": "MLPRegressor(32, 16, 8, 16, 32), max_iter=15, batch_size=256, early_stopping=True",
+  "feature_set": "45 harmonized features with StandardScaler",
+  "seeds": [
+    {
+      "seed": 42,
+      "cutoff": 90.46,
+      "auc": 0.7998,
+      "frag_recall": 0.8623,
+      "frag_detected": 144,
+      "arp_recall": 0.0006,
+      "arp_detected": 8,
+      "fpr": 0.2055
+    },
+    {
+      "seed": 101,
+      "cutoff": 94.7,
+      "auc": 0.8151,
+      "frag_recall": 0.8683,
+      "frag_detected": 145,
+      "arp_recall": 0.0004,
+      "arp_detected": 6,
+      "fpr": 0.2031
+    },
+    {
+      "seed": 2024,
+      "cutoff": 88.87,
+      "auc": 0.8065,
+      "frag_recall": 0.8683,
+      "frag_detected": 145,
+      "arp_recall": 0.0006,
+      "arp_detected": 8,
+      "fpr": 0.2088
+    },
+    {
+      "seed": 777,
+      "cutoff": 76.21,
+      "auc": 0.8315,
+      "frag_recall": 0.8862,
+      "frag_detected": 148,
+      "arp_recall": 0.0007,
+      "arp_detected": 9,
+      "fpr": 0.2023
+    },
+    {
+      "seed": 9999,
+      "cutoff": 71.91,
+      "auc": 0.8294,
+      "frag_recall": 0.8862,
+      "frag_detected": 148,
+      "arp_recall": 0.001,
+      "arp_detected": 13,
+      "fpr": 0.2106
+    }
+  ],
+  "summary": {
+    "mean_frag_recall": 0.8743,
+    "std_frag_recall": 0.01,
+    "min_frag_recall": 0.8623,
+    "max_frag_recall": 0.8862,
+    "ci95_low": 0.8655,
+    "ci95_high": 0.8831,
+    "total_eligible_frag": 167
+  }
+}

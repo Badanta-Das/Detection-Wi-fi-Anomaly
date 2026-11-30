@@ -1,0 +1,525 @@
+<!-- Page View: Advanced Alert Management Subsystem (Phase 5.9.1) -->
+<div id="page-alert-management" class="page-view">
+    <!-- Operational Queue Scope Banner -->
+    <div class="card" style="margin-bottom: 18px; border-left: 4px solid var(--accent-cyan); background: linear-gradient(90deg, rgba(6, 182, 212, 0.08) 0%, rgba(10, 17, 40, 0.4) 100%);">
+        <div class="card-body" style="padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <span style="font-size: 20px;">🚨</span>
+                <div>
+                    <div style="font-weight: 700; font-size: 14px; color: var(--text-bright);">Operational Security Alert Queue</div>
+                    <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">
+                        Strictly filtered to production-eligible <code style="color: var(--accent-cyan);">ATTACK_ALERT</code> events. Nominal traffic, <code style="color: #93c5fd;">VICTIM_DEGRADED</code> flows, and <code style="color: #fde047;">UNCERTAIN</code> observations remain preserved in telemetry and forensic drill-down.
+                    </div>
+                </div>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <button id="alert-btn-refresh" class="btn btn-secondary btn-sm" title="Refresh alert queue and overview metrics">
+                    🔄 Refresh Queue
+                </button>
+                <button id="alert-btn-backfill" class="btn btn-outline btn-sm" title="Dev-mode operator backfill tool">
+                    📥 Backfill Eligible Events
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODULE A: ALERT OVERVIEW (KPI CARDS) -->
+    <div class="metric-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-bottom: 20px;">
+        <!-- Total Alerts -->
+        <div class="metric-card info">
+            <div class="metric-header">
+                <span class="metric-label">Total Eligible Alerts</span>
+                <span class="metric-icon">🚨</span>
+            </div>
+            <div id="alert-kpi-total" class="metric-value">0</div>
+            <div class="metric-subtext">Active triage queue</div>
+        </div>
+
+        <!-- NEW -->
+        <div class="metric-card" style="border-left: 4px solid #38bdf8;">
+            <div class="metric-header">
+                <span class="metric-label">New / Untriaged</span>
+                <span class="metric-icon">✨</span>
+            </div>
+            <div id="alert-kpi-new" class="metric-value" style="color: #38bdf8;">0</div>
+            <div class="metric-subtext">Requires analyst triage</div>
+        </div>
+
+        <!-- ACKNOWLEDGED -->
+        <div class="metric-card" style="border-left: 4px solid #60a5fa;">
+            <div class="metric-header">
+                <span class="metric-label">Acknowledged</span>
+                <span class="metric-icon">👁️</span>
+            </div>
+            <div id="alert-kpi-acknowledged" class="metric-value" style="color: #60a5fa;">0</div>
+            <div class="metric-subtext">Initial review completed</div>
+        </div>
+
+        <!-- INVESTIGATING -->
+        <div class="metric-card warning">
+            <div class="metric-header">
+                <span class="metric-label">Investigating</span>
+                <span class="metric-icon">🔍</span>
+            </div>
+            <div id="alert-kpi-investigating" class="metric-value" style="color: #f59e0b;">0</div>
+            <div class="metric-subtext">Active forensic triage</div>
+        </div>
+
+        <!-- RESOLVED -->
+        <div class="metric-card normal">
+            <div class="metric-header">
+                <span class="metric-label">Resolved</span>
+                <span class="metric-icon">✅</span>
+            </div>
+            <div id="alert-kpi-resolved" class="metric-value" style="color: #10b981;">0</div>
+            <div class="metric-subtext">Mitigated / closed</div>
+        </div>
+
+        <!-- DISMISSED -->
+        <div class="metric-card" style="border-left: 4px solid #94a3b8;">
+            <div class="metric-header">
+                <span class="metric-label">Dismissed</span>
+                <span class="metric-icon">🗑️</span>
+            </div>
+            <div id="alert-kpi-dismissed" class="metric-value" style="color: #94a3b8;">0</div>
+            <div class="metric-subtext">Benign / false alarms</div>
+        </div>
+
+        <!-- UNASSIGNED -->
+        <div class="metric-card critical">
+            <div class="metric-header">
+                <span class="metric-label">Unassigned</span>
+                <span class="metric-icon">👤</span>
+            </div>
+            <div id="alert-kpi-unassigned" class="metric-value" style="color: #ef4444;">0</div>
+            <div class="metric-subtext">No analyst assigned</div>
+        </div>
+    </div>
+
+    <!-- Severity Distribution Strip -->
+    <div class="card" style="margin-bottom: 20px; padding: 12px 18px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+            <div style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">
+                Operational Severity Distribution
+            </div>
+            <div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap;">
+                <span style="font-size: 12px; display: flex; align-items: center; gap: 6px;">
+                    <span class="badge badge-critical">CRITICAL</span>
+                    <strong id="alert-dist-critical" style="font-family: var(--font-mono); color: #fca5a5;">0</strong>
+                </span>
+                <span style="font-size: 12px; display: flex; align-items: center; gap: 6px;">
+                    <span class="badge badge-high">HIGH</span>
+                    <strong id="alert-dist-high" style="font-family: var(--font-mono); color: #fdba74;">0</strong>
+                </span>
+                <span style="font-size: 12px; display: flex; align-items: center; gap: 6px;">
+                    <span class="badge badge-medium">MEDIUM</span>
+                    <strong id="alert-dist-medium" style="font-family: var(--font-mono); color: #fde047;">0</strong>
+                </span>
+                <span style="font-size: 12px; display: flex; align-items: center; gap: 6px;" title="Assigned exclusively via manual analyst downgrade">
+                    <span class="badge badge-low">LOW (Downgrade)</span>
+                    <strong id="alert-dist-low" style="font-family: var(--font-mono); color: #93c5fd;">0</strong>
+                </span>
+                <span style="font-size: 12px; display: flex; align-items: center; gap: 6px;">
+                    <span class="badge badge-info">INFO</span>
+                    <strong id="alert-dist-info" style="font-family: var(--font-mono); color: #67e8f9;">0</strong>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODULE B: ALERT QUEUE TABLE & FILTERS -->
+    <div class="card">
+        <div class="card-header" style="flex-wrap: wrap; gap: 12px;">
+            <div class="card-title">
+                <span>📋</span> Operational Alert Triage Queue
+            </div>
+
+            <!-- Filter Toolbar -->
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <!-- Search Input -->
+                <div style="position: relative;">
+                    <input type="text" id="alert-filter-search" class="form-control" placeholder="Search alert, event, MAC, IP..." style="padding-left: 28px; width: 220px; font-size: 12px;">
+                    <span style="position: absolute; left: 9px; top: 7px; color: var(--text-muted); font-size: 12px;">🔍</span>
+                </div>
+
+                <!-- Status Filter -->
+                <select id="alert-filter-status" class="form-select" style="width: 145px; font-size: 12px;">
+                    <option value="">Status: All</option>
+                    <option value="NEW">NEW</option>
+                    <option value="ACKNOWLEDGED">ACKNOWLEDGED</option>
+                    <option value="INVESTIGATING">INVESTIGATING</option>
+                    <option value="RESOLVED">RESOLVED</option>
+                    <option value="DISMISSED">DISMISSED</option>
+                </select>
+
+                <!-- Severity Filter -->
+                <select id="alert-filter-severity" class="form-select" style="width: 155px; font-size: 12px;">
+                    <option value="">Severity: All</option>
+                    <option value="CRITICAL">CRITICAL</option>
+                    <option value="HIGH">HIGH</option>
+                    <option value="MEDIUM">MEDIUM</option>
+                    <option value="LOW">LOW</option>
+                    <option value="INFORMATIONAL">INFORMATIONAL</option>
+                </select>
+
+                <!-- Assignee Filter -->
+                <select id="alert-filter-assignee" class="form-select" style="width: 165px; font-size: 12px;">
+                    <option value="">Assignee: All</option>
+                    <option value="UNASSIGNED">UNASSIGNED</option>
+                </select>
+
+                <!-- Sort Order -->
+                <select id="alert-sort-order" class="form-select" style="width: 145px; font-size: 12px;">
+                    <option value="created_desc">Newest First</option>
+                    <option value="created_asc">Oldest First</option>
+                    <option value="score_desc">Highest Score</option>
+                    <option value="score_asc">Lowest Score</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="card-body" style="padding: 0;">
+            <!-- Stale Data Warning Banner (Background Refresh Failure) -->
+            <div id="alert-queue-stale-banner" style="display: none; padding: 10px 18px; background: rgba(245, 158, 11, 0.12); border-bottom: 1px solid rgba(245, 158, 11, 0.3); color: #fbbf24; font-size: 12px; align-items: center; justify-content: space-between;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <span>⚠️</span>
+                    <span><strong>Cached Data Notice:</strong> Background refresh failed (<span id="alert-queue-stale-msg">Connection error</span>). Retaining verified records loaded at <span id="alert-queue-stale-time">--</span>.</span>
+                </div>
+                <button id="alert-btn-stale-retry" class="btn btn-secondary btn-xs" style="padding: 3px 8px; font-size: 11px;">Retry Refresh</button>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div id="alert-queue-loading" style="display: none; padding: 40px; text-align: center;">
+                <div class="spinner" style="margin: 0 auto 12px;"></div>
+                <div style="color: var(--text-muted); font-size: 13px;">Querying operational alert records...</div>
+            </div>
+
+            <!-- Error State -->
+            <div id="alert-queue-error" style="display: none; padding: 30px; text-align: center;">
+                <div style="font-size: 28px; margin-bottom: 8px;">⚠️</div>
+                <div id="alert-queue-error-msg" style="color: #f87171; font-weight: 600; margin-bottom: 12px;">Failed to load alerts.</div>
+                <button id="alert-btn-retry" class="btn btn-secondary btn-sm">Retry Request</button>
+            </div>
+
+            <!-- Empty State -->
+            <div id="alert-queue-empty" style="display: none; padding: 50px 20px; text-align: center;">
+                <div style="font-size: 36px; margin-bottom: 10px;">🛡️</div>
+                <div style="font-size: 15px; font-weight: 600; color: var(--text-bright); margin-bottom: 6px;">No Operational Alerts in Queue</div>
+                <div style="font-size: 12px; color: var(--text-muted); max-width: 440px; margin: 0 auto 16px;">
+                    No security events currently match the applied filters, or no production <code style="color: var(--accent-cyan);">ATTACK_ALERT</code> anomalies have been ingested.
+                </div>
+            </div>
+
+            <!-- Alerts Table -->
+            <div class="table-responsive" id="alert-queue-table-wrap">
+                <table class="table" style="margin: 0;">
+                    <thead>
+                        <tr>
+                            <th style="width: 150px;">Alert ID</th>
+                            <th style="width: 110px;">Severity</th>
+                            <th style="width: 120px;">Status</th>
+                            <th style="width: 145px;">Capture Source</th>
+                            <th>Forensic Explanation / Vector</th>
+                            <th style="width: 95px;">Score</th>
+                            <th style="width: 140px;">Transmitter / Host</th>
+                            <th style="width: 130px;">Assigned Analyst</th>
+                            <th style="width: 70px; text-align: center;">Notes</th>
+                            <th style="width: 130px;">Created</th>
+                            <th style="width: 80px; text-align: center;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="alert-queue-table-body">
+                        <!-- Rendered via alert_management.js -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination Bar -->
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; border-top: 1px solid var(--border-color); background: rgba(10, 17, 40, 0.3); font-size: 12px;">
+                <div style="color: var(--text-muted);">
+                    Showing <strong id="alert-page-start" style="color: var(--text-bright);">0</strong> - <strong id="alert-page-end" style="color: var(--text-bright);">0</strong> of <strong id="alert-page-total" style="color: var(--text-bright);">0</strong> alerts
+                </div>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 6px;">
+                        <span style="color: var(--text-muted);">Page size:</span>
+                        <select id="alert-page-size" class="form-select" style="width: 70px; padding: 2px 6px; font-size: 11px;">
+                            <option value="10">10</option>
+                            <option value="25" selected>25</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+                    </div>
+                    <button id="alert-btn-prev" class="btn btn-secondary btn-sm" disabled>&larr; Prev</button>
+                    <span id="alert-page-current" style="font-weight: 600; color: var(--text-bright); padding: 0 4px;">Page 1</span>
+                    <button id="alert-btn-next" class="btn btn-secondary btn-sm" disabled>Next &rarr;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODULE C: SLIDE-OUT ALERT DETAIL DRAWER -->
+    <div id="alert-detail-drawer" class="detail-drawer" style="display: none;">
+        <div class="detail-drawer-backdrop" id="alert-drawer-backdrop"></div>
+        <div class="detail-drawer-panel">
+            <!-- Drawer Header -->
+            <div class="detail-drawer-header">
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                    <span style="font-size: 18px;">🛡️</span>
+                    <div>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <h3 id="alert-drawer-id" style="margin: 0; font-size: 16px; font-weight: 700; color: var(--text-bright); font-family: var(--font-mono);">ALT-ID</h3>
+                            <span id="alert-drawer-severity-badge" class="badge badge-medium">MEDIUM</span>
+                            <span id="alert-drawer-status-badge" class="badge badge-info">NEW</span>
+                        </div>
+                        <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">
+                            Source Event: <code id="alert-drawer-event-id" style="color: var(--accent-cyan);">-</code>
+                        </div>
+                    </div>
+                </div>
+                <button id="alert-drawer-close" class="modal-close" title="Close drawer">&times;</button>
+            </div>
+
+            <!-- Drawer Tab Strip -->
+            <div class="detail-drawer-tabs">
+                <button class="drawer-tab-btn active" data-tab="overview">📊 Overview & Evidence</button>
+                <button class="drawer-tab-btn" data-tab="lifecycle">⚡ Lifecycle Triage</button>
+                <button class="drawer-tab-btn" data-tab="assignment">👤 Ownership</button>
+                <button class="drawer-tab-btn" data-tab="severity">⚖️ Severity Override</button>
+                <button class="drawer-tab-btn" data-tab="notes">📝 Notes (<span id="alert-drawer-notes-count">0</span>)</button>
+                <button class="drawer-tab-btn" data-tab="history">📜 Audit History</button>
+                <button class="drawer-tab-btn" data-tab="escalation">🔍 Investigation</button>
+            </div>
+
+            <!-- Drawer Body -->
+            <div class="detail-drawer-body">
+                <!-- TAB 1: OVERVIEW & EVIDENCE -->
+                <div id="alert-tab-pane-overview" class="drawer-tab-pane" style="display: block;">
+                    <!-- Key Metric Banner -->
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 18px;">
+                        <div style="background: rgba(15, 23, 42, 0.6); padding: 10px; border-radius: 6px; border: 1px solid var(--border-color);">
+                            <div style="font-size: 10px; color: var(--text-muted); text-transform: uppercase;">Anomaly Score</div>
+                            <div id="alert-detail-score" style="font-size: 16px; font-weight: 700; font-family: var(--font-mono); color: #f87171; margin-top: 2px;">--</div>
+                        </div>
+                        <div style="background: rgba(15, 23, 42, 0.6); padding: 10px; border-radius: 6px; border: 1px solid var(--border-color);">
+                            <div style="font-size: 10px; color: var(--text-muted); text-transform: uppercase;">Deployed Threshold</div>
+                            <div id="alert-detail-threshold" style="font-size: 16px; font-weight: 700; font-family: var(--font-mono); color: var(--text-bright); margin-top: 2px;">--</div>
+                        </div>
+                        <div style="background: rgba(15, 23, 42, 0.6); padding: 10px; border-radius: 6px; border: 1px solid var(--border-color);">
+                            <div style="font-size: 10px; color: var(--text-muted); text-transform: uppercase;">Confidence</div>
+                            <div id="alert-detail-confidence" style="font-size: 16px; font-weight: 700; font-family: var(--font-mono); color: var(--text-muted); margin-top: 2px;">N/A</div>
+                        </div>
+                        <div style="background: rgba(15, 23, 42, 0.6); padding: 10px; border-radius: 6px; border: 1px solid var(--border-color);">
+                            <div style="font-size: 10px; color: var(--text-muted); text-transform: uppercase;">Detector Engine</div>
+                            <div id="alert-detail-detector" style="font-size: 13px; font-weight: 600; color: var(--accent-cyan); margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">--</div>
+                        </div>
+                    </div>
+
+                    <!-- Policy Explanation -->
+                    <div class="card" style="margin-bottom: 16px; border-left: 3px solid var(--accent-blue);">
+                        <div class="card-body" style="padding: 12px 14px;">
+                            <div style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px;">Severity Policy Justification</div>
+                            <div id="alert-detail-explanation" style="font-size: 13px; color: var(--text-bright); font-weight: 500;">--</div>
+                            <div style="font-size: 11px; color: var(--text-muted); margin-top: 6px; font-style: italic;">
+                                Note: Confidence is rendered as N/A because unsupervised Isolation Forest scores are raw metric margins and not calibrated probabilities.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Network & Vector Context -->
+                    <div class="card" style="margin-bottom: 16px;">
+                        <div class="card-header" style="padding: 10px 14px;">
+                            <div class="card-title" style="font-size: 12px;">📡 Network Vector Attributes</div>
+                        </div>
+                        <div class="card-body" style="padding: 12px 14px;">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 12px;">
+                                <div><span style="color: var(--text-muted);">Transmitter MAC:</span> <strong id="alert-detail-transmitter" style="font-family: var(--font-mono); color: var(--text-bright);">--</strong></div>
+                                <div><span style="color: var(--text-muted);">Protocol / Subtype:</span> <strong id="alert-detail-protocol" style="font-family: var(--font-mono); color: var(--text-bright);">--</strong></div>
+                                <div><span style="color: var(--text-muted);">Source IP:</span> <strong id="alert-detail-src-ip" style="font-family: var(--font-mono); color: var(--text-bright);">--</strong></div>
+                                <div><span style="color: var(--text-muted);">Destination IP & Port:</span> <strong id="alert-detail-dst-ip" style="font-family: var(--font-mono); color: var(--text-bright);">--</strong></div>
+                                <div><span style="color: var(--text-muted);">Capture Source:</span> <strong id="alert-detail-source" style="color: var(--text-bright);">--</strong></div>
+                                <div><span style="color: var(--text-muted);">Event Timestamp:</span> <strong id="alert-detail-timestamp" style="color: var(--text-bright);">--</strong></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Raw Evidence JSON -->
+                    <div class="card">
+                        <div class="card-header" style="padding: 10px 14px;">
+                            <div class="card-title" style="font-size: 12px;">🔍 Corroborating Forensic Evidence</div>
+                        </div>
+                        <div class="card-body" style="padding: 12px 14px;">
+                            <pre id="alert-detail-evidence-json" style="margin: 0; padding: 10px; background: rgba(0,0,0,0.4); border-radius: 4px; font-size: 11px; max-height: 220px; overflow-y: auto; color: var(--accent-cyan); font-family: var(--font-mono);">{}</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: LIFECYCLE TRIAGE -->
+                <div id="alert-tab-pane-lifecycle" class="drawer-tab-pane" style="display: none;">
+                    <div class="card" style="margin-bottom: 16px;">
+                        <div class="card-body" style="padding: 14px;">
+                            <div style="font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px;">State Machine Lifecycle Controls</div>
+                            <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px;">
+                                Deterministic state machine enforcement. Only legally permitted target transitions can be executed.
+                            </div>
+
+                            <div id="alert-lifecycle-buttons" style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                <!-- Buttons injected dynamically based on current status -->
+                            </div>
+
+                            <div id="alert-lifecycle-error" style="display: none; margin-top: 12px; padding: 8px 12px; background: rgba(239, 68, 68, 0.15); border: 1px solid var(--severity-critical); border-radius: 4px; color: #fca5a5; font-size: 12px;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Resolution / Dismissal Context (if closed) -->
+                    <div id="alert-closed-info" class="card" style="display: none;">
+                        <div class="card-header" style="padding: 10px 14px;">
+                            <div class="card-title" style="font-size: 12px;">Outcome & Closure Notes</div>
+                        </div>
+                        <div class="card-body" style="padding: 12px 14px; font-size: 12px;">
+                            <div id="alert-closed-text" style="color: var(--text-bright);">--</div>
+                            <div id="alert-closed-meta" style="font-size: 11px; color: var(--text-muted); margin-top: 6px;">--</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: OWNERSHIP -->
+                <div id="alert-tab-pane-assignment" class="drawer-tab-pane" style="display: none;">
+                    <div class="card">
+                        <div class="card-body" style="padding: 16px;">
+                            <div style="font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 10px;">Analyst Triage Assignment</div>
+                            <div class="alert-security-notice" style="font-size: 11px; color: #fde047; margin-bottom: 14px; background: rgba(234, 179, 8, 0.12); border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 4px; line-height: 1.4;">
+                                ⚠️ <strong>Local Laboratory Notice:</strong> Self-reported display roster for SOC workflow triage. Does not enforce authenticated role-based access control (RBAC). Analyst identities are self-reported display identities for local laboratory workflow. The system does not enforce authenticated user sessions or role-based access control.
+                            </div>
+
+                            <div style="margin-bottom: 14px;">
+                                <label style="display: block; font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px;">Current Assignee:</label>
+                                <div id="alert-drawer-assignee-text" style="font-size: 14px; font-weight: 700; color: var(--text-bright);">UNASSIGNED</div>
+                            </div>
+
+                            <div style="margin-bottom: 14px;">
+                                <label style="display: block; font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px;">Assign to Registered Analyst:</label>
+                                <select id="alert-assign-select" class="form-select" style="font-size: 12px; margin-bottom: 10px;">
+                                    <option value="">Select Analyst...</option>
+                                </select>
+                                <input type="text" id="alert-assign-notes" class="form-control" placeholder="Optional assignment note..." style="font-size: 12px; margin-bottom: 10px;">
+                                <div style="display: flex; gap: 8px;">
+                                    <button id="alert-btn-do-assign" class="btn btn-primary btn-sm">Assign Alert</button>
+                                    <button id="alert-btn-do-unassign" class="btn btn-secondary btn-sm">Unassign</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: SEVERITY OVERRIDE -->
+                <div id="alert-tab-pane-severity" class="drawer-tab-pane" style="display: none;">
+                    <div class="card">
+                        <div class="card-body" style="padding: 16px;">
+                            <div style="font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 10px;">Manual Severity Override</div>
+                            <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 14px;">
+                                Overrides the automated multi-factor policy. Requires a non-empty audit rationale. <strong style="color: #93c5fd;">LOW severity</strong> is available exclusively through manual downgrade.
+                            </div>
+
+                            <div style="margin-bottom: 12px;">
+                                <label style="display: block; font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px;">Target Severity:</label>
+                                <select id="alert-override-select" class="form-select" style="font-size: 12px;">
+                                    <option value="CRITICAL">CRITICAL</option>
+                                    <option value="HIGH">HIGH</option>
+                                    <option value="MEDIUM">MEDIUM</option>
+                                    <option value="LOW">LOW (Manual Downgrade)</option>
+                                    <option value="INFORMATIONAL">INFORMATIONAL</option>
+                                </select>
+                            </div>
+
+                            <div style="margin-bottom: 12px;">
+                                <label style="display: block; font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px;">Justification Reason (Mandatory):</label>
+                                <textarea id="alert-override-reason" class="form-control" rows="3" placeholder="Provide empirical rationale for severity override..." style="font-size: 12px;"></textarea>
+                            </div>
+
+                            <div style="margin-bottom: 14px;">
+                                <label style="display: block; font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px;">Author / Actor:</label>
+                                <input type="text" id="alert-override-actor" class="form-control" value="SOC Analyst" style="font-size: 12px;">
+                            </div>
+
+                            <button id="alert-btn-do-override" class="btn btn-primary btn-sm">Record Severity Override</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 5: NOTES & REVISIONS -->
+                <div id="alert-tab-pane-notes" class="drawer-tab-pane" style="display: none;">
+                    <!-- Add Note Form -->
+                    <div class="card" style="margin-bottom: 16px;">
+                        <div class="card-body" style="padding: 14px;">
+                            <div style="font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px;">Add Versioned Work Note</div>
+                            <textarea id="alert-new-note-content" class="form-control" rows="2" placeholder="Record investigation findings or hypothesis notes..." style="font-size: 12px; margin-bottom: 8px;"></textarea>
+                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                                <label style="font-size: 12px; display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                                    <input type="checkbox" id="alert-new-note-pinned">
+                                    <span>Pin note to top</span>
+                                </label>
+                                <button id="alert-btn-save-note" class="btn btn-primary btn-sm">Save Note</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notes List -->
+                    <div id="alert-notes-list" style="display: flex; flex-direction: column; gap: 10px;">
+                        <!-- Injected dynamically -->
+                    </div>
+                </div>
+
+                <!-- TAB 6: AUDIT HISTORY -->
+                <div id="alert-tab-pane-history" class="drawer-tab-pane" style="display: none;">
+                    <div class="card">
+                        <div class="card-header" style="padding: 10px 14px;">
+                            <div class="card-title" style="font-size: 12px;">📜 Append-Only Audit Timeline</div>
+                        </div>
+                        <div class="card-body" style="padding: 14px;">
+                            <div class="alert-security-notice" style="font-size: 11px; color: #fde047; margin-bottom: 14px; background: rgba(234, 179, 8, 0.12); border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 4px; line-height: 1.4;">
+                                ⚠️ <strong>Local Laboratory Notice:</strong> Self-reported display roster for SOC workflow triage. Does not enforce authenticated role-based access control (RBAC). Analyst identities are self-reported display identities for local laboratory workflow. The system does not enforce authenticated user sessions or role-based access control.
+                            </div>
+                            <div id="alert-audit-timeline" class="timeline-container" style="position: relative; padding-left: 20px;">
+                                <!-- Timeline entries injected dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 7: INVESTIGATION ESCALATION -->
+                <div id="alert-tab-pane-escalation" class="drawer-tab-pane" style="display: none;">
+                    <div class="card">
+                        <div class="card-body" style="padding: 16px;">
+                            <div style="font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px;">Phase 5.6 Forensic Escalation</div>
+
+                            <!-- Linked Investigation Active State -->
+                            <div id="alert-escalation-linked" style="display: none; padding: 14px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 6px; margin-bottom: 14px;">
+                                <div style="font-size: 13px; font-weight: 700; color: #10b981; margin-bottom: 4px;">Linked Security Investigation</div>
+                                <div style="font-size: 12px; color: var(--text-bright); margin-bottom: 10px;">
+                                    This alert is actively associated with Investigation <strong id="alert-linked-inv-id" style="font-family: var(--font-mono);">INV-XXX</strong>.
+                                </div>
+                                <button id="alert-btn-open-investigation" class="btn btn-primary btn-sm">Open in Investigation Centre &rarr;</button>
+                            </div>
+
+                            <!-- Unlinked Escalation Form -->
+                            <div id="alert-escalation-form">
+                                <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">
+                                    Escalate this corroborated alert to an official forensic investigation. Preserves event provenance and opens hypothesis tracking.
+                                </div>
+                                <div style="margin-bottom: 10px;">
+                                    <label style="display: block; font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px;">Investigation Title:</label>
+                                    <input type="text" id="alert-esc-title" class="form-control" placeholder="E.g. Deauth Anomaly Campaign Investigation" style="font-size: 12px;">
+                                </div>
+                                <div style="margin-bottom: 10px;">
+                                    <label style="display: block; font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px;">Initial Scope & Description:</label>
+                                    <textarea id="alert-esc-desc" class="form-control" rows="2" placeholder="Describe initial forensic hypothesis..." style="font-size: 12px;"></textarea>
+                                </div>
+                                <button id="alert-btn-do-escalate" class="btn btn-primary btn-sm">⚡ Escalate to Investigation</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

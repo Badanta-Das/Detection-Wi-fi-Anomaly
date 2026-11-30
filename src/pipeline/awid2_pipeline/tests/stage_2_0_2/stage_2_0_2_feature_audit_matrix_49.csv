@@ -1,0 +1,50 @@
+feature,source,formula,expected_value,actual_value,dtype,test_result,evidence
+frame_len,Col 7,"clip(to_numeric(col[7], default=0), 0, 65535)",128.0,128.0,float32,PASS,Row 0 frame.len=128; Row 7 default=0; Row 8 clip 65535
+time_delta,Col 4,"clip(to_numeric(col[4], default=0.0001), 0.0, 3600.0)",0.005,0.005,float32,PASS,Row 0 delta=0.005; Row 7 default=0.0001; Row 8 clip 3600.0
+is_mgmt,Col 65,float(col[65] == 0),1.0,1.0,float32,PASS,Row 0 type=0 -> 1.0; Row 5 type=1 -> 0.0; Row 6 type=2 -> 0.0
+is_ctrl,Col 65,float(col[65] == 1),1.0,1.0,float32,PASS,Row 5 type=1 -> 1.0; Row 0 type=0 -> 0.0
+is_data,Col 65,float(col[65] == 2),1.0,1.0,float32,PASS,Row 6 type=2 -> 1.0; Row 0 type=0 -> 0.0
+is_deauth,"Col 65, 66",float(col[65]==0 and col[66]==12),1.0,1.0,float32,PASS,"Row 1 type=0, subtype=12 -> 1.0; Row 0 -> 0.0"
+is_disas,"Col 65, 66",float(col[65]==0 and col[66]==10),1.0,1.0,float32,PASS,"Row 2 type=0, subtype=10 -> 1.0; Row 0 -> 0.0"
+is_beacon,"Col 65, 66",float(col[65]==0 and col[66]==8),1.0,1.0,float32,PASS,"Row 0 type=0, subtype=8 -> 1.0; Row 1 -> 0.0"
+is_assoc_req,"Col 65, 66",float(col[65]==0 and col[66]==0),1.0,1.0,float32,PASS,"Row 3 type=0, subtype=0 -> 1.0; Row 0 -> 0.0"
+is_auth,"Col 65, 66",float(col[65]==0 and col[66]==11),1.0,1.0,float32,PASS,"Row 4 type=0, subtype=11 -> 1.0; Row 0 -> 0.0"
+is_retry,Col 69,"clip(to_numeric(col[69], default=0), 0, 1)",1.0,1.0,float32,PASS,Row 2 retry=1 -> 1.0; Row 0 retry=0 -> 0.0; Row 8 clip 1.0
+is_protected,Col 72,"clip(to_numeric(col[72], default=0), 0, 1)",1.0,1.0,float32,PASS,Row 6 protected=1 -> 1.0; Row 0 protected=0 -> 0.0
+duration,Col 74,"clip(to_numeric(col[74], default=0), 0, 32767)",30.0,30.0,float32,PASS,Row 1 duration=30; Row 7 default=0; Row 8 clip 32767.0
+signal_dbm,Col 60,"clip(to_numeric(col[60], default=-65), -120.0, 0.0)",-50.0,-50.0,float32,PASS,Row 4 signal=-50.0 dBm; Row 7 default=-65.0 dBm; Row 8 clip 0.0
+datarate,Col 46,"clip(to_numeric(col[46], default=24.0), 0.0, 1000.0)",54.0,54.0,float32,PASS,Row 4 rate=54.0 Mbps; Row 7 default=24.0 Mbps; Row 8 clip 1000.0
+reason_code,Col 109,"clip(parse_hex_or_int(col[109], default=0), 0, 65535)",7.0,7.0,float32,PASS,Row 1 reason=7; Row 2 hex 0x0002 -> 2.0; Row 7 default 0.0
+has_disconnect_reason,Col 109,float(reason_code > 0),1.0,1.0,float32,PASS,Row 1 reason 7 > 0 -> 1.0; Row 0 reason 0 -> 0.0
+is_reason_code_7,Col 109,float(reason_code == 7),1.0,1.0,float32,PASS,Row 1 reason 7 -> 1.0; Row 2 reason 2 -> 0.0
+has_valid_seq,Col 81,float(col[81] is not null and valid),1.0,1.0,float32,PASS,Row 0 seq 10 -> 1.0; Row 8 missing '?' -> 0.0
+seq_delta,Col 81,((curr - prev + 2048) % 4096) - 2048,1.0,1.0,float32,PASS,Row 1 (11 - 10) = +1.0; Row 7 wrap (1 - 4095) = +2.0; Row 5 late (12 - 15) = -3.0
+is_seq_discontinuity,Derived sequence,float(delta > 1 or is_late or (delta==0 and retry==0)),1.0,1.0,float32,PASS,Row 2 gap 4 > 1 -> 1.0; Row 4 anom dup -> 1.0; Row 1 delta 1 -> 0.0
+is_duplicate_seq,Derived sequence,float(seq_delta == 0),1.0,1.0,float32,PASS,Row 3 seq 15 after 15 -> 1.0; Row 1 delta 1 -> 0.0
+is_anomalous_dup,Derived sequence,float(seq_delta == 0 and retry == 0),1.0,1.0,float32,PASS,Row 4 dup with retry=0 -> 1.0; Row 3 dup with retry=1 -> 0.0
+is_out_of_order,Derived sequence,float(seq_delta < 0 and not wrap),1.0,1.0,float32,PASS,Row 5 seq 12 after 15 (delta -3) -> 1.0; Row 1 -> 0.0
+rolling_seq_gap_mean,Derived sequence,rolling mean abs(seq_delta) W=50,1.6666666666666667,1.6666666,float32,PASS,"Row 0..2 abs deltas [0, 1, 4] -> mean 1.6667"
+rolling_seq_discontinuity_rate,Derived sequence,rolling mean is_seq_discontinuity W=50,0.3333333333333333,0.33333334,float32,PASS,"Row 0..2 discontinuities [0, 0, 1] -> rate 0.3333"
+rolling_anomalous_dup_rate,Derived sequence,rolling mean is_anomalous_dup W=50,0.2,0.2,float32,PASS,"Row 0..4 anom dups [0, 0, 0, 0, 1] -> rate 0.2000"
+win_s_mgmt_ratio,Count Window W=30,mean(is_mgmt in last 30 frames),1.0,1.0,float32,PASS,Row 29: first 30 frames are all mgmt -> 30/30 = 1.0
+win_s_deauth_rate,Count Window W=30,mean(is_deauth in last 30 frames),0.3333333333333333,0.33333334,float32,PASS,Row 29: 10 deauths in 30 frames -> rate 0.3333
+win_s_disas_rate,Count Window W=30,mean(is_disas in last 30 frames),0.3333333333333333,0.33333334,float32,PASS,Row 29: 10 disas in 30 frames -> rate 0.3333
+win_s_retry_ratio,Count Window W=30,mean(is_retry in last 30 frames),0.5,0.5,float32,PASS,Row 149: alternating retries in data traffic -> 15/30 = 0.50
+win_m_mgmt_ratio,Count Window W=100,mean(is_mgmt in last 100 frames),1.0,1.0,float32,PASS,Row 99: first 100 frames are all mgmt -> 100/100 = 1.0
+win_m_deauth_count,Count Window W=100,sum(is_deauth in last 100 frames),10.0,10.0,float32,PASS,Row 99: exactly 10 deauths occurred in first 100 frames -> 10.0
+win_m_disas_count,Count Window W=100,sum(is_disas in last 100 frames),10.0,10.0,float32,PASS,Row 99: exactly 10 disas occurred in first 100 frames -> 10.0
+win_m_beacon_rate,Count Window W=100,mean(is_beacon in last 100 frames),0.8,0.8,float32,PASS,Row 99: 80 beacons out of 100 frames -> 80/100 = 0.80
+win_m_len_mean,Count Window W=100,mean(frame_len in last 100 frames),115.6,115.6,float32,PASS,Row 99: (640 + 680 + 10240) / 100 = 115.60
+win_m_len_std,Count Window W=100,std(frame_len in last 100 frames),24.94114283790152,24.941143,float32,PASS,Row 99: sample std of lengths = 24.9411
+win_m_delta_mean,Count Window W=100,mean(time_delta in last 100 frames),0.05,0.05,float32,PASS,Row 99: constant delta 0.05 -> mean 0.05
+win_m_delta_std,Count Window W=100,std(time_delta in last 100 frames),0.0,0.0,float32,PASS,Row 99: constant delta 0.05 -> std 0.00
+win_l_mgmt_ratio,Count Window W=300,mean(is_mgmt in last 300 frames),0.3333333333333333,0.33333334,float32,PASS,Row 299: 100 mgmt in 300 frames -> ratio 0.3333
+win_l_retry_ratio,Count Window W=300,mean(is_retry in last 300 frames),0.3333333333333333,0.33333334,float32,PASS,Row 299: 100 retries in 300 frames -> ratio 0.3333
+win_m_pkt_rate,Count Window W=100,mean(1 / time_delta) W=100,20.0,20.0,float32,PASS,Row 99: delta=0.05 -> 1/0.05 = 20.0 packets/sec
+time_1s_mgmt_cnt,Time Window 1.0s,"count(is_mgmt in [t - 1.0s, t])",11.0,11.0,float32,PASS,Row 10 (t=0.5s): 11 mgmt frames in 0.5s interval -> 11.0
+time_1s_deauth_cnt,Time Window 1.0s,"count(is_deauth in [t - 1.0s, t])",10.0,10.0,float32,PASS,Row 9 (t=0.45s): 10 deauths active in 1s -> 10.0; Row 50 expired -> 0.0
+time_1s_disas_cnt,Time Window 1.0s,"count(is_disas in [t - 1.0s, t])",10.0,10.0,float32,PASS,Row 19 (t=0.95s): 10 disas active in 1s -> 10.0; Row 50 expired -> 0.0
+time_5s_mgmt_cnt,Time Window 5.0s,"count(is_mgmt in [t - 5.0s, t])",100.0,100.0,float32,PASS,Row 99 (t=4.95s): 100 mgmt frames in 5s interval -> 100.0
+time_5s_deauth_cnt,Time Window 5.0s,"count(is_deauth in [t - 5.0s, t])",10.0,10.0,float32,PASS,Row 99 (t=4.95s): 100 deauths within 5s -> 10.0; Row 150 expired -> 0.0
+time_5s_mgmt_ratio,Time Window 5.0s,"count(mgmt) / count(total in [t - 5.0s, t])",1.0,1.0,float32,PASS,Row 99 (t=4.95s): 100 mgmt / 100 total = 1.0
+time_10s_deauth_cnt,Time Window 10.0s,"count(is_deauth in [t - 10.0s, t])",10.0,10.0,float32,PASS,Row 150 (t=7.5s): deauths at t=0..0.45s (7.0s ago) inside 10s -> 10.0; Row 250 expired -> 0.0

@@ -1,0 +1,51 @@
+<!-- Page View: Traffic Analytics -->
+<div id="page-traffic-analytics" class="page-view">
+    <div class="metric-grid">
+        <div class="metric-card">
+            <div class="metric-header"><span class="metric-label">Total Traffic</span><span>📦</span></div>
+            <div class="metric-value" id="analytics-total-pkts">0</div>
+            <div class="metric-subtext">Cumulative packets</div>
+        </div>
+        <div class="metric-card normal">
+            <div class="metric-header"><span class="metric-label">Processed Flow Packets</span><span>⚙️</span></div>
+            <div class="metric-value" id="analytics-proc-pkts">0</div>
+            <div class="metric-subtext">Successfully parsed</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-header"><span class="metric-label">Dropped Packets</span><span>🚫</span></div>
+            <div class="metric-value" id="analytics-drop-pkts">0</div>
+            <div class="metric-subtext">Overload drops</div>
+        </div>
+        <div class="metric-card info">
+            <div class="metric-header"><span class="metric-label">Current Throughput</span><span>⚡</span></div>
+            <div class="metric-value" id="analytics-line-rate">0.0 pps</div>
+            <div class="metric-subtext">Line-rate velocity</div>
+        </div>
+    </div>
+
+    <div class="grid-2col">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">📈 Line Rate Throughput Over Time</div>
+                <span class="badge badge-normal badge-pulse">1Hz Live</span>
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="analytics-rate-chart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">📊 Protocol Distribution</div>
+                <span class="badge badge-info">Network Layer</span>
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="analytics-proto-chart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

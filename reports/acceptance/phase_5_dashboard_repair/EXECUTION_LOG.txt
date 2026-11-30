@@ -1,0 +1,118 @@
+================================================================================
+PHASE 5 — SOC DASHBOARD COMPLETE DIAGNOSTIC AND REPAIR: EXECUTION LOG
+Generated: 2026-11-25T12:56:00+05:30
+Environment: Windows (NT 10.0.26100), Python 3.13 (.venv)
+================================================================================
+
+[2026-11-25 12:36:52] INITIALIZATION & RECOVERY
+  - Re-anchored workspace to D:\Study\Unsupervised Learning\Project anti 2.
+  - Target Python executable verified:
+    "D:\Study\Unsupervised Learning\Datasets for projects\AWID3 dataset\.venv\Scripts\python.exe"
+  - Established Phase 5 Repair Checklist:
+    1. Fix favicon 404 & base template link.
+    2. Add production WSGI runner (Waitress) to resolve development-server warning.
+    3. Implement Stage 5 Model Manager for 45-feature AWID2 models (IForest & PCA).
+    4. Audit & enforce explicit traffic source labeling (LIVE_CAPTURE, PCAP_REPLAY, etc.).
+    5. Run automated verification suite across all pages and endpoints.
+    6. Compile 7 authoritative Phase 5 deliverables.
+
+[2026-11-25 12:36:58] STEP 1: FAVICON DIAGNOSTIC & FIX
+  - Inspected src/dashboard/templates/base.html: confirmed no <link rel="icon"> tag existed.
+  - Inspected src/dashboard/app.py: confirmed no /favicon.ico route existed.
+  - Verified presence of src/dashboard/static/favicon.ico (1,150 bytes, 32-bit RGBA).
+  - Edited src/dashboard/templates/base.html: inserted <link rel="icon" type="image/x-icon" href="/favicon.ico">.
+  - Edited src/dashboard/app.py: registered route /favicon.ico using send_from_directory with mimetype image/vnd.microsoft.icon.
+  - Status: COMPLETE.
+
+[2026-11-25 12:37:36] STEP 2: PRODUCTION WSGI LAUNCHER (WAITRESS)
+  - Inspected existing run_dashboard.py: identified Flask app.run() development server launcher.
+  - Verified waitress installation in .venv (v3.0.2).
+  - Preserved run_dashboard.py untouched for ongoing local development workflow.
+  - Created run_dashboard_prod.py:
+    * Automatically resolves project root and virtual environment.
+    * Configures waitress.serve(app, host=config.api.host, port=config.api.port, threads=8).
+    * Eliminates Werkzeug "WARNING: This is a development server" warning.
+  - Documented launch commands:
+    * Local Dev Mode: python run_dashboard.py
+    * Production WSGI: python run_dashboard_prod.py
+  - Status: COMPLETE.
+
+[2026-11-25 12:38:20] STEP 3: STAGE 5 MODEL ARTIFACT VERIFICATION
+  - Located authoritative Stage 5 artifacts:
+    D:\Study\Unsupervised Learning\Datasets for projects\New dataset\experiments\stage_5_baseline_50k\models\
+    * isolation_forest.joblib (3,740,545 B)
+    * pca_model.joblib (11,946 B)
+    * pca_scaler.joblib (1,647 B)
+  - Deserialization test executed via .venv:
+    * IForest: class AWID2IsolationForest, n_features_in_: 45.
+    * PCA Detector: class AWID2PCAReconstructionDetector, selected_components: 20 (90.15% variance).
+    * Scaler: class StandardScaler, n_features_in_: 45.
+  - Verified exact 45-feature sequence from Stage 5 training configuration.
+  - Implemented src/models/stage_5_model_manager.py:
+    * Enforces canonical 45-feature ordering.
+    * Automatically strips metadata columns (row_id, session_id, timestamp).
+    * Validates finite values (rejects NaN/Inf).
+    * Executes Isolation Forest scoring directly.
+    * Applies frozen StandardScaler before PCA projection & reconstruction MSE scoring.
+    * Exposes get_status() with artifact file stats and inference telemetry.
+  - Added REST API routes in src/dashboard/api.py:
+    * GET /api/models/stage5/status
+    * POST /api/models/stage5/infer
+    * Updated /api/status and /api/health to include Stage 5 models.
+    * Integrated Stage 5 evaluation branch in /api/datasets/<dataset_id>/evaluate.
+  - Status: COMPLETE.
+
+[2026-11-25 12:42:40] STEP 4: TRAFFIC SOURCE AUDIT & DISCRIMINATION
+  - Executed host hardware capability inspection:
+    * Host Adapter: Intel(R) Wi-Fi 6E AX211 160MHz
+    * Npcap Driver: Installed=True, dot11_support_enabled=False, AdminOnly=False
+    * OS: Windows (NT 10.0.26100)
+    * User: Standard user (not elevated)
+  - Identified Intel Windows NDIS driver limitation: Intel drivers drop raw 802.11 management frames and only provide synthetic 802.3 Ethernet emulation.
+  - Updated src/storage/unified_event.py:
+    * Extended UnifiedCaptureSource: LIVE_CAPTURE, PCAP_REPLAY, AWID2_REPLAY, SIMULATION.
+  - Updated src/dashboard/state_manager.py:
+    * Set SystemTelemetry.traffic_source explicitly to "LIVE_CAPTURE" on live sniffing and "PCAP_REPLAY" on replay.
+    * Topbar status badge in overview.js truthfully displays active source.
+  - Status: COMPLETE.
+
+[2026-11-25 12:54:20] STEP 5: AUTOMATED COMPREHENSIVE TEST SUITE
+  - Developed tests/test_phase5_dashboard_repair.py.
+  - Executed test suite against Flask application:
+    * Favicon Resolution (GET /favicon.ico) -> 200 PASS
+    * Base Template Favicon Link (GET /) -> 200 PASS
+    * API Info Endpoint (GET /api/info) -> 200 PASS
+    * System Status with Stage 5 (GET /api/status) -> 200 PASS
+    * System Health with Stage 5 (GET /api/health) -> 200 PASS
+    * Hardware Discovery (GET /api/hardware) -> 200 PASS
+    * Monitor Interfaces (GET /api/monitor/interfaces) -> 200 PASS
+    * Telemetry History (GET /api/telemetry/history) -> 200 PASS
+    * Security Events Search (GET /api/events/search) -> 200 PASS
+    * Stage 5 Model Status (GET /api/models/stage5/status) -> 200 PASS
+    * Stage 5 Inference (BOTH Models + Metadata Stripping) -> 200 PASS
+    * Stage 5 Inference (IForest Only) -> 200 PASS
+    * Stage 5 Inference (PCA Only) -> 200 PASS
+    * Validation Gate: Missing Features Rejection -> 400 PASS
+    * Validation Gate: Non-Finite (NaN) Rejection -> 400 PASS
+    * Validation Gate: Invalid Model Type Rejection -> 400 PASS
+    * Validation Gate: Missing Payload Data Key -> 400 PASS
+    * Alerts Overview, Analysts, Datasets, Evaluations, Investigations, Settings -> 200 PASS
+    * Static Assets (CSS, JS, Page Modules) -> 200 PASS
+  - Total Tests: 36
+  - Passed: 36 (100.0%)
+  - Failed: 0
+  - Duration: 0.629s
+  - Structured output written to: reports/phase_5_dashboard_repair/API_TEST_RESULTS.json.
+  - Status: COMPLETE.
+
+[2026-11-25 12:56:00] STEP 6: DOCUMENTATION & REPORT COMPILATION
+  - Created reports/phase_5_dashboard_repair/MODEL_INTEGRATION_REPORT.md.
+  - Created reports/phase_5_dashboard_repair/TRAFFIC_SOURCE_AUDIT.md.
+  - Created reports/phase_5_dashboard_repair/FRONTEND_VALIDATION_REPORT.md.
+  - Created reports/phase_5_dashboard_repair/EXECUTION_LOG.txt.
+  - Created reports/phase_5_dashboard_repair/CHANGED_FILES.md.
+  - Created reports/phase_5_dashboard_repair/DASHBOARD_REPAIR_REPORT.md.
+  - Status: COMPLETE.
+================================================================================
+ALL PHASE 5 DIAGNOSTIC AND REPAIR TASKS SUCCESSFULLY CONCLUDED
+================================================================================

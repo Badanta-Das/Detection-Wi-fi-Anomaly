@@ -1,0 +1,180 @@
+<!-- Page View: PCAP Analysis & Replay -->
+<div id="page-pcap-analysis" class="page-view">
+    <!-- Ingestion Card -->
+    <div class="card" style="margin-bottom: 20px;">
+        <div class="card-header">
+            <div class="card-title">📁 Offline Packet Capture (PCAP) Ingestion</div>
+            <span class="badge badge-info">Standard .pcap / .pcapng</span>
+        </div>
+        <div class="card-body">
+            <div id="pcap-dropzone" class="file-dropzone">
+                <div class="dropzone-icon">📥</div>
+                <div class="dropzone-title">Drag & Drop PCAP File Here</div>
+                <div class="dropzone-hint">Supports IEEE 802.11 wireless captures and Ethernet/IP captures (up to 100MB)</div>
+                <input type="file" id="pcap-file-input" accept=".pcap,.pcapng" style="display: none;">
+            </div>
+
+            <div id="pcap-upload-progress" style="display: none; margin-top: 14px;">
+                <div style="font-size: 12px; color: var(--accent-cyan); margin-bottom: 4px;">Uploading and validating PCAP headers...</div>
+                <div style="width: 100%; height: 4px; background: var(--bg-base); border-radius: 2px; overflow: hidden;">
+                    <div style="width: 100%; height: 100%; background: var(--accent-cyan); animation: pulse 1s infinite;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PCAP Metadata Card -->
+    <div id="pcap-details-card" class="card" style="display: none; margin-bottom: 20px;">
+        <div class="card-header">
+            <div class="card-title">🔍 Capture File Inspection Results</div>
+            <div id="pcap-meta-compat"><span class="badge badge-normal">COMPATIBLE</span></div>
+        </div>
+        <div class="card-body">
+            <!-- Rejection notice if incompatible encapsulation -->
+            <div id="pcap-rejection-banner" style="display: none; margin-bottom: 16px; padding: 12px 16px; background: rgba(239, 68, 68, 0.15); border: 1px solid var(--severity-critical); border-radius: 6px; color: var(--severity-critical); font-size: 13px;">
+                <strong id="pcap-rejection-title">⚠️ Unsupported Encapsulation:</strong>
+                <span id="pcap-rejection-text">Ethernet PCAP and raw 802.11 PCAP are not interchangeable.</span>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; font-size: 13px;">
+                <div>
+                    <span style="color: var(--text-muted); font-size: 11px; text-transform: uppercase;">Original File</span>
+                    <div id="pcap-meta-filename" style="font-weight: 600; color: var(--text-bright); word-break: break-all;">--</div>
+                </div>
+                <div>
+                    <span style="color: var(--text-muted); font-size: 11px; text-transform: uppercase;">File Size</span>
+                    <div id="pcap-meta-size" style="font-weight: 600; color: var(--text-bright);">--</div>
+                </div>
+                <div>
+                    <span style="color: var(--text-muted); font-size: 11px; text-transform: uppercase;">Total Packets</span>
+                    <div id="pcap-meta-packets" style="font-weight: 600; color: var(--text-bright);">--</div>
+                </div>
+                <div>
+                    <span style="color: var(--text-muted); font-size: 11px; text-transform: uppercase;">Link-Layer Type</span>
+                    <div id="pcap-meta-linktype" style="font-weight: 600; color: var(--text-bright);">--</div>
+                </div>
+                <div>
+                    <span style="color: var(--text-muted); font-size: 11px; text-transform: uppercase;">Encapsulation</span>
+                    <div id="pcap-meta-encap" style="font-weight: 600; color: var(--text-bright);">--</div>
+                </div>
+                <div>
+                    <span style="color: var(--text-muted); font-size: 11px; text-transform: uppercase;">First Packet Time</span>
+                    <div id="pcap-meta-first-ts" style="font-weight: 600; color: var(--text-bright);">--</div>
+                </div>
+                <div>
+                    <span style="color: var(--text-muted); font-size: 11px; text-transform: uppercase;">Last Packet Time</span>
+                    <div id="pcap-meta-last-ts" style="font-weight: 600; color: var(--text-bright);">--</div>
+                </div>
+                <div>
+                    <span style="color: var(--text-muted); font-size: 11px; text-transform: uppercase;">Capture Duration</span>
+                    <div id="pcap-meta-duration" style="font-weight: 600; color: var(--text-bright);">--</div>
+                </div>
+            </div>
+
+            <!-- SHA-256 Provenance -->
+            <div style="margin-top: 14px; padding: 10px 14px; background: var(--bg-surface-2); border-radius: 4px; font-size: 11px; font-family: var(--font-mono); color: var(--text-muted); overflow-x: auto;">
+                <span>SHA-256: </span><span id="pcap-meta-sha256" style="color: var(--accent-cyan);">--</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Replay Controls & Live Telemetry Card -->
+    <div id="pcap-replay-card" class="card" style="display: none; margin-bottom: 20px;">
+        <div class="card-header">
+            <div class="card-title">⚡ 802.11 Streaming Replay Engine</div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+                <span id="pcap-replay-status-badge" class="badge badge-idle">STOPPED</span>
+            </div>
+        </div>
+        <div class="card-body">
+            <!-- Controls Bar -->
+            <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border-color);">
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <label for="pcap-speed-select" style="font-size: 12px; color: var(--text-muted); text-transform: uppercase;">Playback Speed:</label>
+                    <select id="pcap-speed-select" class="form-control" style="width: 140px; font-size: 12px; padding: 4px 8px; background: var(--bg-surface-2); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 4px;">
+                        <option value="max">Max (Line Rate)</option>
+                        <option value="original">1.0x (Real-Time)</option>
+                        <option value="0.5x">0.5x (Slow)</option>
+                        <option value="2x">2.0x (Fast)</option>
+                        <option value="5x">5.0x (Turbo)</option>
+                    </select>
+                </div>
+
+                <div style="display: flex; gap: 8px;">
+                    <button id="pcap-btn-start" class="btn btn-primary btn-sm" onclick="PCAPAnalysisPage.startReplay()">▶ Start Replay</button>
+                    <button id="pcap-btn-pause" class="btn btn-secondary btn-sm" onclick="PCAPAnalysisPage.pauseReplay()" disabled>⏸ Pause</button>
+                    <button id="pcap-btn-resume" class="btn btn-secondary btn-sm" onclick="PCAPAnalysisPage.resumeReplay()" style="display: none;">▶ Resume</button>
+                    <button id="pcap-btn-stop" class="btn btn-danger btn-sm" onclick="PCAPAnalysisPage.stopReplay()" disabled>⏹ Stop</button>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div style="margin-bottom: 16px;">
+                <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-secondary); margin-bottom: 6px;">
+                    <span>Progress: <strong id="pcap-prog-packet-str">0 / 0 packets</strong></span>
+                    <span id="pcap-prog-pct">0.0%</span>
+                </div>
+                <div style="width: 100%; height: 8px; background: var(--bg-base); border-radius: 4px; overflow: hidden;">
+                    <div id="pcap-progress-bar-fill" style="width: 0%; height: 100%; background: var(--accent-cyan); transition: width 0.3s ease;"></div>
+                </div>
+            </div>
+
+            <!-- Live Replay Metrics Grid -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; text-align: center;">
+                <div class="metric-card" style="padding: 10px; background: var(--bg-surface-2); border-radius: 4px;">
+                    <div style="font-size: 10px; color: var(--text-muted); text-transform: uppercase;">Throughput</div>
+                    <div id="pcap-metric-pps" style="font-size: 18px; font-weight: 700; color: var(--accent-cyan);">0 pps</div>
+                </div>
+                <div class="metric-card" style="padding: 10px; background: var(--bg-surface-2); border-radius: 4px;">
+                    <div style="font-size: 10px; color: var(--text-muted); text-transform: uppercase;">Elapsed Time</div>
+                    <div id="pcap-metric-elapsed" style="font-size: 18px; font-weight: 700; color: var(--text-bright);">0.0s</div>
+                </div>
+                <div class="metric-card" style="padding: 10px; background: var(--bg-surface-2); border-radius: 4px;">
+                    <div style="font-size: 10px; color: var(--text-muted); text-transform: uppercase;">Processed</div>
+                    <div id="pcap-metric-processed" style="font-size: 18px; font-weight: 700; color: var(--text-bright);">0</div>
+                </div>
+                <div class="metric-card" style="padding: 10px; background: var(--bg-surface-2); border-radius: 4px;">
+                    <div style="font-size: 10px; color: var(--text-muted); text-transform: uppercase;">Anomalies</div>
+                    <div id="pcap-metric-anomalies" style="font-size: 18px; font-weight: 700; color: var(--severity-warning);">0</div>
+                </div>
+                <div class="metric-card" style="padding: 10px; background: var(--bg-surface-2); border-radius: 4px;">
+                    <div style="font-size: 10px; color: var(--text-muted); text-transform: uppercase;">Confirmed Alerts</div>
+                    <div id="pcap-metric-alerts" style="font-size: 18px; font-weight: 700; color: var(--severity-critical);">0</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Replay Session History -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">📜 Replay Session History</div>
+            <button class="btn btn-secondary btn-sm" onclick="PCAPAnalysisPage.loadSessions()">🔄 Refresh</button>
+        </div>
+        <div class="card-body" style="padding: 0;">
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Session ID</th>
+                            <th>Capture File</th>
+                            <th>Status</th>
+                            <th>Packets</th>
+                            <th>Processed</th>
+                            <th>Alerts</th>
+                            <th>Started</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pcap-sessions-tbody">
+                        <tr>
+                            <td colspan="8" class="text-center" style="padding: 24px; color: var(--text-muted);">
+                                Loading replay history...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
